@@ -36,8 +36,8 @@ input,select,textarea{width:100%;padding:12px;border:1px solid #afc8d7;border-ra
 .result{background:#e7f5fc;border-radius:10px;padding:14px;margin:12px 0;white-space:pre-line}
 .ai-toolbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin:10px 0 14px}
 .ai-toolbar select{width:auto;min-width:250px;margin:0;padding:8px 12px;font-size:13.5px;background:white}
-.chat{height:380px;overflow:auto;background:#f4f9fc;border-radius:12px;padding:13px;margin:12px 0;border:1px solid #ddebf4}
-.bubble{background:white;padding:13px 15px;border-radius:12px;margin:8px 0;white-space:pre-wrap;line-height:1.55;box-shadow:0 1px 4px #0e324d0a}
+.chat{height:380px;overflow-y:auto;overflow-x:hidden;background:#f4f9fc;border-radius:12px;padding:13px;margin:12px 0;border:1px solid #ddebf4}
+.bubble{background:white;padding:13px 15px;border-radius:12px;margin:8px 0;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;line-height:1.55;box-shadow:0 1px 4px #0e324d0a}
 .bubble.user{background:#d4ecff;margin-left:15%}
 details{margin-top:12px}
 summary{cursor:pointer;font-weight:650}
@@ -515,7 +515,7 @@ async function callPollinationsOpenAI(q, history){
 function smartOfflineReply(q){
   const n=norm(q);
   if(/^(chao|xin chao|hi|hello|hey)\b/.test(n)){
-    return 'Chào bạn! Mình là trợ lý giáo dục sức khỏe Cancer360 AI. Bạn có thể hỏi mình về bất kỳ bệnh lý nào (86 loại ung thư, cảm cúm, sốt xuất huyết, tăng huyết áp, tiểu đường, dạ dày, tim mạch...), các dấu hiệu cảnh báo hoặc cách phòng ngừa bệnh nhé!';
+    return 'Chào bạn! Mình là trợ lý giáo dục sức khỏe Cancer360 AI. Bạn có thể hỏi mình về bất kỳ bệnh lý nào (85 loại ung thư, cảm cúm, sốt xuất huyết, tăng huyết áp, tiểu đường, dạ dày, tim mạch...), các dấu hiệu cảnh báo hoặc cách phòng ngừa bệnh nhé!';
   }
   const matchedDisease=diseases.find(d=>n.includes(norm(d.name)));
   if(matchedDisease){
