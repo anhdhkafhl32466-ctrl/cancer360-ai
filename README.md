@@ -1,0 +1,26 @@
+# 🧬 Cancer360 AI — Website Giáo dục Ung thư & Sức khỏe
+
+Cổng thông tin giáo dục trực quan bằng tiếng Việt giúp cộng đồng hiểu đúng về ung thư và chăm sóc sức khỏe chủ động, tích hợp **Chatbot AI trực tuyến miễn phí (không cần đăng ký hay nhập API key)**.
+
+## ✨ Tính năng nổi bật
+
+- **🤖 Cancer360 AI Chat (Không cần API key):** Hỏi đáp trực tuyến bằng tiếng Việt về tất cả các loại bệnh lý (ung thư, tim mạch, hô hấp, tiêu hóa, truyền nhiễm, nội tiết...), triệu chứng, cách chăm sóc an toàn và phòng ngừa. Hỗ trợ:
+  - Kết nối đa luồng AI đám mây tự động chuyển đổi dự phòng (Multi-Engine Cloud AI + Cơ sở tri thức y khoa tích hợp sẵn).
+  - Nhập câu hỏi bằng giọng nói tiếng Việt (`Web Speech API`) & đọc to câu trả lời (`Text-to-Speech`).
+  - **📄 Phân tích tài liệu PDF y khoa** trực tiếp trên trình duyệt bằng AI.
+  - Gợi ý câu hỏi đào sâu theo ngữ cảnh hội thoại.
+- **🧬 Thư viện 86 loại & phân nhóm ung thư:** Tra cứu nhanh theo tên bệnh và hệ cơ quan, kèm nguồn đối chiếu chính thống từ **NCI**, **MedlinePlus** và **WHO**, tích hợp nút hỏi AI chuyên sâu cho từng bệnh.
+- **📋 Tìm hiểu 18 yếu tố nguy cơ:** Công cụ giáo dục nhận diện và giảm phơi nhiễm các yếu tố nguy cơ phổ biến.
+- **🔬 Minh họa quy trình AI trong hình ảnh y khoa:** Giải thích trực quan quy trình 5 bước nghiên cứu và kiểm định lâm sàng.
+- **🏥 Danh mục 15 bệnh viện & trung tâm ung bướu:** Lọc theo vùng miền trên toàn quốc kèm liên kết Google Maps.
+- **📅 Lịch nhắc sức khỏe cá nhân:** Lưu trữ cục bộ riêng tư ngay trên trình duyệt.
+- **🎮 Trò chơi trắc nghiệm 20 câu hỏi:** Ôn tập kiến thức phòng ngừa và tầm soát ung thư có giải thích chi tiết.
+
+## 🚀 Sử dụng
+
+- **Trực tuyến:** Truy cập trực tiếp qua GitHub Pages (hoặc Vercel).
+- **Chạy cục bộ:** Chỉ cần mở trực tiếp file `index.html` bằng bất kỳ trình duyệt hiện đại nào (Chrome, Edge, Safari, Firefox) — không cần cài đặt server hay cấu hình biến môi trường.
+
+## ⚠️ Lưu ý y khoa
+
+Website được xây dựng cho mục đích **giáo dục và tham khảo kiến thức sức khỏe cộng đồng**, hoàn toàn **không thay thế** việc thăm khám, chẩn đoán hoặc chỉ định điều trị của bác sĩ chuyên khoa. Khi có dấu hiệu cấp cứu (khó thở nặng, đau ngực dữ dội, chảy máu nhiều, bất tỉnh...), hãy gọi **115** hoặc đến cơ sở y tế gần nhất ngay lập tức.
