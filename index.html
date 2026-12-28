@@ -1,0 +1,731 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Cancer360 AI - cổng thông tin giáo dục về ung thư và sức khỏe tích hợp AI miễn phí không cần API key">
+<title>Cancer360 AI | Website giáo dục ung thư & sức khỏe</title>
+<style>
+:root{font-family:system-ui,-apple-system,Segoe UI,Arial,sans-serif;color:#163451;background:#f1f7fb}
+*{box-sizing:border-box}
+body{margin:0}
+header{background:linear-gradient(120deg,#082e62,#0b879e);color:white;padding:25px max(16px,calc((100vw - 1150px)/2))}
+h1{margin:0;font-size:30px}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+button{border:0;background:#076b9c;color:white;padding:11px 15px;border-radius:10px;cursor:pointer;font:inherit;font-weight:650;transition:opacity .15s,transform .1s}
+button:hover:not(:disabled){opacity:.93}
+button:disabled{opacity:.55;cursor:not-allowed}
+nav button{background:#ffffff22;border:1px solid #ffffff77}
+nav button.active{background:white;color:#075078}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid orange}
+main{max-width:1150px;margin:24px auto;padding:0 16px}
+section{display:none}
+section.active{display:block}
+.hero{padding:32px;border-radius:20px;background:linear-gradient(120deg,#d8f4ff,#fff)}
+.hero h2{font-size:29px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:15px;margin:18px 0}
+.card{background:white;border:1px solid #d2e4ef;border-radius:16px;padding:20px;box-shadow:0 4px 15px #133e5d0b}
+.card h3{margin:8px 0;color:#075c88}
+.notice{background:#fff5d6;border-left:4px solid #d6a229;padding:14px;border-radius:10px;margin:15px 0}
+.notice-ready{background:#e6f8f3;border-left:4px solid #0b9a78;color:#0a4d3c}
+.pill{display:inline-block;background:#e4f4f2;color:#08695d;border-radius:22px;padding:6px 12px;font-size:12.5px;font-weight:600}
+input,select,textarea{width:100%;padding:12px;border:1px solid #afc8d7;border-radius:10px;font:inherit;margin:8px 0 12px}
+.row{display:flex;gap:9px}
+.row input{flex:1;margin:0}
+.muted{color:#567083}
+.result{background:#e7f5fc;border-radius:10px;padding:14px;margin:12px 0;white-space:pre-line}
+.ai-toolbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin:10px 0 14px}
+.ai-toolbar select{width:auto;min-width:250px;margin:0;padding:8px 12px;font-size:13.5px;background:white}
+.chat{height:380px;overflow:auto;background:#f4f9fc;border-radius:12px;padding:13px;margin:12px 0;border:1px solid #ddebf4}
+.bubble{background:white;padding:13px 15px;border-radius:12px;margin:8px 0;white-space:pre-wrap;line-height:1.55;box-shadow:0 1px 4px #0e324d0a}
+.bubble.user{background:#d4ecff;margin-left:15%}
+details{margin-top:12px}
+summary{cursor:pointer;font-weight:650}
+.quizoption{display:block;width:100%;text-align:left;background:#e3f3fb;color:#164c69;margin:8px 0}
+.visual{font-size:68px;text-align:center;background:#eaf7f7;border-radius:12px;padding:14px}
+.stat{font-size:30px;font-weight:800;color:#08759c}
+.risklabel{display:flex;align-items:center;gap:10px}
+.risklabel input{width:20px;height:20px;margin:0}
+.insight{background:#eaf7fa;border-left:4px solid #0b91a2;border-radius:10px;padding:14px;margin:10px 0}
+.insight b{color:#075c88}
+.actions{display:flex;flex-wrap:wrap;gap:10px}
+.actions button{flex:1}
+.step{padding:13px;border-bottom:1px solid #e4edf2}
+.step b{display:inline-grid;place-items:center;width:32px;height:32px;background:#087ba2;color:white;border-radius:50%;margin-right:9px}
+.mini{font-size:13px;color:#526c7d}
+.toolrow{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.toolrow button{flex:1;min-width:130px}
+.source-list{font-size:13px;margin-top:8px}
+.source-list a{display:block;margin:4px 0}
+.chat-tools{background:#f4f9fc;border:1px solid #d2e4ef;border-radius:12px;padding:12px;margin-top:12px}
+.chat-tools label{display:block;font-weight:650}
+.chat-tools input[type=file]{background:white}
+.status-good{color:#08745d}
+.status-warn{color:#9a6500}
+footer{text-align:center;color:#567083;padding:25px;line-height:1.6}
+a{color:#086e9e}
+@media(max-width:600px){header{padding:18px}.hero{padding:20px}.row{flex-wrap:wrap}.row button{width:100%}.card{padding:16px}.ai-toolbar select{width:100%}}
+@media print{header,button,nav{display:none!important}section{display:block!important;break-before:page}}
+</style>
+</head>
+<body>
+<header>
+  <h1>🧬 Cancer360 AI</h1>
+  <p>Hiểu đúng về ung thư • Tra cứu kiến thức • Hỗ trợ tìm hiểu sức khỏe</p>
+  <nav id="nav"></nav>
+</header>
+<main>
+<section id="home" class="active">
+  <div class="hero">
+    <span class="pill">CỔNG THÔNG TIN GIÁO DỤC</span>
+    <h2>Hiểu đúng hôm nay, chủ động bảo vệ sức khỏe ngày mai</h2>
+    <p>Thư viện ung thư, chatbot AI trực tuyến hỏi đáp về mọi bệnh lý và sức khỏe (dùng ngay, không cần lấy API key), bảng yếu tố nguy cơ, minh họa AI, cơ sở y tế, lịch nhắc và trò chơi.</p>
+    <div class="actions" style="max-width:460px">
+      <button data-go="library">Khám phá thư viện →</button>
+      <button data-go="chat" style="background:#0b879e">Hỏi đáp AI ngay →</button>
+    </div>
+    <div class="notice notice-ready">✨ Chatbot AI trực tuyến đã được tích hợp sẵn hoàn toàn miễn phí — mở mục <b>Chatbot</b> để hỏi đáp ngay về tất cả các loại bệnh, triệu chứng và tài liệu PDF y khoa mà không cần đăng ký hay nhập API key.</div>
+  </div>
+  <div class="grid">
+    <div class="card"><div class="stat" id="diseaseCount"></div>Loại và phân nhóm trong thư viện</div>
+    <div class="card"><div class="stat">18</div>Yếu tố nguy cơ tham khảo</div>
+    <div class="card"><div class="stat">20</div>Câu hỏi trắc nghiệm</div>
+  </div>
+  <div class="card">
+    <h3>Tìm kiếm nhanh</h3>
+    <div class="row">
+      <input id="quickSearch" placeholder="Ung thư phổi, ung thư vú, bệnh bạch cầu...">
+      <button id="quickGo">Tìm kiếm</button>
+    </div>
+  </div>
+</section>
+
+<section id="library">
+  <h2>🧬 Thư viện ung thư</h2>
+  <p class="muted">Danh mục tham khảo. Mỗi mục là một tên bệnh hoặc phân nhóm; phần mô tả ngắn chỉ giúp định hướng, không thay thế hồ sơ y khoa chuyên sâu. Mở “Thông tin và nguồn riêng” để tra cứu đúng tên bệnh.</p>
+  <input id="search" placeholder="Tìm tên bệnh hoặc nhóm bệnh">
+  <select id="cat"><option value="">Tất cả nhóm</option></select>
+  <p id="libCount"></p>
+  <div class="grid" id="libraryGrid"></div>
+</section>
+
+<section id="chat">
+  <h2>🤖 Cancer360 AI Chat</h2>
+  <div class="ai-toolbar">
+    <span class="pill" id="aiStatus">🟢 AI Trực tuyến sẵn sàng — Không cần API key</span>
+    <select id="aiEngine" aria-label="Chọn mô hình AI">
+      <option value="auto" selected>⚡ Tự động thông minh (Khuyên dùng)</option>
+      <option value="command-a">🧠 AI Phân tích chuyên sâu (Command A+)</option>
+      <option value="aya">🌐 AI Đa ngôn ngữ tốc độ cao (Aya)</option>
+      <option value="openai">🚀 AI Nhanh dự phòng (OpenAI Fast)</option>
+    </select>
+  </div>
+  <div class="card">
+    <div class="chat" id="chatlog" aria-live="polite">
+      <div class="bubble">Chào bạn! Mình là Cancer360 AI — trợ lý giáo dục sức khỏe trực tuyến miễn phí (không cần nhập API key). Bạn có thể hỏi mình ngay về tất cả các loại bệnh (ung thư, tim mạch, hô hấp, tiêu hóa, da liễu, thần kinh, truyền nhiễm...), triệu chứng, nguyên nhân, cách phòng ngừa hoặc tải lên tài liệu PDF y khoa để phân tích.</div>
+    </div>
+    <div class="row">
+      <input id="chatInput" maxlength="5000" placeholder="Nhập câu hỏi về bất kỳ bệnh nào..." aria-label="Câu hỏi">
+      <button id="sendChat">Gửi</button>
+    </div>
+    <div class="toolrow">
+      <button id="voiceInput" type="button">🎙️ Nhập bằng giọng nói</button>
+      <button id="readLast" type="button">🔊 Đọc câu trả lời</button>
+      <button id="suggestChat" type="button">💡 Gợi ý câu hỏi</button>
+      <button id="clearChat" type="button">🗑️ Xóa hội thoại</button>
+    </div>
+    <div class="chat-tools">
+      <label for="pdfInput">📄 Phân tích tài liệu PDF y khoa</label>
+      <input id="pdfInput" type="file" accept="application/pdf,.pdf">
+      <p class="mini" id="pdfStatus">Chọn PDF có nội dung văn bản. Tài liệu sẽ được trích xuất ngay trên trình duyệt và phân tích trực tiếp bằng AI (không cần API key).</p>
+      <button id="analyzePdf" type="button" disabled>Phân tích PDF bằng AI</button>
+    </div>
+    <div id="relatedQuestions" class="toolrow" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="risk">
+  <h2>📋 Tìm hiểu yếu tố nguy cơ</h2>
+  <div class="notice">Không tính tỷ lệ ung thư. Đây là công cụ giáo dục, không phải thang điểm dự báo hay công cụ chẩn đoán.</div>
+  <div class="grid" id="riskList"></div>
+  <label>Yếu tố khác muốn tìm hiểu<textarea id="otherRisk" rows="3" maxlength="300" placeholder="Nhập mô tả chung, không nhập dữ liệu cá nhân"></textarea></label>
+  <div class="actions">
+    <button id="riskBtn">Phân tích yếu tố đã chọn</button>
+    <button id="riskReset">Làm lại</button>
+  </div>
+  <div id="riskResult" class="card" aria-live="polite">Chọn một số yếu tố và nhấn Phân tích.</div>
+</section>
+
+<section id="images">
+  <h2>🔬 AI và hình ảnh y khoa</h2>
+  <div class="notice">Minh họa quy trình nghiên cứu, không phân tích ảnh bệnh nhân và không đưa ra kết quả chẩn đoán.</div>
+  <div class="grid">
+    <div class="card"><div class="visual">🫁</div><h3>Ung thư phổi</h3><p>Hình ảnh y khoa có thể được dùng trong nghiên cứu nhận diện bất thường.</p></div>
+    <div class="card"><div class="visual">🧫</div><h3>Mô bệnh học</h3><p>Mô hình nghiên cứu có thể học từ hình ảnh mô được chuyên gia gắn nhãn.</p></div>
+    <div class="card"><div class="visual">🔬</div><h3>Kiểm định</h3><p>Đánh giá độ nhạy, độ đặc hiệu và khả năng khái quát trên dữ liệu độc lập.</p></div>
+  </div>
+  <div class="card">
+    <h3>Quy trình 5 bước</h3>
+    <div class="step"><b>1</b>Dữ liệu được cấp phép, loại bỏ thông tin định danh.</div>
+    <div class="step"><b>2</b>Kiểm tra chất lượng và chuẩn hóa.</div>
+    <div class="step"><b>3</b>Huấn luyện mô hình nghiên cứu.</div>
+    <div class="step"><b>4</b>Kiểm định độc lập và đánh giá sai lệch.</div>
+    <div class="step"><b>5</b>Chuyên gia y tế xem xét trước mọi ứng dụng lâm sàng.</div>
+  </div>
+</section>
+
+<section id="hospital">
+  <h2>🏥 Tìm cơ sở y tế</h2>
+  <p>Danh sách tên cơ sở tham khảo. Xác nhận địa chỉ, chuyên khoa, dịch vụ và lịch khám từ nguồn chính thức trước khi đến.</p>
+  <select id="region"><option value="">Tất cả vùng</option></select>
+  <div class="grid" id="hospitalGrid"></div>
+</section>
+
+<section id="calendar">
+  <h2>📅 Lịch sức khỏe</h2>
+  <div class="notice">Chỉ lưu trên trình duyệt hiện tại, không đồng bộ và không tự đề xuất lịch tầm soát.</div>
+  <div class="card">
+    <label>Tên việc cần nhớ<input id="eventName" maxlength="90" placeholder="Ví dụ: Hỏi bác sĩ về tầm soát"></label>
+    <label>Ngày<input id="eventDate" type="date"></label>
+    <button id="addEvent">Thêm lịch</button>
+    <div id="events"></div>
+  </div>
+</section>
+
+<section id="quiz">
+  <h2>🎮 Trò chơi kiến thức</h2>
+  <p>20 câu hỏi có minh họa biểu tượng và giải thích.</p>
+  <div class="card">
+    <div id="quizArea"></div>
+    <button id="nextQuiz" hidden>Tiếp tục</button>
+  </div>
+</section>
+
+<section id="help">
+  <h2>🩺 Hỗ trợ và nguồn tham khảo</h2>
+  <div class="card">
+    <h3>Khi nào nên đi khám?</h3>
+    <p>Khối bất thường, chảy máu không rõ nguyên nhân, ho kéo dài, sụt cân không chủ ý hoặc tổn thương da không lành cần được đánh giá y tế.</p>
+    <h3>Khi nào cần cấp cứu?</h3>
+    <p>Khó thở nghiêm trọng, đau ngực dữ dội hoặc chảy máu nhiều cần trợ giúp y tế khẩn cấp. Ở Việt Nam có thể gọi 115.</p>
+    <h3>Quyền riêng tư</h3>
+    <p>Lịch nhắc và lịch sử trò chuyện được lưu cục bộ trên trình duyệt của bạn. Khi hỏi đáp AI trực tuyến, nội dung câu hỏi được gửi qua kết nối mã hóa HTTPS tới dịch vụ AI đám mây để sinh câu trả lời mà không cần tài khoản hay API key.</p>
+    <h3>Tài liệu y khoa</h3>
+    <p><a target="_blank" rel="noopener" href="https://www.cancer.gov/types">National Cancer Institute (NCI)</a> · <a target="_blank" rel="noopener" href="https://www.who.int/health-topics/cancer">World Health Organization (WHO)</a> · <a target="_blank" rel="noopener" href="https://medlineplus.gov/">MedlinePlus (NIH)</a></p>
+  </div>
+</section>
+</main>
+<footer>© Cancer360 AI • Cổng thông tin giáo dục sức khỏe • AI trực tuyến miễn phí (Không cần API key) • Không thay thế tư vấn y khoa</footer>
+
+<script>
+(()=>{'use strict';
+const $=id=>document.getElementById(id),
+esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),
+norm=x=>String(x).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d');
+
+const SYSTEM_PROMPT=`Bạn là Cancer360 AI, trợ lý giáo dục sức khỏe bằng tiếng Việt, hỗ trợ tìm hiểu TẤT CẢ bệnh lý và vấn đề sức khỏe. Trả lời rõ ràng, cụ thể, có chiều sâu vừa đủ, dùng ngôn ngữ dễ hiểu. QUY TẮC ĐỊNH DẠNG BẮT BUỘC: tuyệt đối không dùng dấu #, dấu * hoặc Markdown để tạo tiêu đề/in đậm/gạch đầu dòng. Viết tiêu đề thành dòng văn bản riêng; dùng dấu • cho ý chính và dấu – cho ý phụ. Mỗi ý một dòng, chừa dòng giữa các phần để dễ đọc. Khi câu hỏi phù hợp, trình bày theo cấu trúc: (1) Tổng quan bệnh là gì; (2) Nguyên nhân và yếu tố nguy cơ; (3) Dấu hiệu thường gặp và dấu hiệu cảnh báo; (4) Cách bác sĩ đánh giá, xét nghiệm/chẩn đoán thường dùng; (5) Hướng điều trị phổ biến theo mức độ và nguyên nhân; (6) Chăm sóc an toàn tại nhà và điều cần tránh; (7) Phòng ngừa và tái khám; (8) Nguồn y khoa tham khảo và lời khuyên tiếp theo. Không máy móc lặp đủ mục nếu câu hỏi ngắn hoặc không liên quan; nếu thiếu thông tin, nêu rõ điều còn thiếu và hỏi tối đa 2 câu cần thiết. Không khẳng định một triệu chứng đồng nghĩa với một bệnh; nêu các nguyên nhân khác có thể gặp. Không chẩn đoán cá nhân, không kê đơn, không tự đặt liều thuốc, không khuyên tự ngừng/đổi thuốc. Ưu tiên dẫn nguồn chính thức từ WHO, NCI, NIH/MedlinePlus, Bộ Y tế hoặc hiệp hội chuyên ngành (không bịa URL hoặc DOI không chắc chắn). Luôn nhắc thông tin AI chỉ mang tính giáo dục tham khảo, không thay thế bác sĩ. Nếu có dấu hiệu nguy hiểm như khó thở nặng, đau ngực dữ dội, bất tỉnh, co giật mới xuất hiện, dấu hiệu đột quỵ, chảy máu nhiều hoặc phản ứng dị ứng nặng, khuyên gọi 115 hoặc đến cấp cứu ngay.`;
+
+const pages=[['home','🏠 Trang chủ'],['library','🧬 Thư viện'],['chat','🤖 Chatbot'],['risk','📋 Nguy cơ'],['images','🔬 AI hình ảnh'],['hospital','🏥 Bệnh viện'],['calendar','📅 Lịch'],['quiz','🎮 Trò chơi'],['help','🩺 Hỗ trợ']];
+$('nav').innerHTML=pages.map(([id,n])=>`<button type="button" data-go="${id}" class="${id==='home'?'active':''}">${n}</button>`).join('');
+function go(id){document.querySelectorAll('main section').forEach(e=>e.classList.toggle('active',e.id===id));document.querySelectorAll('nav button').forEach(e=>e.classList.toggle('active',e.dataset.go===id));window.scrollTo(0,0)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(b.dataset.go)});
+
+const diseases=[{"name": "Ung thư phổi", "group": "Hô hấp"}, {"name": "Ung thư phổi tế bào nhỏ", "group": "Hô hấp"}, {"name": "Ung thư phổi không tế bào nhỏ", "group": "Hô hấp"}, {"name": "U trung biểu mô màng phổi", "group": "Hô hấp"}, {"name": "Ung thư vú", "group": "Vú"}, {"name": "Ung thư vú nam", "group": "Vú"}, {"name": "Ung thư biểu mô ống tuyến vú tại chỗ", "group": "Vú"}, {"name": "Ung thư thực quản", "group": "Tiêu hóa"}, {"name": "Ung thư dạ dày", "group": "Tiêu hóa"}, {"name": "Ung thư đại tràng", "group": "Tiêu hóa"}, {"name": "Ung thư trực tràng", "group": "Tiêu hóa"}, {"name": "Ung thư ruột non", "group": "Tiêu hóa"}, {"name": "Ung thư hậu môn", "group": "Tiêu hóa"}, {"name": "Ung thư ruột thừa", "group": "Tiêu hóa"}, {"name": "Ung thư gan", "group": "Tiêu hóa"}, {"name": "Ung thư đường mật", "group": "Tiêu hóa"}, {"name": "Ung thư túi mật", "group": "Tiêu hóa"}, {"name": "Ung thư tụy", "group": "Tiêu hóa"}, {"name": "U thần kinh nội tiết tụy", "group": "Tiêu hóa"}, {"name": "U mô đệm đường tiêu hóa GIST", "group": "Tiêu hóa"}, {"name": "Ung thư vòm họng", "group": "Đầu cổ"}, {"name": "Ung thư khoang miệng", "group": "Đầu cổ"}, {"name": "Ung thư lưỡi", "group": "Đầu cổ"}, {"name": "Ung thư môi", "group": "Đầu cổ"}, {"name": "Ung thư thanh quản", "group": "Đầu cổ"}, {"name": "Ung thư hạ họng", "group": "Đầu cổ"}, {"name": "Ung thư hầu họng", "group": "Đầu cổ"}, {"name": "Ung thư mũi xoang", "group": "Đầu cổ"}, {"name": "Ung thư tuyến nước bọt", "group": "Đầu cổ"}, {"name": "Ung thư cổ tử cung", "group": "Phụ khoa"}, {"name": "Ung thư nội mạc tử cung", "group": "Phụ khoa"}, {"name": "Sarcoma tử cung", "group": "Phụ khoa"}, {"name": "Ung thư buồng trứng", "group": "Phụ khoa"}, {"name": "Ung thư ống dẫn trứng", "group": "Phụ khoa"}, {"name": "Ung thư âm đạo", "group": "Phụ khoa"}, {"name": "Ung thư âm hộ", "group": "Phụ khoa"}, {"name": "Ung thư phúc mạc nguyên phát", "group": "Phụ khoa"}, {"name": "Ung thư tuyến tiền liệt", "group": "Tiết niệu và sinh dục nam"}, {"name": "Ung thư tinh hoàn", "group": "Tiết niệu và sinh dục nam"}, {"name": "Ung thư dương vật", "group": "Tiết niệu và sinh dục nam"}, {"name": "Ung thư thận", "group": "Tiết niệu và sinh dục nam"}, {"name": "Ung thư bể thận", "group": "Tiết niệu và sinh dục nam"}, {"name": "Ung thư niệu quản", "group": "Tiết niệu và sinh dục nam"}, {"name": "Ung thư bàng quang", "group": "Tiết niệu và sinh dục nam"}, {"name": "Ung thư niệu đạo", "group": "Tiết niệu và sinh dục nam"}, {"name": "U Wilms", "group": "Tiết niệu và sinh dục nam"}, {"name": "Bệnh bạch cầu cấp dòng lympho ALL", "group": "Máu và bạch huyết"}, {"name": "Bệnh bạch cầu cấp dòng tủy AML", "group": "Máu và bạch huyết"}, {"name": "Bệnh bạch cầu mạn dòng lympho CLL", "group": "Máu và bạch huyết"}, {"name": "Bệnh bạch cầu mạn dòng tủy CML", "group": "Máu và bạch huyết"}, {"name": "Bệnh bạch cầu tế bào tóc", "group": "Máu và bạch huyết"}, {"name": "U lympho Hodgkin", "group": "Máu và bạch huyết"}, {"name": "U lympho không Hodgkin", "group": "Máu và bạch huyết"}, {"name": "U lympho Burkitt", "group": "Máu và bạch huyết"}, {"name": "U lympho tế bào T ở da", "group": "Máu và bạch huyết"}, {"name": "Đa u tủy xương", "group": "Máu và bạch huyết"}, {"name": "Hội chứng loạn sản tủy", "group": "Máu và bạch huyết"}, {"name": "Tân sinh tăng sinh tủy", "group": "Máu và bạch huyết"}, {"name": "U nguyên bào thần kinh đệm", "group": "Não và thần kinh"}, {"name": "U nguyên bào tủy", "group": "Não và thần kinh"}, {"name": "U màng não ác tính", "group": "Não và thần kinh"}, {"name": "U màng nội tủy", "group": "Não và thần kinh"}, {"name": "U thần kinh đệm cầu não lan tỏa", "group": "Não và thần kinh"}, {"name": "U nguyên bào thần kinh", "group": "Não và thần kinh"}, {"name": "U quái dạng rhabdoid không điển hình", "group": "Não và thần kinh"}, {"name": "U hắc tố da", "group": "Da và mắt"}, {"name": "Ung thư biểu mô tế bào đáy", "group": "Da và mắt"}, {"name": "Ung thư biểu mô tế bào vảy da", "group": "Da và mắt"}, {"name": "Ung thư tế bào Merkel", "group": "Da và mắt"}, {"name": "U hắc tố nội nhãn", "group": "Da và mắt"}, {"name": "U nguyên bào võng mạc", "group": "Da và mắt"}, {"name": "Sarcoma Kaposi", "group": "Da và mắt"}, {"name": "Sarcoma xương", "group": "Xương và mô mềm"}, {"name": "Sarcoma Ewing", "group": "Xương và mô mềm"}, {"name": "Sarcoma mô mềm", "group": "Xương và mô mềm"}, {"name": "Sarcoma cơ vân", "group": "Xương và mô mềm"}, {"name": "Sarcoma mỡ", "group": "Xương và mô mềm"}, {"name": "Sarcoma cơ trơn", "group": "Xương và mô mềm"}, {"name": "U dây sống", "group": "Xương và mô mềm"}, {"name": "Ung thư tuyến giáp", "group": "Nội tiết và khác"}, {"name": "Ung thư vỏ thượng thận", "group": "Nội tiết và khác"}, {"name": "U tủy thượng thận ác tính", "group": "Nội tiết và khác"}, {"name": "U cận hạch ác tính", "group": "Nội tiết và khác"}, {"name": "Ung thư tuyến ức", "group": "Nội tiết và khác"}, {"name": "Ung thư chưa rõ ổ nguyên phát", "group": "Nội tiết và khác"}];
+
+const riskInfo={"Thuốc lá và khói thuốc": "Làm tăng nguy cơ ung thư phổi và nhiều loại khác. Tránh hút thuốc và tìm hỗ trợ cai thuốc.", "Rượu bia": "Rượu có liên quan đến một số ung thư. Giảm hoặc tránh rượu giúp giảm phơi nhiễm.", "Tiền sử gia đình": "Một số loại ung thư có liên quan yếu tố gia đình hoặc di truyền. Hỏi bác sĩ về tư vấn di truyền khi phù hợp.", "Tia cực tím": "Tia UV làm tăng nguy cơ ung thư da. Che chắn, tránh nắng gắt và dùng chống nắng phù hợp.", "HPV": "Nhiễm HPV nguy cơ cao kéo dài có liên quan một số ung thư. Tìm hiểu tiêm phòng HPV và tầm soát cổ tử cung.", "Viêm gan B/C": "Viêm gan virus mạn tính có thể tăng nguy cơ ung thư gan. Hỏi bác sĩ về tiêm viêm gan B và điều trị.", "H. pylori": "Nhiễm H. pylori có liên quan đến một số ung thư dạ dày. Khám và điều trị khi có chỉ định.", "Thừa cân": "Thừa cân liên quan đến một số loại ung thư. Duy trì cân nặng phù hợp.", "Ít vận động": "Hoạt động thể chất phù hợp có lợi cho sức khỏe và giúp giảm nguy cơ một số ung thư.", "Thịt chế biến": "Ăn nhiều thịt chế biến có liên quan ung thư đại trực tràng. Hạn chế và ăn đa dạng thực phẩm.", "Ô nhiễm không khí": "Ô nhiễm không khí có liên quan đến ung thư phổi. Giảm phơi nhiễm khi có thể.", "Hóa chất nghề nghiệp": "Một số tác nhân nghề nghiệp gây ung thư. Tuân thủ biện pháp kiểm soát phơi nhiễm và bảo hộ.", "Amiăng": "Phơi nhiễm amiăng liên quan u trung biểu mô và ung thư phổi. Không tự tháo dỡ vật liệu nghi chứa amiăng.", "Bức xạ ion hóa": "Nguy cơ phụ thuộc liều phơi nhiễm. Chụp chiếu khi có chỉ định và tuân thủ an toàn bức xạ.", "Tuổi": "Nguy cơ của nhiều ung thư tăng theo tuổi. Lịch tầm soát cần cá thể hóa.", "Yếu tố di truyền": "Một số biến thể gen làm tăng nguy cơ ung thư nhất định. Xét nghiệm khi được tư vấn.", "Suy giảm miễn dịch": "Một số tình trạng suy giảm miễn dịch có liên quan nguy cơ ung thư; cần theo dõi chuyên môn.", "Tiền sử xạ trị": "Một số điều trị trước đây có thể liên quan nguy cơ lâu dài; theo dõi theo hướng dẫn bác sĩ."};
+
+const hosp=[["Miền Bắc", "Hà Nội", "Bệnh viện K"], ["Miền Bắc", "Hà Nội", "Bệnh viện Ung Bướu Hà Nội"], ["Miền Bắc", "Hà Nội", "Bệnh viện Bạch Mai"], ["Miền Bắc", "Hải Phòng", "Bệnh viện Hữu nghị Việt Tiệp"], ["Miền Bắc", "Quảng Ninh", "Bệnh viện Bãi Cháy"], ["Bắc Trung Bộ", "Nghệ An", "Bệnh viện Ung Bướu Nghệ An"], ["Bắc Trung Bộ", "Huế", "Bệnh viện Trung ương Huế"], ["Miền Trung", "Đà Nẵng", "Bệnh viện Ung Bướu Đà Nẵng"], ["Miền Trung", "Khánh Hòa", "Bệnh viện Đa khoa Khánh Hòa"], ["Tây Nguyên", "Đắk Lắk", "Bệnh viện Đa khoa vùng Tây Nguyên"], ["Miền Nam", "TP. Hồ Chí Minh", "Bệnh viện Ung Bướu TP.HCM"], ["Miền Nam", "TP. Hồ Chí Minh", "Bệnh viện Chợ Rẫy"], ["Miền Nam", "TP. Hồ Chí Minh", "Bệnh viện Đại học Y Dược TP.HCM"], ["Đồng bằng sông Cửu Long", "Cần Thơ", "Bệnh viện Ung Bướu Cần Thơ"], ["Đồng bằng sông Cửu Long", "Kiên Giang", "Bệnh viện Đa khoa Kiên Giang"]];
+
+const quiz=[["Hút thuốc làm tăng nguy cơ ung thư phổi?", ["Có", "Không"], 0, "Tránh thuốc lá và khói thuốc.", "🫁"], ["Tiêm vắc-xin HPV có thể giúp phòng một số ung thư?", ["Có", "Không"], 0, "HPV liên quan đến một số ung thư.", "💉"], ["Ho kéo dài chắc chắn là ung thư?", ["Có", "Không"], 1, "Ho có nhiều nguyên nhân.", "🫁"], ["Tia UV có thể gây hại cho da?", ["Có", "Không"], 0, "Bảo vệ da khỏi tia UV.", "☀️"], ["Có một xét nghiệm tầm soát mọi loại ung thư?", ["Có", "Không"], 1, "Không có xét nghiệm chung cho tất cả.", "🔬"], ["Khối u luôn là ung thư?", ["Đúng", "Sai"], 1, "Khối u có thể lành tính.", "🧬"], ["Sụt cân không rõ nguyên nhân kéo dài nên khám?", ["Có", "Không"], 0, "Nên tìm nguyên nhân với bác sĩ.", "🩺"], ["Rượu có liên quan đến nguy cơ một số ung thư?", ["Có", "Không"], 0, "Rượu liên quan một số ung thư.", "⚠️"], ["Tầm soát thường dành cho người chưa có triệu chứng?", ["Đúng", "Sai"], 0, "Tầm soát theo tuổi và nguy cơ.", "🔬"], ["Ung thư máu có nhiều phân nhóm?", ["Có", "Không"], 0, "Có bệnh bạch cầu, u lympho, đa u tủy.", "🩸"], ["AI demo thay bác sĩ chẩn đoán được?", ["Có", "Không"], 1, "Không thể thay thế bác sĩ.", "🤖"], ["Vắc-xin viêm gan B giúp giảm nguy cơ ung thư gan do HBV?", ["Có", "Không"], 0, "Phòng HBV giúp giảm nguy cơ liên quan.", "💉"], ["Mọi ung thư đều phòng ngừa hoàn toàn được?", ["Có", "Không"], 1, "Không có biện pháp tuyệt đối.", "🛡️"], ["Khói thuốc thụ động vô hại?", ["Đúng", "Sai"], 1, "Khói thuốc thụ động gây hại.", "🫁"], ["Tổn thương da không lành nên được kiểm tra?", ["Có", "Không"], 0, "Nên khám chuyên môn.", "☀️"], ["Tiền sử gia đình có thể liên quan nguy cơ?", ["Có", "Không"], 0, "Một số ung thư có yếu tố di truyền.", "🧬"], ["Vận động có lợi cho sức khỏe?", ["Có", "Không"], 0, "Giúp giảm nguy cơ một số ung thư.", "🏃"], ["Ung thư giai đoạn sớm luôn có triệu chứng?", ["Đúng", "Sai"], 1, "Một số không có triệu chứng sớm.", "🔬"], ["Khối không đau chắc chắn lành tính?", ["Đúng", "Sai"], 1, "Không thể kết luận chỉ từ đau hay không đau.", "🩺"], ["Chatbot có thể kê đơn điều trị ung thư?", ["Có", "Không"], 1, "Điều trị cần bác sĩ.", "🤖"]];
+
+$('diseaseCount').textContent=diseases.length;
+const cats=[...new Set(diseases.map(x=>x.group))];
+$('cat').innerHTML+=cats.map(x=>`<option>${esc(x)}</option>`).join('');
+
+function diseaseProfile(d){
+  const n=d.name, g=d.group;
+  const subtype={
+    'Ung thư phổi tế bào nhỏ':'Phân nhóm này được xác định theo đặc điểm tế bào nhỏ trên mô bệnh học; không đồng nhất với ung thư phổi không tế bào nhỏ.',
+    'Ung thư phổi không tế bào nhỏ':'Đây là nhóm ung thư phổi gồm nhiều loại mô học khác nhau; điều trị phụ thuộc mô bệnh học, giai đoạn và dấu ấn phân tử.',
+    'Ung thư biểu mô ống tuyến vú tại chỗ':'Tổn thương bắt nguồn từ tế bào trong ống tuyến vú và còn khu trú tại chỗ; cần phân biệt với ung thư vú xâm lấn.',
+    'Bệnh bạch cầu cấp dòng lympho ALL':'Thể bệnh bạch cầu cấp liên quan tế bào tiền thân dòng lympho; chẩn đoán phân nhóm cần xét nghiệm máu, tủy xương và dấu ấn tế bào.',
+    'Bệnh bạch cầu cấp dòng tủy AML':'Thể bệnh bạch cầu cấp thuộc dòng tủy; phân nhóm và lựa chọn điều trị cần xét nghiệm tủy xương, di truyền và sinh học phân tử.',
+    'Bệnh bạch cầu mạn dòng lympho CLL':'Thể bệnh bạch cầu mạn của tế bào lympho B; diễn tiến và thời điểm điều trị khác với các bệnh bạch cầu cấp.',
+    'Bệnh bạch cầu mạn dòng tủy CML':'Thể bệnh bạch cầu mạn dòng tủy thường được đánh giá bằng xét nghiệm BCR::ABL1; không đồng nhất với AML.',
+    'U lympho Hodgkin':'Được phân biệt với u lympho không Hodgkin bằng đặc điểm mô bệnh học; cần xác định chính xác phân nhóm.',
+    'U lympho không Hodgkin':'Tên gọi chung cho nhiều phân nhóm u lympho khác nhau; không phải một bệnh đơn nhất và điều trị tùy phân nhóm.',
+    'U mô đệm đường tiêu hóa GIST':'Khối u mô đệm đường tiêu hóa có đặc điểm sinh học riêng; đánh giá thường dựa trên mô bệnh học và dấu ấn phân tử.',
+    'Đa u tủy xương':'Bệnh ác tính của tương bào trong tủy xương; cần phân biệt với tình trạng gammopathy đơn dòng chưa đủ tiêu chuẩn đa u tủy.',
+    'Ung thư biểu mô tế bào đáy':'Ung thư da xuất phát từ tế bào đáy; đặc điểm và cách xử trí khác với ung thư biểu mô tế bào vảy và u hắc tố.',
+    'Ung thư biểu mô tế bào vảy da':'Ung thư da từ tế bào vảy; đánh giá nguy cơ phụ thuộc vị trí, kích thước, độ sâu và đặc điểm mô học.',
+    'U hắc tố da':'Ung thư từ tế bào sắc tố; đánh giá tổn thương dựa trên khám da và sinh thiết khi có chỉ định.'
+  };
+  const groupInfo={
+    'Hô hấp':'Nhóm này liên quan phổi, màng phổi hoặc cấu trúc của hệ hô hấp. Các loại trong nhóm có mô bệnh học và cách điều trị khác nhau.',
+    'Vú':'Nhóm bệnh xuất phát từ mô tuyến vú; cần phân biệt tổn thương tại chỗ, thể xâm lấn và bệnh ở nam giới.',
+    'Tiêu hóa':'Nhóm này gồm bệnh ở các cơ quan tiêu hóa khác nhau. Vị trí khởi phát và mô bệnh học quyết định cách đánh giá, điều trị.',
+    'Đầu cổ':'Nhóm bệnh ở vùng đầu và cổ; vị trí giải phẫu khác nhau có thể dẫn đến triệu chứng, xét nghiệm và hướng điều trị khác nhau.',
+    'Phụ khoa':'Nhóm bệnh ở cơ quan sinh sản nữ; cần xác định chính xác cơ quan khởi phát và mô bệnh học.',
+    'Tiết niệu và sinh dục nam':'Nhóm bệnh ở thận, đường tiết niệu hoặc cơ quan sinh dục nam; không nên gộp chung vì mỗi vị trí có quy trình chẩn đoán riêng.',
+    'Máu và bạch huyết':'Nhóm bệnh của tế bào máu, tủy xương hoặc hệ bạch huyết; phân nhóm thường cần xét nghiệm máu, tủy và dấu ấn tế bào/di truyền.',
+    'Não và thần kinh':'Nhóm u ở não hoặc hệ thần kinh; vị trí, loại tế bào và đặc điểm phân tử ảnh hưởng lớn đến đánh giá và điều trị.',
+    'Da và mắt':'Nhóm bệnh ở da hoặc cấu trúc của mắt; cần phân biệt theo loại tế bào và vị trí giải phẫu.',
+    'Xương và mô mềm':'Nhóm sarcoma và u mô liên kết; phân nhóm mô học là yếu tố quan trọng trong chẩn đoán và lựa chọn điều trị.',
+    'Nội tiết và khác':'Nhóm bệnh ở cơ quan nội tiết hoặc các trường hợp có đặc điểm riêng; cần xác định mô xuất phát và bản chất khối u.'
+  };
+  return subtype[n] || ('Mục tra cứu: '+n+'. Thuộc nhóm '+g+'. Đây là tên bệnh/phân nhóm riêng; không suy ra triệu chứng, tiên lượng hoặc điều trị chỉ từ tên gọi. Cần xem tài liệu chuyên biệt và kết quả đánh giá của bác sĩ. '+(groupInfo[g]||''));
+}
+
+function sourceLinks(name){
+  const q=encodeURIComponent(name);
+  return [
+    {label:'National Cancer Institute (NCI) – tra cứu đúng tên bệnh',url:'https://www.cancer.gov/search/results?swKeyword='+q},
+    {label:'MedlinePlus – tra cứu y khoa',url:'https://medlineplus.gov/search/?query='+q},
+    {label:'WHO – thông tin ung thư',url:'https://www.who.int/health-topics/cancer'}
+  ];
+}
+
+function drawLibrary(){
+  const q=norm($('search').value),c=$('cat').value,rows=diseases.filter(x=>(!c||x.group===c)&&(!q||norm(x.name+' '+x.group).includes(q)||(q==='ung thu mau'&&x.group==='Máu và bạch huyết')));
+  $('libCount').textContent=`Hiển thị ${rows.length}/${diseases.length} mục`;
+  const frag=document.createDocumentFragment();
+  for(const x of rows){
+    const e=document.createElement('article');e.className='card';
+    const links=sourceLinks(x.name);
+    e.innerHTML=`<span class="pill">${esc(x.group)}</span><h3>${esc(x.name)}</h3><p>${esc(diseaseProfile(x))}</p><details><summary>Thông tin và nguồn riêng của bệnh này</summary><p><b>Tên chẩn đoán:</b> ${esc(x.name)}.</p><p><b>Điểm cần phân biệt:</b> Không dùng triệu chứng chung của nhóm để tự kết luận bệnh. Việc xác định bệnh cần bác sĩ đánh giá, xét nghiệm và/hoặc mô bệnh học phù hợp với vị trí tổn thương.</p><p><b>Lưu ý:</b> Thẻ này là mục lục tra cứu, không phải hồ sơ y khoa đầy đủ. Hãy mở nguồn tra cứu theo đúng tên bệnh hoặc nhấn “Hỏi AI về bệnh này” để nhận bản giải thích chi tiết ngay lập tức.</p><div class="source-list"><b>Nguồn tra cứu cho ${esc(x.name)}:</b>${links.map(a=>`<a href="${a.url}" target="_blank" rel="noopener noreferrer">${esc(a.label)} ↗</a>`).join('')}</div><button type="button" data-ask-disease="${esc(x.name)}">🤖 Hỏi AI ngay về bệnh này</button></details>`;
+    frag.appendChild(e);
+  }
+  $('libraryGrid').replaceChildren(frag);
+}
+$('search').oninput=drawLibrary;$('cat').onchange=drawLibrary;drawLibrary();
+$('quickGo').onclick=()=>{$('search').value=$('quickSearch').value;go('library');drawLibrary()};
+$('quickSearch').onkeydown=e=>{if(e.key==='Enter')$('quickGo').click()};
+
+$('riskList').innerHTML=Object.keys(riskInfo).map((x,i)=>`<label class="card risklabel"><input type="checkbox" value="${i}">${esc(x)}</label>`).join('');
+$('riskBtn').onclick=()=>{
+  const keys=Object.keys(riskInfo),selected=[...$('riskList').querySelectorAll('input:checked')].map(x=>keys[+x.value]),other=$('otherRisk').value.trim(),target=$('riskResult');
+  target.replaceChildren();
+  const h=document.createElement('h3');h.textContent=`Đã chọn ${selected.length} yếu tố`;target.appendChild(h);
+  if(!selected.length&&!other){const p=document.createElement('p');p.textContent='Chưa chọn yếu tố. Điều này không có nghĩa nguy cơ bằng 0.';target.appendChild(p)}
+  for(const key of selected){const box=document.createElement('div');box.className='insight';const title=document.createElement('b');title.textContent=key;const desc=document.createElement('p');desc.textContent=riskInfo[key];box.append(title,desc);target.appendChild(box)}
+  if(other){const box=document.createElement('div');box.className='insight';box.textContent='Yếu tố khác: '+other+' (chưa được xác minh hoặc phân loại). Hãy trao đổi với nhân viên y tế.';target.appendChild(box)}
+  const note=document.createElement('p');note.className='muted';note.textContent='Đây không phải đánh giá nguy cơ cá nhân và không tính xác suất ung thư.';target.appendChild(note);
+};
+$('riskReset').onclick=()=>{$('riskList').querySelectorAll('input').forEach(x=>x.checked=false);$('otherRisk').value='';$('riskResult').textContent='Đã làm mới.'};
+
+$('region').innerHTML+=[...new Set(hosp.map(x=>x[0]))].map(x=>`<option>${esc(x)}</option>`).join('');
+function drawHosp(){const c=$('region').value;$('hospitalGrid').innerHTML=hosp.filter(x=>!c||x[0]===c).map(([region,city,name])=>`<div class="card"><span class="pill">${esc(region)}</span><h3>${esc(name)}</h3><p>📍 ${esc(city)}</p><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(name+' '+city)}">Tìm trên bản đồ ↗</a><p class="mini">Xác nhận dịch vụ và lịch khám trước khi đến.</p></div>`).join('')}
+$('region').onchange=drawHosp;drawHosp();
+
+let events=[];try{const e=JSON.parse(localStorage.getItem('c360events')||'[]');if(Array.isArray(e))events=e}catch(e){}
+function saveEvents(){try{localStorage.setItem('c360events',JSON.stringify(events))}catch(e){}}
+function drawEvents(){$('events').innerHTML=events.length?events.map((x,i)=>`<div class="card"><b>${esc(x.date)}</b> • ${esc(x.name)} <button type="button" data-del="${i}">Xóa</button></div>`).join(''):'<p>Chưa có lịch.</p>'}
+$('addEvent').onclick=()=>{const name=$('eventName').value.trim(),date=$('eventDate').value;if(!name||!/^\d{4}-\d{2}-\d{2}$/.test(date)){alert('Nhập tên và ngày hợp lệ.');return}events.push({name:name.slice(0,90),date});events.sort((a,b)=>a.date.localeCompare(b.date));saveEvents();drawEvents();$('eventName').value=''};
+$('events').onclick=e=>{const b=e.target.closest('[data-del]');if(!b)return;events.splice(+b.dataset.del,1);saveEvents();drawEvents()};drawEvents();
+
+let qi=0,score=0,answered=false;
+function drawQuiz(){answered=false;const q=quiz[qi];$('quizArea').innerHTML=`<span class="pill">Câu ${qi+1}/${quiz.length} • Điểm ${score}</span><div class="visual" role="img" aria-label="Biểu tượng minh họa">${q[4]}</div><h3>${esc(q[0])}</h3>${q[1].map((x,i)=>`<button class="quizoption" data-choice="${i}">${esc(x)}</button>`).join('')}<div id="feedback" class="result" aria-live="polite"></div>`;$('nextQuiz').hidden=true}
+$('quizArea').onclick=e=>{const b=e.target.closest('[data-choice]');if(!b||answered)return;answered=true;const q=quiz[qi],correct=+b.dataset.choice===q[2];if(correct)score++;$('feedback').textContent=(correct?'✅ Chính xác. ':'❌ Chưa đúng. ')+q[3];$('nextQuiz').hidden=false;$('nextQuiz').textContent=qi===quiz.length-1?'Xem kết quả':'Tiếp theo'};
+function next(){qi++;drawQuiz()}
+$('nextQuiz').onclick=()=>{if(qi===quiz.length-1){$('quizArea').innerHTML=`<h3>Hoàn thành: ${score}/${quiz.length} câu đúng</h3><p>Hãy tiếp tục học và kiểm chứng thông tin từ nguồn y khoa.</p>`;$('nextQuiz').textContent='Chơi lại';$('nextQuiz').onclick=()=>{qi=0;score=0;$('nextQuiz').onclick=next;drawQuiz()}}else next()};drawQuiz();
+
+/* ================= KEYLESS MULTI-ENGINE CLOUD AI ================= */
+let busy=false,chatHistory=[];
+const CHAT_STORAGE_KEY='cancer360_chat_history_v2';
+let selectedPdfText='',selectedPdfName='',lastAssistantReply='',lastUserQuestion='';
+
+function bubble(text,user){
+  const d=document.createElement('div');
+  d.className='bubble'+(user?' user':'');
+  d.textContent=text;
+  $('chatlog').appendChild(d);
+  $('chatlog').scrollTop=$('chatlog').scrollHeight;
+  return d;
+}
+
+try{
+  const savedChat=JSON.parse(localStorage.getItem(CHAT_STORAGE_KEY)||'[]');
+  if(Array.isArray(savedChat)){
+    chatHistory=savedChat.filter(x=>x&&['user','assistant'].includes(x.role)&&typeof x.content==='string').slice(-30);
+    chatHistory.forEach(m=>bubble(m.display||m.content,m.role==='user'));
+    lastAssistantReply=[...chatHistory].reverse().find(m=>m.role==='assistant')?.content||'';
+    lastUserQuestion=[...chatHistory].reverse().find(m=>m.role==='user')?.display||[...chatHistory].reverse().find(m=>m.role==='user')?.content||'';
+  }
+}catch(e){}
+
+function persistChat(){
+  try{localStorage.setItem(CHAT_STORAGE_KEY,JSON.stringify(chatHistory.slice(-30)))}catch(e){}
+}
+
+function formatAiReply(value){
+  return String(value||'')
+    .replace(/<\s*think\s*>[\s\S]*?<\s*\/\s*think\s*>/gi,'')
+    .replace(/^\s*#{1,6}\s*/gm,'')
+    .replace(/^\s*[*+]\s+/gm,'• ')
+    .replace(/^\s*-\s+/gm,'– ')
+    .replace(/\*\*(.*?)\*\*/g,'$1')
+    .replace(/__(.*?)__/g,'$1')
+    .replace(/(?<!\*)\*(?!\*)(.*?)\*(?!\*)/g,'$1')
+    .replace(/^\s*[-_]{3,}\s*$/gm,'')
+    .replace(/[ \t]+$/gm,'')
+    .replace(/\n{3,}/g,'\n\n')
+    .trim();
+}
+
+function buildContextPrompt(q, history){
+  const recent=history.slice(-6).map(m=>(m.role==='assistant'?'Trợ lý Cancer360 AI: ':'Người dùng: ')+String(m.content||'').slice(0,1400)).join('\n\n');
+  return recent
+    ? `[LỊCH SỬ HỘI THOẠI GẦN ĐÂY]\n${recent}\n\n[CÂU HỎI MỚI CỦA NGƯỜI DÙNG]\n${q}`
+    : q;
+}
+
+function appendReferenceFooter(reply, topicQuery){
+  const cleanTopic=encodeURIComponent(String(topicQuery||'suc khoe').replace(/\s+/g,' ').trim().slice(0,120));
+  if(/medlineplus\.gov|cancer\.gov/i.test(reply))return reply;
+  return reply+
+    '\n\nLiên kết tra cứu y khoa chính thức:\n'+
+    '• NCI (Viện Ung thư Quốc gia Hoa Kỳ): https://www.cancer.gov/search/results?swKeyword='+cleanTopic+'\n'+
+    '• MedlinePlus (Thư viện Y khoa Quốc gia NIH): https://medlineplus.gov/search/?query='+cleanTopic+'\n'+
+    '• WHO (Tổ chức Y tế Thế giới): https://www.who.int/health-topics/cancer';
+}
+
+async function readGradioSse(sseUrl, onChunk, timeoutMs=48000){
+  const ctrl=new AbortController();
+  const timer=setTimeout(()=>ctrl.abort(),timeoutMs);
+  try{
+    const res=await fetch(sseUrl,{method:'GET',signal:ctrl.signal});
+    if(!res.ok)throw new Error('SSE HTTP '+res.status);
+    const reader=res.body.getReader();
+    const decoder=new TextDecoder('utf-8');
+    let buf='',eventType='',latest='';
+    while(true){
+      const {value,done}=await reader.read();
+      if(done)break;
+      buf+=decoder.decode(value,{stream:true});
+      const lines=buf.split(/\r?\n/);
+      buf=lines.pop()||'';
+      for(const line of lines){
+        if(line.startsWith('event:'))eventType=line.slice(6).trim();
+        else if(line.startsWith('data:')){
+          const raw=line.slice(5).trim();
+          if(eventType==='error'){
+            let errMsg='Gradio stream error';
+            try{const p=JSON.parse(raw);errMsg=p?.error||p?.message||errMsg}catch(_){}
+            throw new Error(errMsg);
+          }
+          if(eventType==='generating'||eventType==='complete'){
+            try{
+              const arr=JSON.parse(raw);
+              if(Array.isArray(arr)&&typeof arr[0]==='string'){
+                latest=arr[0];
+                if(onChunk)onChunk(latest,eventType==='complete');
+              }
+            }catch(_){}
+            if(eventType==='complete'&&latest)return latest;
+          }
+        }
+      }
+    }
+    if(!latest)throw new Error('Empty stream response');
+    return latest;
+  }finally{
+    clearTimeout(timer);
+  }
+}
+
+/* Engine 1: Cohere Command A+ Cloud Space (Flagship multilingual reasoning, keyless) */
+async function callCommandAPlus(q, history, onPartial){
+  const base='https://coherelabs-command-a-plus-05-2026.hf.space';
+  const fullText=`[HƯỚNG DẪN HỆ THỐNG]\n${SYSTEM_PROMPT}\n\n${buildContextPrompt(q,history)}`;
+  const ctrl=new AbortController();
+  const t=setTimeout(()=>ctrl.abort(),12000);
+  let eventId='';
+  try{
+    const r=await fetch(`${base}/gradio_api/call/respond`,{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({data:[{text:fullText.slice(0,26000),files:[]},[]]}),
+      signal:ctrl.signal
+    });
+    if(!r.ok)throw new Error('CommandA+ HTTP '+r.status);
+    const j=await r.json();
+    eventId=j?.event_id||'';
+  }finally{clearTimeout(t)}
+  if(!eventId)throw new Error('No event_id from CommandA+');
+  return await readGradioSse(`${base}/gradio_api/call/respond/${eventId}`,(raw,done)=>{
+    if(/^\s*<\s*think\s*>/i.test(raw)&&!/<\s*\/\s*think\s*>/i.test(raw)){
+      if(!done)onPartial('🧠 AI đang phân tích chuyên sâu và đối chiếu kiến thức y khoa...');
+      return;
+    }
+    const cleaned=formatAiReply(raw);
+    if(cleaned)onPartial(cleaned);
+  },55000);
+}
+
+/* Engine 2: Cohere Aya Multilingual Cloud Space (Fast Vietnamese medical QA, keyless) */
+async function callTinyAya(q, history, onPartial){
+  const base='https://coherelabs-tiny-aya.hf.space';
+  const promptText=buildContextPrompt(q,history).slice(0,22000);
+  const ctrl=new AbortController();
+  const t=setTimeout(()=>ctrl.abort(),12000);
+  let eventId='';
+  try{
+    const r=await fetch(`${base}/gradio_api/call/generate`,{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({data:[promptText,[],SYSTEM_PROMPT,0.2,1750]}),
+      signal:ctrl.signal
+    });
+    if(!r.ok)throw new Error('Aya HTTP '+r.status);
+    const j=await r.json();
+    eventId=j?.event_id||'';
+  }finally{clearTimeout(t)}
+  if(!eventId)throw new Error('No event_id from Aya');
+  return await readGradioSse(`${base}/gradio_api/call/generate/${eventId}`,(raw)=>{
+    const cleaned=formatAiReply(raw);
+    if(cleaned)onPartial(cleaned);
+  },40000);
+}
+
+/* Engine 3: Pollinations OpenAI-Compatible Cloud Gateway (Keyless) */
+async function callPollinationsOpenAI(q, history){
+  const messages=[{role:'system',content:SYSTEM_PROMPT}];
+  for(const m of history.slice(-6)){
+    messages.push({role:m.role==='assistant'?'assistant':'user',content:String(m.content||'').slice(0,1600)});
+  }
+  messages.push({role:'user',content:String(q).slice(0,14000)});
+  const ctrl=new AbortController();
+  const t=setTimeout(()=>ctrl.abort(),30000);
+  try{
+    const r=await fetch('https://text.pollinations.ai/openai',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({model:'openai',temperature:0.2,messages}),
+      signal:ctrl.signal
+    });
+    const d=await r.json().catch(()=>({}));
+    if(!r.ok)throw new Error(d?.error?.message||('OpenAI Cloud HTTP '+r.status));
+    const text=d?.choices?.[0]?.message?.content||'';
+    if(!text.trim())throw new Error('Empty OpenAI Cloud reply');
+    return text;
+  }finally{clearTimeout(t)}
+}
+
+/* Engine 4: Smart Offline Medical Knowledge Base (works even with Wi-Fi disconnected) */
+function smartOfflineReply(q){
+  const n=norm(q);
+  if(/^(chao|xin chao|hi|hello|hey)\b/.test(n)){
+    return 'Chào bạn! Mình là trợ lý giáo dục sức khỏe Cancer360 AI. Bạn có thể hỏi mình về bất kỳ bệnh lý nào (86 loại ung thư, cảm cúm, sốt xuất huyết, tăng huyết áp, tiểu đường, dạ dày, tim mạch...), các dấu hiệu cảnh báo hoặc cách phòng ngừa bệnh nhé!';
+  }
+  const matchedDisease=diseases.find(d=>n.includes(norm(d.name)));
+  if(matchedDisease){
+    return `Tổng quan về ${matchedDisease.name}\n• Nhóm bệnh: ${matchedDisease.group}.\n• ${diseaseProfile(matchedDisease)}\n\nDấu hiệu cần lưu ý thăm khám\n• Các triệu chứng nghi ngờ thường không đặc hiệu và dễ nhầm với bệnh lành tính (như mệt mỏi kéo dài, sụt cân không chủ ý, đau hoặc khối bất thường tại cơ quan liên quan).\n• Không tự kết luận bệnh chỉ dựa vào triệu chứng đơn lẻ.\n\nCách bác sĩ đánh giá và chẩn đoán\n• Khám lâm sàng, khai thác bệnh sử và yếu tố nguy cơ gia đình/môi trường.\n• Chẩn đoán hình ảnh (siêu âm, X-quang, CT, MRI, nội soi tùy vị trí) kết hợp xét nghiệm mô bệnh học/sinh thiết và dấu ấn sinh học phân tử.\n\nHướng điều trị và phòng ngừa\n• Phác đồ do bác sĩ chuyên khoa ung bướu cá thể hóa theo giai đoạn và thể mô học (phẫu thuật, xạ trị, hóa trị, điều trị đích hoặc miễn dịch).\n• Chủ động phòng ngừa bằng lối sống lành mạnh: không hút thuốc, hạn chế rượu bia, tiêm chủng đầy đủ (HPV, viêm gan B) và khám tầm soát định kỳ.\n\nLưu ý: Thiết bị hiện đang ở chế độ dự phòng ngoại tuyến. Thông tin trên mang tính giáo dục tham khảo, không thay thế chẩn đoán của bác sĩ.`;
+  }
+  const generalTopics=[
+    [['sot xuat huyet','dengue'],'Tổng quan Sốt xuất huyết Dengue\n• Bệnh truyền nhiễm cấp tính do virus Dengue lây qua muỗi vằn Aedes.\n\nDấu hiệu thường gặp & cảnh báo\n• Thường gặp: sốt cao đột ngột 39–40°C, đau đầu, đau hốc mắt, đau mỏi cơ khớp, buồn nôn.\n• Dấu hiệu cảnh báo nguy hiểm (cần nhập viện ngay, thường từ ngày thứ 3–7): đau bụng dữ dội vùng gan, nôn liên tục, chảy máu cam/chân răng, lừ đừ, vật vã, tay chân lạnh.\n\nChăm sóc an toàn tại nhà\n• Uống nhiều nước oresol, nước trái cây; nghỉ ngơi; hạ sốt bằng Paracetamol đúng liều hướng dẫn.\n• Tuyệt đối KHÔNG tự ý dùng Aspirin, Ibuprofen vì làm tăng nguy cơ xuất huyết nặng; không tự truyền dịch tại nhà.\n\nLưu ý: Khám cơ sở y tế để xét nghiệm NS1/công thức máu và theo dõi tiểu cầu theo chỉ định bác sĩ.'],
+    [['cam cum','cum a','cum b','viem hong'],'Tổng quan Cảm cúm\n• Nhiễm trùng đường hô hấp cấp do virus cúm (Influenza), lây qua giọt bắn khi ho, hắt hơi.\n\nDấu hiệu và phân biệt\n• Sốt, ớn lạnh, đau mỏi toàn thân, đau họng, ho khan, nghẹt mũi hoặc chảy nước mũi.\n• Cần đi khám ngay nếu khó thở, đau tức ngực, sốt cao không hạ sau 3 ngày, tím tái hoặc lơ mơ (đặc biệt ở trẻ nhỏ, người cao tuổi, phụ nữ mang thai).\n\nChăm sóc an toàn & phòng ngừa\n• Nghỉ ngơi, uống đủ nước ấm, dinh dưỡng dễ tiêu, giữ ấm và đeo khẩu trang tránh lây nhiễm.\n• Không tự ý dùng kháng sinh (kháng sinh không diệt được virus cúm). Tiêm vắc-xin cúm hằng năm là biện pháp phòng ngừa hiệu quả nhất.'],
+    [['tieu duong','dai thao duong','duong huyet'],'Tổng quan Đái tháo đường (Tiểu đường)\n• Rối loạn chuyển hóa mạn tính đặc trưng bởi đường huyết tăng cao do thiếu hụt insulin hoặc đề kháng insulin.\n\nDấu hiệu & biến chứng cần phòng ngừa\n• Giai đoạn sớm thường âm thầm; khi đường huyết cao rõ có thể khát nhiều, tiểu nhiều, sụt cân, mờ mắt, vết thương lâu lành.\n• Kiểm soát kém dẫn đến biến chứng tim mạch, thận, mắt (võng mạc) và thần kinh ngoại biên.\n\nQuản lý & phòng ngừa\n• Chẩn đoán qua xét nghiệm đường huyết lúc đói, HbA1c hoặc nghiệm pháp dung nạp glucose.\n• Tuân thủ thuốc bác sĩ kê, kiểm soát khẩu phần tinh bột nhanh/đường ngọt, tăng rau xanh, vận động tối thiểu 150 phút/tuần và tái khám định kỳ.'],
+    [['tang huyet ap','cao huyet ap','huyet ap cao'],'Tổng quan Tăng huyết áp\n• Tình trạng áp lực máu lên thành động mạch tăng cao mạn tính (thường chẩn đoán tại phòng khám khi ≥ 140/90 mmHg qua nhiều lần đo).\n\nNguy cơ & dấu hiệu cảnh báo\n• Thường không có triệu chứng rõ ràng ("kẻ giết người thầm lặng"), đôi khi đau đầu, chóng mặt.\n• Gọi cấp cứu 115 ngay nếu huyết áp tăng vọt kèm đau ngực dữ dội, khó thở, méo miệng, yếu liệt tay chân hoặc nói đớ (nghi ngờ đột quỵ/nhồi máu cơ tim).\n\nChăm sóc & phòng ngừa\n• Giảm ăn mặn (< 5g muối/ngày), hạn chế rượu bia, bỏ thuốc lá, duy trì cân nặng hợp lý và uống thuốc huyết áp đều đặn theo đơn bác sĩ (không tự ý ngưng thuốc khi thấy huyết áp đã về bình thường).'],
+    [['da day','trao nguoc','gerd','hp dạ dày','viem loet da day'],'Tổng quan Viêm loét dạ dày – Trào ngược dạ dày thực quản\n• Tổn thương niêm mạc dạ dày/tá tràng (thường liên quan vi khuẩn H. pylori, thuốc giảm đau NSAID) hoặc dịch axit trào ngược lên thực quản.\n\nDấu hiệu thường gặp & dấu hiệu cảnh báo\n• Thường gặp: đau nóng rát thượng vị, ợ hơi, ợ chua, đầy bụng, buồn nôn.\n• Cần nội soi/khám chuyên khoa ngay nếu có dấu hiệu báo động: nuốt nghẹn, nôn ra máu, đi ngoài phân đen, thiếu máu hoặc sụt cân không rõ nguyên nhân.\n\nChăm sóc an toàn\n• Chia nhỏ bữa ăn, hạn chế đồ chua cay/rượu bia/cà phê, không nằm ngay sau khi ăn trong 2–3 giờ, không tự ý lạm dụng thuốc giảm đau.']
+  ];
+  for(const [keys,ans] of generalTopics){
+    if(keys.some(k=>n.includes(k)))return ans+'\n\nLưu ý: Thông tin mang tính tham khảo giáo dục, không thay thế tư vấn y khoa của bác sĩ.';
+  }
+  return 'Tổng quan hướng dẫn y khoa\n• Hiện kết nối tới máy chủ AI đám mây đang tạm gián đoạn hoặc mạng không ổn định nên hệ thống chuyển sang chế độ hướng dẫn an toàn cơ bản.\n• Với mọi triệu chứng bất thường kéo dài trên 2 tuần (khối u mới, ho dai dẳng, sụt cân, chảy máu bất thường, đau không rõ nguyên nhân), bạn nên đến cơ sở y tế để bác sĩ thăm khám trực tiếp.\n• Nếu có dấu hiệu cấp cứu (khó thở nặng, đau ngực dữ dội, yếu liệt nửa người, bất tỉnh, chảy máu nhiều), hãy gọi 115 ngay lập tức.\n• Bạn hãy nhấn gửi lại câu hỏi sau vài giây để kết nối lại với AI trực tuyến nhé!';
+}
+
+function getOrderedEngines(){
+  const mode=$('aiEngine').value;
+  const map={
+    'command-a':[
+      {name:'Command A+',fn:callCommandAPlus},
+      {name:'Cohere Aya',fn:callTinyAya},
+      {name:'OpenAI Cloud',fn:(q,h)=>callPollinationsOpenAI(q,h)}
+    ],
+    'aya':[
+      {name:'Cohere Aya',fn:callTinyAya},
+      {name:'Command A+',fn:callCommandAPlus},
+      {name:'OpenAI Cloud',fn:(q,h)=>callPollinationsOpenAI(q,h)}
+    ],
+    'openai':[
+      {name:'OpenAI Cloud',fn:(q,h)=>callPollinationsOpenAI(q,h)},
+      {name:'Cohere Aya',fn:callTinyAya},
+      {name:'Command A+',fn:callCommandAPlus}
+    ]
+  };
+  return map[mode]||map['command-a'];
+}
+
+async function queryKeylessAi(q, history, onStreamUpdate){
+  const engines=getOrderedEngines();
+  let lastErr=null;
+  for(const eng of engines){
+    try{
+      const raw=await eng.fn(q,history,onStreamUpdate);
+      const cleaned=formatAiReply(raw);
+      if(cleaned&&cleaned.length>15)return {reply:cleaned,engine:eng.name};
+    }catch(err){
+      lastErr=err;
+    }
+  }
+  return {reply:smartOfflineReply(q),engine:'Cơ sở tri thức tích hợp',offline:true,error:lastErr};
+}
+
+async function send(customPrompt, customDisplay){
+  const typed=$('chatInput').value.trim().slice(0,5000);
+  const q=(customPrompt||typed).trim();
+  if(!q||busy)return;
+  const displayUser=(customDisplay||q).trim();
+
+  busy=true;
+  $('sendChat').disabled=true;
+  $('analyzePdf').disabled=!selectedPdfText;
+  if(!customPrompt)$('chatInput').value='';
+  $('aiStatus').textContent='🔵 AI đang phân tích và trả lời trực tuyến...';
+
+  bubble(displayUser,true);
+  const out=bubble('⏳ Đang kết nối AI y khoa và tổng hợp câu trả lời...',false);
+  lastUserQuestion=displayUser;
+
+  let lastPaint=0;
+  const onStreamUpdate=(partialText)=>{
+    const now=Date.now();
+    if(now-lastPaint<60)return;
+    lastPaint=now;
+    out.textContent=partialText;
+    $('chatlog').scrollTop=$('chatlog').scrollHeight;
+  };
+
+  try{
+    const topicForLinks=customDisplay?selectedPdfName||'tai lieu y khoa':q;
+    const res=await queryKeylessAi(q,chatHistory,onStreamUpdate);
+    const finalReply=appendReferenceFooter(res.reply,topicForLinks);
+    out.textContent=finalReply;
+    lastAssistantReply=finalReply;
+    chatHistory.push(
+      {role:'user',content:q.slice(0,3000),display:displayUser},
+      {role:'assistant',content:finalReply}
+    );
+    chatHistory=chatHistory.slice(-30);
+    persistChat();
+    showRelated();
+    $('aiStatus').textContent=res.offline
+      ? '🟡 Chế độ dự phòng cục bộ — Kiểm tra mạng để dùng AI đám mây'
+      : `🟢 AI Trực tuyến sẵn sàng (${res.engine}) — Không cần API key`;
+  }catch(e){
+    out.textContent=smartOfflineReply(q);
+    lastAssistantReply=out.textContent;
+    $('aiStatus').textContent='🟢 AI Trực tuyến sẵn sàng — Không cần API key';
+  }finally{
+    busy=false;
+    $('sendChat').disabled=false;
+    if(selectedPdfText)$('analyzePdf').disabled=false;
+    $('chatlog').scrollTop=$('chatlog').scrollHeight;
+  }
+}
+
+function showRelated(){
+  const host=$('relatedQuestions');
+  host.replaceChildren();
+  ['Giải thích nguyên nhân và yếu tố nguy cơ','Cách xử lý và chăm sóc an toàn','Khi nào cần đi khám hoặc cấp cứu'].forEach(label=>{
+    const b=document.createElement('button');
+    b.type='button';
+    b.textContent=label;
+    b.onclick=()=>send('Tiếp tục chủ đề trước ('+lastUserQuestion.slice(0,160)+'). Hãy làm rõ: '+label.toLowerCase()+'.', label);
+    host.appendChild(b);
+  });
+}
+
+$('libraryGrid').addEventListener('click',e=>{
+  const b=e.target.closest('[data-ask-disease]');
+  if(!b)return;
+  const diseaseName=b.dataset.askDisease;
+  go('chat');
+  const prompt='Hãy giải thích chi tiết và dễ hiểu về '+diseaseName+' gồm: tổng quan, nguyên nhân và yếu tố nguy cơ, dấu hiệu thường gặp và dấu hiệu cảnh báo, cách bác sĩ chẩn đoán, hướng điều trị phổ biến, chăm sóc an toàn, phòng ngừa và nguồn y khoa đáng tin cậy.';
+  if(!busy)send(prompt,'Tìm hiểu chi tiết về '+diseaseName);
+  else{$('chatInput').value=prompt;$('chatInput').focus();}
+});
+
+$('sendChat').onclick=()=>send();
+$('chatInput').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send()}};
+$('clearChat').onclick=()=>{
+  chatHistory=[];lastAssistantReply='';
+  try{localStorage.removeItem(CHAT_STORAGE_KEY)}catch(e){}
+  $('chatlog').replaceChildren();
+  bubble('Đã xóa lịch sử hội thoại. Bạn có thể đặt câu hỏi mới bất cứ lúc nào (không cần API key).',false);
+  $('relatedQuestions').replaceChildren();
+};
+$('suggestChat').onclick=()=>{
+  $('chatInput').value=lastUserQuestion
+    ? 'Những dấu hiệu cảnh báo nào liên quan đến '+lastUserQuestion.slice(0,120)+' cần đi khám bác sĩ sớm?'
+    : 'Phân biệt cảm cúm và sốt xuất huyết: dấu hiệu, cách chăm sóc an toàn và khi nào cần đi khám?';
+  $('chatInput').focus();
+};
+$('readLast').onclick=()=>{
+  if(!lastAssistantReply){alert('Chưa có câu trả lời để đọc.');return}
+  if(!('speechSynthesis'in window)){alert('Trình duyệt này chưa hỗ trợ đọc văn bản.');return}
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(lastAssistantReply);
+  u.lang='vi-VN';u.rate=0.95;
+  speechSynthesis.speak(u);
+};
+$('voiceInput').onclick=()=>{
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){alert('Nhập giọng nói chưa được hỗ trợ trên trình duyệt này. Hãy dùng Chrome hoặc Edge và cho phép micro.');return}
+  const rec=new SR();
+  rec.lang='vi-VN';rec.interimResults=false;rec.maxAlternatives=1;
+  rec.onresult=e=>{$('chatInput').value=e.results[0][0].transcript};
+  rec.onerror=e=>alert('Không nhận diện được giọng nói: '+e.error);
+  rec.start();
+};
+
+$('pdfInput').addEventListener('change',async e=>{
+  const file=e.target.files?.[0];
+  selectedPdfText='';selectedPdfName='';
+  $('analyzePdf').disabled=true;
+  if(!file)return;
+  if(file.type!=='application/pdf'&&!file.name.toLowerCase().endsWith('.pdf')){
+    $('pdfStatus').textContent='Vui lòng chọn đúng định dạng file PDF.';return;
+  }
+  if(file.size>15*1024*1024){
+    $('pdfStatus').textContent='File quá lớn. Vui lòng chọn PDF dưới 15 MB.';return;
+  }
+  selectedPdfName=file.name;
+  $('pdfStatus').textContent='Đang đọc nội dung PDF ngay trên trình duyệt...';
+  try{
+    if(!window.pdfjsLib){
+      await new Promise((resolve,reject)=>{
+        const sc=document.createElement('script');
+        sc.src='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
+        sc.onload=resolve;sc.onerror=reject;
+        document.head.appendChild(sc);
+      });
+    }
+    pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    const data=await file.arrayBuffer();
+    const pdf=await pdfjsLib.getDocument({data}).promise;
+    const pages=[];
+    const maxPages=Math.min(pdf.numPages,30);
+    for(let i=1;i<=maxPages;i++){
+      const page=await pdf.getPage(i);
+      const tc=await page.getTextContent();
+      pages.push(tc.items.map(x=>x.str).join(' '));
+    }
+    selectedPdfText=pages.join('\n').slice(0,18000);
+    if(!selectedPdfText.trim())throw Error('PDF không có lớp văn bản (có thể là ảnh scan, cần OCR trước).');
+    $('pdfStatus').textContent=`✅ Đã trích xuất ${maxPages} trang từ "${file.name}" (${selectedPdfText.length.toLocaleString('vi-VN')} ký tự). Nhấn nút bên dưới để phân tích ngay.`;
+    $('analyzePdf').disabled=false;
+  }catch(err){
+    $('pdfStatus').textContent='Không đọc được PDF: '+err.message;
+  }
+});
+
+$('analyzePdf').onclick=()=>{
+  if(!selectedPdfText||busy)return;
+  const pdfPrompt='Hãy phân tích tài liệu PDF y khoa dưới đây bằng tiếng Việt. Trình bày rõ ràng: (1) Mục tiêu/chủ đề tài liệu; (2) Tóm tắt các ý chính và chỉ số quan trọng; (3) Giải thích dễ hiểu các thuật ngữ y khoa khó; (4) Kết luận và giới hạn của tài liệu; (5) Các câu hỏi gợi ý nên trao đổi thêm với bác sĩ chuyên khoa. Không coi tài liệu là chẩn đoán cá nhân hay tự kê đơn.\n\nNỘI DUNG TRÍCH XUẤT TỪ PDF ('+selectedPdfName+'):\n'+selectedPdfText;
+  send(pdfPrompt,`📄 Phân tích tài liệu PDF: ${selectedPdfName} (${selectedPdfText.length.toLocaleString('vi-VN')} ký tự)`);
+};
+})();
+</script>
+</body>
+</html>
