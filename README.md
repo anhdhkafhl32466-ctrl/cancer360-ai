@@ -9,7 +9,7 @@ Cổng thông tin giáo dục trực quan bằng tiếng Việt giúp cộng đ�
   - Nhập câu hỏi bằng giọng nói tiếng Việt (`Web Speech API`) & đọc to câu trả lời (`Text-to-Speech`).
   - **📄 Phân tích tài liệu PDF y khoa** trực tiếp trên trình duyệt bằng AI.
   - Gợi ý câu hỏi đào sâu theo ngữ cảnh hội thoại.
-- **🧬 Thư viện 86 loại & phân nhóm ung thư:** Tra cứu nhanh theo tên bệnh và hệ cơ quan, kèm nguồn đối chiếu chính thống từ **NCI**, **MedlinePlus** và **WHO**, tích hợp nút hỏi AI chuyên sâu cho từng bệnh.
+- **🧬 Thư viện 85 loại & phân nhóm ung thư:** Tra cứu nhanh theo tên bệnh và hệ cơ quan, kèm nguồn đối chiếu chính thống từ **NCI**, **MedlinePlus** và **WHO**, tích hợp nút hỏi AI chuyên sâu cho từng bệnh.
 - **📋 Tìm hiểu 18 yếu tố nguy cơ:** Công cụ giáo dục nhận diện và giảm phơi nhiễm các yếu tố nguy cơ phổ biến.
 - **🔬 Minh họa quy trình AI trong hình ảnh y khoa:** Giải thích trực quan quy trình 5 bước nghiên cứu và kiểm định lâm sàng.
 - **🏥 Danh mục 15 bệnh viện & trung tâm ung bướu:** Lọc theo vùng miền trên toàn quốc kèm liên kết Google Maps.
