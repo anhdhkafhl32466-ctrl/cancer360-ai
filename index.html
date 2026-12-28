@@ -1061,8 +1061,8 @@ $('analyzeRecordBtn').addEventListener('click',async()=>{
   };
 
   const pipeline=[
-    {name:'Command A+ Vision',fn:()=>callCommandAPlusVision(recordImages,prompt,onPartial)},
     {name:'Command A Vision',fn:()=>callCommandAVisionDedicated(recordImages,prompt,onPartial)},
+    {name:'Command A+ Vision',fn:()=>callCommandAPlusVision(recordImages,prompt,onPartial)},
     {name:'OCR + Cloud AI',fn:()=>callBrowserOcrFallback(recordImages,prompt,onPartial)}
   ];
 
