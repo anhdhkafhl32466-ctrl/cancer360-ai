@@ -7,6 +7,7 @@ Cổng thông tin giáo dục trực quan bằng tiếng Việt giúp cộng đ�
 - **🤖 Cancer360 AI Chat (Không cần API key):** Hỏi đáp trực tuyến bằng tiếng Việt về tất cả các loại bệnh lý (ung thư, tim mạch, hô hấp, tiêu hóa, truyền nhiễm, nội tiết...), triệu chứng, cách chăm sóc an toàn và phòng ngừa. Hỗ trợ:
   - Kết nối đa luồng AI đám mây tự động chuyển đổi dự phòng (Multi-Engine Cloud AI + Cơ sở tri thức y khoa tích hợp sẵn).
   - Nhập câu hỏi bằng giọng nói tiếng Việt (`Web Speech API`) & đọc to câu trả lời (`Text-to-Speech`).
+  - **📷 Gửi & phân tích ảnh bệnh án trực tiếp ngay trong khung Chat** (hỗ trợ chọn ảnh, kéo thả hoặc dán `Ctrl+V`) lẫn trong mục **🔬 AI hình ảnh**.
   - **📄 Phân tích tài liệu PDF y khoa** trực tiếp trên trình duyệt bằng AI.
   - Gợi ý câu hỏi đào sâu theo ngữ cảnh hội thoại.
 - **🔬 AI Vision phân tích ảnh hồ sơ bệnh án (Không cần API key):** Cho phép bệnh nhân tải lên hoặc chụp/kéo thả/dán (`Ctrl+V`) tới 5 ảnh hồ sơ bệnh án, phiếu xét nghiệm máu/sinh hóa, kết quả siêu âm – nội soi – giải phẫu bệnh hoặc đơn thuốc. AI tự động đọc nội dung trên ảnh, giải thích dễ hiểu về bệnh lý & các chỉ số bất thường, đưa ra lời khuyên chăm sóc – ăn uống – dấu hiệu cảnh báo và hỗ trợ chuyển tiếp sang Chatbot để hỏi đáp chuyên sâu.
