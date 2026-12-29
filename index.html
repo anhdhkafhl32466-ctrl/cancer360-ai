@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Cancer360 AI - cổng thông tin giáo dục về ung thư và sức khỏe tích hợp AI miễn phí không cần API key">
 <title>Cancer360 AI | Website giáo dục ung thư & sức khỏe</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" crossorigin="anonymous">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" crossorigin="anonymous"></script>
 <style>
 :root{font-family:system-ui,-apple-system,Segoe UI,Arial,sans-serif;color:#163451;background:#f1f7fb}
 *{box-sizing:border-box}
@@ -70,6 +72,43 @@ summary{cursor:pointer;font-weight:650}
 .preview-item .remove-img{position:absolute;top:10px;right:10px;width:28px;height:28px;padding:0;border-radius:50%;background:#102a42cc;color:white;font-size:14px;line-height:28px}
 .preview-caption{font-size:12px;color:#476578;margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .analysis-box{background:#f8fcff;border:1px solid #c4dfee;border-left:5px solid #087ba2;border-radius:14px;padding:18px;margin-top:14px;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;line-height:1.62}
+.gps-panel{background:linear-gradient(135deg,#e7f6fd,#f7fcff);border:1px solid #c3dfee;border-radius:18px;padding:18px;margin:14px 0}
+.gps-bar{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin:10px 0}
+.gps-bar button,.gps-bar select,.gps-bar a.btn-link{margin:0}
+.btn-gps{background:#097969;color:white}
+.btn-gps.watching{background:#055a4e;box-shadow:0 0 0 3px #09796938}
+.btn-emergency{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:#c92a2a;color:white;text-decoration:none;padding:11px 15px;border-radius:10px;font-weight:700}
+.btn-emergency:hover{opacity:.92}
+.map-shell{background:white;border:1px solid #c8dfed;border-radius:18px;padding:14px;margin:14px 0;box-shadow:0 4px 16px #103b580d}
+.map-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.map-tabs button{background:#eaf4fa;color:#08567e;border:1px solid #c4dce9;padding:9px 14px;font-size:14px}
+.map-tabs button.active{background:#076b9c;color:white;border-color:#076b9c}
+.hosp-map{height:430px;width:100%;border-radius:13px;border:1px solid #cfe2ee;z-index:1;background:#e8f1f6}
+.gmap-frame{width:100%;height:430px;border:1px solid #cfe2ee;border-radius:13px;background:#eef5f9}
+.route-banner{background:linear-gradient(120deg,#e6f7f2,#f2faff);border:1px solid #9fd8cb;border-left:5px solid #097969;border-radius:14px;padding:15px;margin-top:12px}
+.route-stats{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0}
+.route-metric{background:white;border:1px solid #cde4ec;border-radius:10px;padding:8px 13px;font-size:14px}
+.route-metric b{color:#075c88;font-size:16px}
+.route-steps{max-height:210px;overflow-y:auto;background:white;border:1px solid #d5e6f0;border-radius:10px;padding:10px 14px;margin-top:8px;font-size:13.5px}
+.route-steps li{margin:6px 0;line-height:1.45}
+.hosp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(315px,1fr));gap:16px;margin:18px 0}
+.hosp-card{display:flex;flex-direction:column;justify-content:space-between;position:relative;transition:border-color .18s,box-shadow .18s}
+.hosp-card.selected{border:2px solid #076b9c;box-shadow:0 6px 20px #076b9c22}
+.hosp-badges{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:6px}
+.pill-dist{background:#dff3ff;color:#055887}
+.pill-nearest{background:#d4f5e9;color:#065f46;border:1px solid #8ee0c1}
+.pill-local{background:#fff2d9;color:#8a5200}
+.hosp-meta{font-size:14px;line-height:1.55;margin:6px 0;color:#23435c}
+.hosp-meta div{margin:5px 0}
+.hotline-row{display:flex;flex-wrap:wrap;gap:7px;margin:9px 0}
+.hotline-chip{display:inline-flex;align-items:center;gap:5px;background:#e8f8f2;color:#07664e;border:1px solid #9edcc6;padding:6px 11px;border-radius:9px;text-decoration:none;font-weight:700;font-size:13.5px}
+.hotline-chip:hover{background:#d4f3e7}
+.hotline-chip.alt{background:#eef6fc;color:#075985;border-color:#b9d8ec}
+.hosp-actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px;padding-top:10px;border-top:1px solid #e7eff5}
+.hosp-actions button,.hosp-actions a{flex:1;min-width:110px;text-align:center;text-decoration:none;padding:9px 10px;border-radius:9px;font-size:13.5px;font-weight:650}
+.link-gmap{background:#eef6fb;color:#075c88;border:1px solid #bdd7e8;display:inline-flex;align-items:center;justify-content:center}
+.user-gps-dot{width:18px;height:18px;background:#0b74de;border:3px solid white;border-radius:50%;box-shadow:0 0 0 6px #0b74de44}
+.hosp-pin{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;color:white;font-size:15px;border:2px solid white;box-shadow:0 2px 7px #0000003b}
 .status-good{color:#08745d}
 .status-warn{color:#9a6500}
 footer{text-align:center;color:#567083;padding:25px;line-height:1.6}
@@ -236,10 +275,66 @@ a{color:#086e9e}
 </section>
 
 <section id="hospital">
-  <h2>🏥 Tìm cơ sở y tế</h2>
-  <p>Danh sách tên cơ sở tham khảo. Xác nhận địa chỉ, chuyên khoa, dịch vụ và lịch khám từ nguồn chính thức trước khi đến.</p>
-  <select id="region"><option value="">Tất cả vùng</option></select>
-  <div class="grid" id="hospitalGrid"></div>
+  <h2>🏥 Tìm Bệnh viện Gần Bạn Nhất • Bản đồ GPS, Tuyến đường & Hotline</h2>
+  <p class="muted">Định vị GPS thực tế để tìm các bệnh viện ung bướu, đa khoa và cơ sở y tế gần bạn nhất, xem tuyến đường di chuyển trực tiếp trên Google Maps, tra cứu chuyên khoa và gọi ngay Hotline đặt khám / cấp cứu.</p>
+
+  <div class="gps-panel">
+    <div id="gpsStatusText" style="font-weight:650;color:#075078">📍 Nhấn “Định vị GPS vị trí của tôi” để cập nhật tọa độ thực tế, tự động tìm bệnh viện gần nhất và vẽ tuyến đường đi.</div>
+    <div class="gps-bar">
+      <button id="btnGpsLocate" type="button" class="btn-gps">📍 Định vị GPS vị trí của tôi</button>
+      <button id="btnGpsWatch" type="button" class="btn-secondary">🛰️ Theo dõi vị trí liên tục: Tắt</button>
+      <select id="scanRadius" style="width:auto;min-width:185px;padding:10px 12px;background:white" aria-label="Bán kính quét bệnh viện quanh bạn">
+        <option value="5">📡 Quét quanh tôi: 5 km</option>
+        <option value="10" selected>📡 Quét quanh tôi: 10 km</option>
+        <option value="25">📡 Quét quanh tôi: 25 km</option>
+      </select>
+      <button id="btnRescanNearby" type="button" class="btn-secondary" disabled>🔄 Quét bệnh viện lân cận</button>
+      <a href="tel:115" class="btn-emergency" title="Gọi cấp cứu y tế toàn quốc 115">🚨 Cấp cứu: 115</a>
+    </div>
+    <div class="row" style="margin-top:8px">
+      <input id="manualLocInput" placeholder="Hoặc nhập địa chỉ / quận / thành phố của bạn (VD: Cầu Giấy Hà Nội, Quận 7 TP.HCM, Đà Nẵng...)">
+      <button id="btnSetManualLoc" type="button" class="btn-secondary" style="white-space:nowrap">📌 Đặt vị trí này</button>
+    </div>
+  </div>
+
+  <div class="map-shell" id="hospitalMapSection">
+    <div class="ai-toolbar" style="margin:0 0 8px">
+      <div class="map-tabs" style="margin:0">
+        <button id="tabInteractiveMap" type="button" class="active">🗺️ Bản đồ Google tương tác & Tuyến đường</button>
+        <button id="tabEmbeddedGmap" type="button">🌐 Khung Google Maps trực tiếp</button>
+      </div>
+      <span class="mini" id="mapHintText">Nhấn vào bất kỳ ghim bệnh viện nào hoặc nút “🚗 Tuyến đường” để xem lộ trình chi tiết</span>
+    </div>
+
+    <div id="interactiveMapWrap">
+      <div id="hospitalMap" class="hosp-map" role="region" aria-label="Bản đồ bệnh viện và tuyến đường GPS"></div>
+    </div>
+    <div id="embeddedGmapWrap" hidden>
+      <iframe id="gmapEmbedFrame" class="gmap-frame" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Google Maps chỉ đường bệnh viện" src="https://www.google.com/maps?q=B%E1%BB%87nh+vi%E1%BB%87n+Ung+B%C6%B0%E1%BB%9Bu+Vi%E1%BB%87t+Nam&hl=vi&z=6&output=embed"></iframe>
+    </div>
+
+    <div id="routeBanner" class="route-banner" hidden aria-live="polite"></div>
+  </div>
+
+  <div class="card" style="padding:15px 18px;margin:14px 0">
+    <div class="grid" style="margin:0;align-items:center">
+      <div>
+        <label for="hospSearch" class="mini"><b>🔎 Tìm theo tên bệnh viện, tỉnh/thành, chuyên khoa hoặc số Hotline</b></label>
+        <input id="hospSearch" placeholder="VD: Bệnh viện K, Ung bướu, Chợ Rẫy, 1900..." style="margin:6px 0 0">
+      </div>
+      <div>
+        <label for="region" class="mini"><b>🗺️ Lọc theo vùng miền / nhóm cơ sở</b></label>
+        <select id="region" style="margin:6px 0 0">
+          <option value="">Tất cả cơ sở (Sắp xếp gần bạn nhất khi có GPS)</option>
+          <option value="__VERIFIED__">⭐ Bệnh viện Ung bướu & Tuyến đầu (21 BV chính thức)</option>
+          <option value="__LOCAL__">📡 Bệnh viện địa phương quét quanh vị trí GPS</option>
+        </select>
+      </div>
+    </div>
+    <p id="hospCountText" class="mini" style="margin:10px 0 0"></p>
+  </div>
+
+  <div class="hosp-grid" id="hospitalGrid"></div>
 </section>
 
 <section id="calendar">
@@ -288,14 +383,41 @@ const SYSTEM_PROMPT=`Bạn là Cancer360 AI, trợ lý giáo dục sức khỏe 
 
 const pages=[['home','🏠 Trang chủ'],['library','🧬 Thư viện'],['chat','🤖 Chatbot'],['risk','📋 Nguy cơ'],['images','🔬 AI hình ảnh'],['hospital','🏥 Bệnh viện'],['calendar','📅 Lịch'],['quiz','🎮 Trò chơi'],['help','🩺 Hỗ trợ']];
 $('nav').innerHTML=pages.map(([id,n])=>`<button type="button" data-go="${id}" class="${id==='home'?'active':''}">${n}</button>`).join('');
-function go(id){document.querySelectorAll('main section').forEach(e=>e.classList.toggle('active',e.id===id));document.querySelectorAll('nav button').forEach(e=>e.classList.toggle('active',e.dataset.go===id));window.scrollTo(0,0)}
+function go(id){
+  document.querySelectorAll('main section').forEach(e=>e.classList.toggle('active',e.id===id));
+  document.querySelectorAll('nav button').forEach(e=>e.classList.toggle('active',e.dataset.go===id));
+  window.scrollTo(0,0);
+  if(id==='hospital'&&window._c360ActivateHospitalTab)setTimeout(window._c360ActivateHospitalTab,60);
+}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(b.dataset.go)});
 
 const diseases=[{"name": "Ung thư phổi", "group": "Hô hấp"}, {"name": "Ung thư phổi tế bào nhỏ", "group": "Hô hấp"}, {"name": "Ung thư phổi không tế bào nhỏ", "group": "Hô hấp"}, {"name": "U trung biểu mô màng phổi", "group": "Hô hấp"}, {"name": "Ung thư vú", "group": "Vú"}, {"name": "Ung thư vú nam", "group": "Vú"}, {"name": "Ung thư biểu mô ống tuyến vú tại chỗ", "group": "Vú"}, {"name": "Ung thư thực quản", "group": "Tiêu hóa"}, {"name": "Ung thư dạ dày", "group": "Tiêu hóa"}, {"name": "Ung thư đại tràng", "group": "Tiêu hóa"}, {"name": "Ung thư trực tràng", "group": "Tiêu hóa"}, {"name": "Ung thư ruột non", "group": "Tiêu hóa"}, {"name": "Ung thư hậu môn", "group": "Tiêu hóa"}, {"name": "Ung thư ruột thừa", "group": "Tiêu hóa"}, {"name": "Ung thư gan", "group": "Tiêu hóa"}, {"name": "Ung thư đường mật", "group": "Tiêu hóa"}, {"name": "Ung thư túi mật", "group": "Tiêu hóa"}, {"name": "Ung thư tụy", "group": "Tiêu hóa"}, {"name": "U thần kinh nội tiết tụy", "group": "Tiêu hóa"}, {"name": "U mô đệm đường tiêu hóa GIST", "group": "Tiêu hóa"}, {"name": "Ung thư vòm họng", "group": "Đầu cổ"}, {"name": "Ung thư khoang miệng", "group": "Đầu cổ"}, {"name": "Ung thư lưỡi", "group": "Đầu cổ"}, {"name": "Ung thư môi", "group": "Đầu cổ"}, {"name": "Ung thư thanh quản", "group": "Đầu cổ"}, {"name": "Ung thư hạ họng", "group": "Đầu cổ"}, {"name": "Ung thư hầu họng", "group": "Đầu cổ"}, {"name": "Ung thư mũi xoang", "group": "Đầu cổ"}, {"name": "Ung thư tuyến nước bọt", "group": "Đầu cổ"}, {"name": "Ung thư cổ tử cung", "group": "Phụ khoa"}, {"name": "Ung thư nội mạc tử cung", "group": "Phụ khoa"}, {"name": "Sarcoma tử cung", "group": "Phụ khoa"}, {"name": "Ung thư buồng trứng", "group": "Phụ khoa"}, {"name": "Ung thư ống dẫn trứng", "group": "Phụ khoa"}, {"name": "Ung thư âm đạo", "group": "Phụ khoa"}, {"name": "Ung thư âm hộ", "group": "Phụ khoa"}, {"name": "Ung thư phúc mạc nguyên phát", "group": "Phụ khoa"}, {"name": "Ung thư tuyến tiền liệt", "group": "Tiết niệu và sinh dục nam"}, {"name": "Ung thư tinh hoàn", "group": "Tiết niệu và sinh dục nam"}, {"name": "Ung thư dương vật", "group": "Tiết niệu và sinh dục nam"}, {"name": "Ung thư thận", "group": "Tiết niệu và sinh dục nam"}, {"name": "Ung thư bể thận", "group": "Tiết niệu và sinh dục nam"}, {"name": "Ung thư niệu quản", "group": "Tiết niệu và sinh dục nam"}, {"name": "Ung thư bàng quang", "group": "Tiết niệu và sinh dục nam"}, {"name": "Ung thư niệu đạo", "group": "Tiết niệu và sinh dục nam"}, {"name": "U Wilms", "group": "Tiết niệu và sinh dục nam"}, {"name": "Bệnh bạch cầu cấp dòng lympho ALL", "group": "Máu và bạch huyết"}, {"name": "Bệnh bạch cầu cấp dòng tủy AML", "group": "Máu và bạch huyết"}, {"name": "Bệnh bạch cầu mạn dòng lympho CLL", "group": "Máu và bạch huyết"}, {"name": "Bệnh bạch cầu mạn dòng tủy CML", "group": "Máu và bạch huyết"}, {"name": "Bệnh bạch cầu tế bào tóc", "group": "Máu và bạch huyết"}, {"name": "U lympho Hodgkin", "group": "Máu và bạch huyết"}, {"name": "U lympho không Hodgkin", "group": "Máu và bạch huyết"}, {"name": "U lympho Burkitt", "group": "Máu và bạch huyết"}, {"name": "U lympho tế bào T ở da", "group": "Máu và bạch huyết"}, {"name": "Đa u tủy xương", "group": "Máu và bạch huyết"}, {"name": "Hội chứng loạn sản tủy", "group": "Máu và bạch huyết"}, {"name": "Tân sinh tăng sinh tủy", "group": "Máu và bạch huyết"}, {"name": "U nguyên bào thần kinh đệm", "group": "Não và thần kinh"}, {"name": "U nguyên bào tủy", "group": "Não và thần kinh"}, {"name": "U màng não ác tính", "group": "Não và thần kinh"}, {"name": "U màng nội tủy", "group": "Não và thần kinh"}, {"name": "U thần kinh đệm cầu não lan tỏa", "group": "Não và thần kinh"}, {"name": "U nguyên bào thần kinh", "group": "Não và thần kinh"}, {"name": "U quái dạng rhabdoid không điển hình", "group": "Não và thần kinh"}, {"name": "U hắc tố da", "group": "Da và mắt"}, {"name": "Ung thư biểu mô tế bào đáy", "group": "Da và mắt"}, {"name": "Ung thư biểu mô tế bào vảy da", "group": "Da và mắt"}, {"name": "Ung thư tế bào Merkel", "group": "Da và mắt"}, {"name": "U hắc tố nội nhãn", "group": "Da và mắt"}, {"name": "U nguyên bào võng mạc", "group": "Da và mắt"}, {"name": "Sarcoma Kaposi", "group": "Da và mắt"}, {"name": "Sarcoma xương", "group": "Xương và mô mềm"}, {"name": "Sarcoma Ewing", "group": "Xương và mô mềm"}, {"name": "Sarcoma mô mềm", "group": "Xương và mô mềm"}, {"name": "Sarcoma cơ vân", "group": "Xương và mô mềm"}, {"name": "Sarcoma mỡ", "group": "Xương và mô mềm"}, {"name": "Sarcoma cơ trơn", "group": "Xương và mô mềm"}, {"name": "U dây sống", "group": "Xương và mô mềm"}, {"name": "Ung thư tuyến giáp", "group": "Nội tiết và khác"}, {"name": "Ung thư vỏ thượng thận", "group": "Nội tiết và khác"}, {"name": "U tủy thượng thận ác tính", "group": "Nội tiết và khác"}, {"name": "U cận hạch ác tính", "group": "Nội tiết và khác"}, {"name": "Ung thư tuyến ức", "group": "Nội tiết và khác"}, {"name": "Ung thư chưa rõ ổ nguyên phát", "group": "Nội tiết và khác"}];
 
 const riskInfo={"Thuốc lá và khói thuốc": "Làm tăng nguy cơ ung thư phổi và nhiều loại khác. Tránh hút thuốc và tìm hỗ trợ cai thuốc.", "Rượu bia": "Rượu có liên quan đến một số ung thư. Giảm hoặc tránh rượu giúp giảm phơi nhiễm.", "Tiền sử gia đình": "Một số loại ung thư có liên quan yếu tố gia đình hoặc di truyền. Hỏi bác sĩ về tư vấn di truyền khi phù hợp.", "Tia cực tím": "Tia UV làm tăng nguy cơ ung thư da. Che chắn, tránh nắng gắt và dùng chống nắng phù hợp.", "HPV": "Nhiễm HPV nguy cơ cao kéo dài có liên quan một số ung thư. Tìm hiểu tiêm phòng HPV và tầm soát cổ tử cung.", "Viêm gan B/C": "Viêm gan virus mạn tính có thể tăng nguy cơ ung thư gan. Hỏi bác sĩ về tiêm viêm gan B và điều trị.", "H. pylori": "Nhiễm H. pylori có liên quan đến một số ung thư dạ dày. Khám và điều trị khi có chỉ định.", "Thừa cân": "Thừa cân liên quan đến một số loại ung thư. Duy trì cân nặng phù hợp.", "Ít vận động": "Hoạt động thể chất phù hợp có lợi cho sức khỏe và giúp giảm nguy cơ một số ung thư.", "Thịt chế biến": "Ăn nhiều thịt chế biến có liên quan ung thư đại trực tràng. Hạn chế và ăn đa dạng thực phẩm.", "Ô nhiễm không khí": "Ô nhiễm không khí có liên quan đến ung thư phổi. Giảm phơi nhiễm khi có thể.", "Hóa chất nghề nghiệp": "Một số tác nhân nghề nghiệp gây ung thư. Tuân thủ biện pháp kiểm soát phơi nhiễm và bảo hộ.", "Amiăng": "Phơi nhiễm amiăng liên quan u trung biểu mô và ung thư phổi. Không tự tháo dỡ vật liệu nghi chứa amiăng.", "Bức xạ ion hóa": "Nguy cơ phụ thuộc liều phơi nhiễm. Chụp chiếu khi có chỉ định và tuân thủ an toàn bức xạ.", "Tuổi": "Nguy cơ của nhiều ung thư tăng theo tuổi. Lịch tầm soát cần cá thể hóa.", "Yếu tố di truyền": "Một số biến thể gen làm tăng nguy cơ ung thư nhất định. Xét nghiệm khi được tư vấn.", "Suy giảm miễn dịch": "Một số tình trạng suy giảm miễn dịch có liên quan nguy cơ ung thư; cần theo dõi chuyên môn.", "Tiền sử xạ trị": "Một số điều trị trước đây có thể liên quan nguy cơ lâu dài; theo dõi theo hướng dẫn bác sĩ."};
 
-const hosp=[["Miền Bắc", "Hà Nội", "Bệnh viện K"], ["Miền Bắc", "Hà Nội", "Bệnh viện Ung Bướu Hà Nội"], ["Miền Bắc", "Hà Nội", "Bệnh viện Bạch Mai"], ["Miền Bắc", "Hải Phòng", "Bệnh viện Hữu nghị Việt Tiệp"], ["Miền Bắc", "Quảng Ninh", "Bệnh viện Bãi Cháy"], ["Bắc Trung Bộ", "Nghệ An", "Bệnh viện Ung Bướu Nghệ An"], ["Bắc Trung Bộ", "Huế", "Bệnh viện Trung ương Huế"], ["Miền Trung", "Đà Nẵng", "Bệnh viện Ung Bướu Đà Nẵng"], ["Miền Trung", "Khánh Hòa", "Bệnh viện Đa khoa Khánh Hòa"], ["Tây Nguyên", "Đắk Lắk", "Bệnh viện Đa khoa vùng Tây Nguyên"], ["Miền Nam", "TP. Hồ Chí Minh", "Bệnh viện Ung Bướu TP.HCM"], ["Miền Nam", "TP. Hồ Chí Minh", "Bệnh viện Chợ Rẫy"], ["Miền Nam", "TP. Hồ Chí Minh", "Bệnh viện Đại học Y Dược TP.HCM"], ["Đồng bằng sông Cửu Long", "Cần Thơ", "Bệnh viện Ung Bướu Cần Thơ"], ["Đồng bằng sông Cửu Long", "Kiên Giang", "Bệnh viện Đa khoa Kiên Giang"]];
+const verifiedHospitals=[
+  {id:'bvk-tantrieu',verified:true,region:'Miền Bắc',city:'Hà Nội',name:'Bệnh viện K (Cơ sở Tân Triều)',address:'Số 30 đường Cầu Bươu, Tân Triều, Thanh Trì, Hà Nội (CS1: 43 Quán Sứ)',hotline:'1900 886684',hotlineAlt:'0904 690 818',specialty:'Bệnh viện chuyên khoa đầu ngành tuyến Trung ương về tầm soát, phẫu thuật, hóa trị, xạ trị và điều trị đích ung bướu.',hours:'Thứ 2 – Thứ 6: 06:00 – 16:30; Thứ 7 khám theo yêu cầu • Cấp cứu 24/7',website:'https://benhvienk.vn',lat:20.9634,lng:105.7981},
+  {id:'bvub-hanoi',verified:true,region:'Miền Bắc',city:'Hà Nội',name:'Bệnh viện Ung Bướu Hà Nội',address:'Số 42A đường Thanh Nhàn, Quận Hai Bà Trưng, Hà Nội',hotline:'1900 1070',hotlineAlt:'0915 546 116',specialty:'Bệnh viện tuyến cuối chuyên ngành ung bướu: khám tầm soát sớm, phẫu thuật, xạ trị gia tốc, y học hạt nhân & chăm sóc giảm nhẹ.',hours:'Thứ 2 – Thứ 6: 06:00 – 17:00; Sáng Thứ 7 khám yêu cầu • Cấp cứu 24/7',website:'https://benhvienungbuouhanoi.vn',lat:21.0041,lng:105.8580},
+  {id:'bv-bachmai',verified:true,region:'Miền Bắc',city:'Hà Nội',name:'Bệnh viện Bạch Mai (TT Y học hạt nhân & Ung bướu)',address:'Số 78 đường Giải Phóng, Phường Phương Mai, Quận Đống Đa, Hà Nội',hotline:'1900 888 866',hotlineAlt:'0969 851 616',specialty:'Bệnh viện đa khoa hạng đặc biệt: Trung tâm Y học hạt nhân & Ung bướu (PET/CT, xạ phẫu), Hô hấp, Tiêu hóa, Huyết học, Tim mạch.',hours:'Thứ 2 – Chủ nhật: 06:00 – 16:30 • Cấp cứu 24/7',website:'https://bachmai.gov.vn',lat:21.0005,lng:105.8408},
+  {id:'bv-vietduc',verified:true,region:'Miền Bắc',city:'Hà Nội',name:'Bệnh viện Hữu nghị Việt Đức',address:'Số 40 Tràng Thi, Phường Hàng Bông, Quận Hoàn Kiếm, Hà Nội',hotline:'1900 1902',hotlineAlt:'024 3825 3531',specialty:'Trung tâm ngoại khoa hạng đặc biệt: phẫu thuật ung bướu tiêu hóa, gan mật tụy, thần kinh – sọ não, lồng ngực, tiết niệu.',hours:'Thứ 2 – Thứ 6: 06:30 – 16:30; Thứ 7 khám yêu cầu • Cấp cứu 24/7',website:'https://benhvienvietduc.org',lat:21.0273,lng:105.8479},
+  {id:'bv-108',verified:true,region:'Miền Bắc',city:'Hà Nội',name:'Bệnh viện Trung ương Quân đội 108',address:'Số 1B Trần Hưng Đạo, Quận Hai Bà Trưng, Hà Nội',hotline:'024 6267 7766',hotlineAlt:'0971 830 166',specialty:'Bệnh viện hạng đặc biệt: Viện Ung thư, Y học hạt nhân (CyberKnife, PET/CT), ghép tạng, ngoại tiêu hóa – gan mật.',hours:'Thứ 2 – Thứ 6: 06:30 – 17:00; Thứ 7 khám yêu cầu • Cấp cứu 24/7',website:'https://benhvien108.vn',lat:21.0185,lng:105.8603},
+  {id:'bv-viettiep',verified:true,region:'Miền Bắc',city:'Hải Phòng',name:'Bệnh viện Hữu nghị Việt Tiệp',address:'Số 1 Phố Nhà Thương, Quận Lê Chân, TP. Hải Phòng (CS2: An Đồng)',hotline:'1900 232 361',hotlineAlt:'',specialty:'Bệnh viện đa khoa hạng I tuyến cuối Hải Phòng: Trung tâm Ung bướu, phẫu thuật, hóa xạ trị và chẩn đoán hình ảnh.',hours:'Thứ 2 – Thứ 6: 07:00 – 17:00; Khám dịch vụ cuối tuần • Cấp cứu 24/7',website:'https://viettiephospital.vn',lat:20.8548,lng:106.6750},
+  {id:'bv-baichay',verified:true,region:'Miền Bắc',city:'Quảng Ninh',name:'Bệnh viện Bãi Cháy (TT Ung bướu)',address:'Đường 279, Phường Giếng Đáy / Việt Hưng, TP. Hạ Long, Quảng Ninh',hotline:'1900 969 694',hotlineAlt:'',specialty:'Bệnh viện đa khoa hạng I có Trung tâm Ung bướu lớn vùng Đông Bắc: phẫu thuật, hóa trị, xạ trị gia tốc, can thiệp u.',hours:'Thứ 2 – Thứ 6: 07:00 – 16:30; Sáng T7–CN khám yêu cầu • Cấp cứu 24/7',website:'https://benhvienbaichay.vn',lat:20.9718,lng:107.0398},
+  {id:'bvub-thanhhoa',verified:true,region:'Bắc Trung Bộ',city:'Thanh Hóa',name:'Bệnh viện Ung Bướu Thanh Hóa',address:'Ngõ 958 đường Quang Trung, Phường Đông Vệ, TP. Thanh Hóa',hotline:'0237 3950 866',hotlineAlt:'0962 510 605',specialty:'Bệnh viện chuyên khoa ung bướu tuyến tỉnh: tầm soát ung thư, giải phẫu bệnh, phẫu thuật, hóa chất và xạ trị.',hours:'Thứ 2 – Thứ 6: 07:00 – 17:00 • Cấp cứu 24/7',website:'https://benhvienungbuouthanhhoa.vn',lat:19.7766,lng:105.7779},
+  {id:'bvub-nghean',verified:true,region:'Bắc Trung Bộ',city:'Nghệ An',name:'Bệnh viện Ung Bướu Nghệ An',address:'Km456 Quốc lộ 1A, Xã Nghi Liên / Vinh Hưng, TP. Vinh, Nghệ An',hotline:'1900 068 681',hotlineAlt:'',specialty:'Bệnh viện chuyên khoa ung bướu tuyến cuối Bắc Trung Bộ: xạ trị kỹ thuật cao, phẫu thuật ung thư, hóa trị & điều trị đích.',hours:'Thứ 2 – Thứ 6: 06:45 – 17:00; Thứ 7 khám yêu cầu • Cấp cứu 24/7',website:'https://benhvienungbuounghean.vn',lat:18.7361,lng:105.6642},
+  {id:'bv-twhue',verified:true,region:'Bắc Trung Bộ',city:'Huế',name:'Bệnh viện Trung ương Huế (TT Ung bướu)',address:'Số 16 Lê Lợi, Phường Vĩnh Ninh / Thuận Hóa, TP. Huế',hotline:'0234 3822 325',hotlineAlt:'',specialty:'Bệnh viện đa khoa hạng đặc biệt miền Trung: Trung tâm Ung bướu, xạ trị gia tốc, ghép tế bào gốc, huyết học, ngoại chuyên sâu.',hours:'Thứ 2 – Thứ 6: 07:00 – 17:00; Sáng Thứ 7 khám dịch vụ • Cấp cứu 24/7',website:'https://bvtwhue.com.vn',lat:16.4623,lng:107.5877},
+  {id:'bvub-danang',verified:true,region:'Miền Trung',city:'Đà Nẵng',name:'Bệnh viện Ung Bướu Đà Nẵng',address:'Đường Hoàng Thị Loan, Phường Hòa Minh, Quận Liên Chiểu, TP. Đà Nẵng',hotline:'0236 3717 717',hotlineAlt:'0236 3717 347',specialty:'Bệnh viện chuyên khoa ung bướu hạng I miền Trung – Tây Nguyên: tầm soát sớm, phẫu thuật, xạ trị, y học hạt nhân, giảm nhẹ.',hours:'Thứ 2 – Thứ 6: 07:00 – 17:00; Sáng Thứ 7 khám yêu cầu • Cấp cứu 24/7',website:'https://benhvienungbuoudanang.com.vn',lat:16.0592,lng:108.1583},
+  {id:'bvdk-khanhhoa',verified:true,region:'Miền Trung',city:'Khánh Hòa',name:'Bệnh viện Đa khoa tỉnh Khánh Hòa',address:'Số 19 đường Yersin, Phường Lộc Thọ, TP. Nha Trang, Khánh Hòa',hotline:'0258 3822 175',hotlineAlt:'0258 3828 544',specialty:'Bệnh viện đa khoa hạng I Nam Trung Bộ: Trung tâm/Khoa Ung bướu, nội soi can thiệp, ngoại tổng quát, chẩn đoán hình ảnh.',hours:'Thứ 2 – Thứ 6: 07:00 – 16:30 • Cấp cứu 24/7',website:'',lat:12.2484,lng:109.1912},
+  {id:'bv-taynguyen',verified:true,region:'Tây Nguyên',city:'Đắk Lắk',name:'Bệnh viện Đa khoa vùng Tây Nguyên',address:'Số 184 Trần Quý Cáp, Phường Tự An, TP. Buôn Ma Thuột, Đắk Lắk',hotline:'0262 3919 009',hotlineAlt:'0262 3841 649',specialty:'Bệnh viện tuyến cuối vùng Tây Nguyên: Khoa Ung bướu, ngoại tổng hợp, huyết học truyền máu, giải phẫu bệnh.',hours:'Thứ 2 – Thứ 6: 07:00 – 17:00 • Cấp cứu 24/7',website:'https://benhvienvungtaynguyen.vn',lat:12.6681,lng:108.0672},
+  {id:'bvub-hcm1',verified:true,region:'Miền Nam',city:'TP. Hồ Chí Minh',name:'Bệnh viện Ung Bướu TP.HCM (Cơ sở 1)',address:'Số 3 Nơ Trang Long / Số 6 Nguyễn Huy Lượng, Quận Bình Thạnh, TP.HCM',hotline:'1900 633 465',hotlineAlt:'028 3843 3021',specialty:'Bệnh viện chuyên khoa đầu ngành ung bướu phía Nam: khám tầm soát, sinh thiết, giải phẫu bệnh, hóa xạ trị ngoại trú.',hours:'Thứ 2 – Thứ 6: 05:00 – 16:30; Sáng Thứ 7 khám ngoài giờ',website:'https://benhvienungbuou.vn',lat:10.8038,lng:106.6948},
+  {id:'bvub-hcm2',verified:true,region:'Miền Nam',city:'TP. Hồ Chí Minh',name:'Bệnh viện Ung Bướu TP.HCM (Cơ sở 2 - Thủ Đức)',address:'Số 12 Đường 400, Phường Tân Phú, TP. Thủ Đức, TP.HCM',hotline:'1900 633 465',hotlineAlt:'028 3622 7722',specialty:'Cơ sở hiện đại 1.000 giường của BV Ung Bướu TP.HCM: phẫu thuật ung thư chuyên sâu, xạ trị gia tốc, PET/CT, ghép tủy.',hours:'Thứ 2 – Thứ 6: 06:00 – 16:30; Sáng Thứ 7 khám yêu cầu • Cấp cứu 24/7',website:'https://benhvienungbuou.vn',lat:10.8587,lng:106.8091},
+  {id:'bv-choray',verified:true,region:'Miền Nam',city:'TP. Hồ Chí Minh',name:'Bệnh viện Chợ Rẫy (Trung tâm Ung bướu)',address:'Số 201B Nguyễn Chí Thanh, Phường 12, Quận 5, TP.HCM',hotline:'028 3855 4137',hotlineAlt:'1900 2115',specialty:'Bệnh viện đa khoa hạng đặc biệt tuyến cuối phía Nam: Trung tâm Ung bướu, xạ phẫu, hóa trị, ngoại gan mật tụy – tiêu hóa – thần kinh.',hours:'Thứ 2 – Thứ 6: 06:00 – 16:00; Sáng Thứ 7: 07:00 – 11:00 • Cấp cứu 24/7',website:'http://choray.vn',lat:10.7578,lng:106.6596},
+  {id:'bv-dhyd-hcm',verified:true,region:'Miền Nam',city:'TP. Hồ Chí Minh',name:'Bệnh viện Đại học Y Dược TP.HCM (CS1)',address:'Số 215 Hồng Bàng, Phường 11, Quận 5, TP.HCM',hotline:'028 3855 4269',hotlineAlt:'1900 2115',specialty:'Bệnh viện đại học đa chuyên khoa chuyên sâu: hóa trị & phẫu thuật nội soi ung thư tiêu hóa, gan mật, vú, tuyến giáp, phụ khoa.',hours:'Thứ 2 – Thứ 6: 06:30 – 16:30; Sáng Thứ 7: 06:30 – 12:00 • Cấp cứu 24/7',website:'https://bvdaihoc.com.vn',lat:10.7554,lng:106.6644},
+  {id:'bv-175',verified:true,region:'Miền Nam',city:'TP. Hồ Chí Minh',name:'Bệnh viện Quân y 175 (Viện Ung bướu)',address:'Số 786 Nguyễn Kiệm, Quận Gò Vấp, TP.HCM',hotline:'1900 1175',hotlineAlt:'',specialty:'Viện Ung bướu và Y học hạt nhân hiện đại: PET/CT, xạ trị gia tốc, điều trị ung thư đa mô thức, cấp cứu đa khoa.',hours:'Thứ 2 – Thứ 6: 06:30 – 16:30; Sáng Thứ 7 khám dịch vụ • Cấp cứu 24/7',website:'https://benhvien175.vn',lat:10.8180,lng:106.6798},
+  {id:'bvub-cantho',verified:true,region:'Đồng bằng sông Cửu Long',city:'Cần Thơ',name:'Bệnh viện Ung Bướu TP. Cần Thơ',address:'Số 4 Châu Văn Liêm, Quận Ninh Kiều, TP. Cần Thơ (CS2: 20 Trần Bình Trọng)',hotline:'0292 3751 188',hotlineAlt:'0292 6252 518',specialty:'Bệnh viện chuyên khoa ung bướu đầu ngành vùng ĐBSCL: tầm soát, phẫu thuật, hóa trị, xạ trị & y học hạt nhân.',hours:'Thứ 2 – Thứ 6: 06:30 – 17:00; Sáng T7–CN khám dịch vụ • Cấp cứu 24/7',website:'https://bvubct.vn',lat:10.0326,lng:105.7851},
+  {id:'bvtw-cantho',verified:true,region:'Đồng bằng sông Cửu Long',city:'Cần Thơ',name:'Bệnh viện Đa khoa Trung ương Cần Thơ',address:'Số 315 Nguyễn Văn Linh, Phường An Khánh, Quận Ninh Kiều, TP. Cần Thơ',hotline:'0901 215 115',hotlineAlt:'1900 2115',specialty:'Bệnh viện đa khoa tuyến cuối ĐBSCL: Khoa Ung bướu, can thiệp mạch, nội soi tiêu hóa, phẫu thuật chuyên sâu.',hours:'Thứ 2 – Thứ 6: 06:30 – 16:30; Thứ 7 khám dịch vụ • Cấp cứu 24/7',website:'',lat:10.0156,lng:105.7568},
+  {id:'bvdk-kiengiang',verified:true,region:'Đồng bằng sông Cửu Long',city:'Kiên Giang',name:'Bệnh viện Đa khoa tỉnh Kiên Giang',address:'Số 13 Nam Kỳ Khởi Nghĩa, Phường An Hòa, TP. Rạch Giá, Kiên Giang',hotline:'0297 8552 002',hotlineAlt:'',specialty:'Bệnh viện đa khoa hạng I Tây Nam Bộ: Khoa Ung bướu (phẫu thuật, hóa trị, xạ trị), nội – ngoại tổng quát.',hours:'Thứ 2 – Thứ 6: 07:00 – 17:00 • Cấp cứu 24/7',website:'https://bvdkkiengiang.vn',lat:9.9975,lng:105.0912}
+];
 
 const quiz=[["Hút thuốc làm tăng nguy cơ ung thư phổi?", ["Có", "Không"], 0, "Tránh thuốc lá và khói thuốc.", "🫁"], ["Tiêm vắc-xin HPV có thể giúp phòng một số ung thư?", ["Có", "Không"], 0, "HPV liên quan đến một số ung thư.", "💉"], ["Ho kéo dài chắc chắn là ung thư?", ["Có", "Không"], 1, "Ho có nhiều nguyên nhân.", "🫁"], ["Tia UV có thể gây hại cho da?", ["Có", "Không"], 0, "Bảo vệ da khỏi tia UV.", "☀️"], ["Có một xét nghiệm tầm soát mọi loại ung thư?", ["Có", "Không"], 1, "Không có xét nghiệm chung cho tất cả.", "🔬"], ["Khối u luôn là ung thư?", ["Đúng", "Sai"], 1, "Khối u có thể lành tính.", "🧬"], ["Sụt cân không rõ nguyên nhân kéo dài nên khám?", ["Có", "Không"], 0, "Nên tìm nguyên nhân với bác sĩ.", "🩺"], ["Rượu có liên quan đến nguy cơ một số ung thư?", ["Có", "Không"], 0, "Rượu liên quan một số ung thư.", "⚠️"], ["Tầm soát thường dành cho người chưa có triệu chứng?", ["Đúng", "Sai"], 0, "Tầm soát theo tuổi và nguy cơ.", "🔬"], ["Ung thư máu có nhiều phân nhóm?", ["Có", "Không"], 0, "Có bệnh bạch cầu, u lympho, đa u tủy.", "🩸"], ["AI demo thay bác sĩ chẩn đoán được?", ["Có", "Không"], 1, "Không thể thay thế bác sĩ.", "🤖"], ["Vắc-xin viêm gan B giúp giảm nguy cơ ung thư gan do HBV?", ["Có", "Không"], 0, "Phòng HBV giúp giảm nguy cơ liên quan.", "💉"], ["Mọi ung thư đều phòng ngừa hoàn toàn được?", ["Có", "Không"], 1, "Không có biện pháp tuyệt đối.", "🛡️"], ["Khói thuốc thụ động vô hại?", ["Đúng", "Sai"], 1, "Khói thuốc thụ động gây hại.", "🫁"], ["Tổn thương da không lành nên được kiểm tra?", ["Có", "Không"], 0, "Nên khám chuyên môn.", "☀️"], ["Tiền sử gia đình có thể liên quan nguy cơ?", ["Có", "Không"], 0, "Một số ung thư có yếu tố di truyền.", "🧬"], ["Vận động có lợi cho sức khỏe?", ["Có", "Không"], 0, "Giúp giảm nguy cơ một số ung thư.", "🏃"], ["Ung thư giai đoạn sớm luôn có triệu chứng?", ["Đúng", "Sai"], 1, "Một số không có triệu chứng sớm.", "🔬"], ["Khối không đau chắc chắn lành tính?", ["Đúng", "Sai"], 1, "Không thể kết luận chỉ từ đau hay không đau.", "🩺"], ["Chatbot có thể kê đơn điều trị ung thư?", ["Có", "Không"], 1, "Điều trị cần bác sĩ.", "🤖"]];
 
@@ -374,9 +496,536 @@ $('riskBtn').onclick=()=>{
 };
 $('riskReset').onclick=()=>{$('riskList').querySelectorAll('input').forEach(x=>x.checked=false);$('otherRisk').value='';$('riskResult').textContent='Đã làm mới.'};
 
-$('region').innerHTML+=[...new Set(hosp.map(x=>x[0]))].map(x=>`<option>${esc(x)}</option>`).join('');
-function drawHosp(){const c=$('region').value;$('hospitalGrid').innerHTML=hosp.filter(x=>!c||x[0]===c).map(([region,city,name])=>`<div class="card"><span class="pill">${esc(region)}</span><h3>${esc(name)}</h3><p>📍 ${esc(city)}</p><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(name+' '+city)}">Tìm trên bản đồ ↗</a><p class="mini">Xác nhận dịch vụ và lịch khám trước khi đến.</p></div>`).join('')}
-$('region').onchange=drawHosp;drawHosp();
+/* ================= HOSPITAL GPS, GOOGLE MAPS, ROUTING & HOTLINES ================= */
+$('region').innerHTML+=[...new Set(verifiedHospitals.map(x=>x.region))].map(x=>`<option value="${esc(x)}">📍 Vùng: ${esc(x)}</option>`).join('');
+
+let userLoc=null; // {lat, lng, accuracy, label}
+let gpsWatchId=null;
+let nearbyLocalHospitals=[];
+let selectedHospId='';
+let hospMap=null,hospMarkerLayer=null,routeLayer=null,userMarker=null,userAccCircle=null;
+const markerById=new Map();
+
+function haversineKm(lat1,lon1,lat2,lon2){
+  const R=6371,toRad=d=>d*Math.PI/180;
+  const dLat=toRad(lat2-lat1),dLon=toRad(lon2-lon1);
+  const a=Math.sin(dLat/2)**2+Math.cos(toRad(lat1))*Math.cos(toRad(lat2))*Math.sin(dLon/2)**2;
+  return R*2*Math.atan2(Math.sqrt(a),Math.sqrt(1-a));
+}
+
+function cleanTel(phone){
+  return String(phone||'').replace(/[^\d+]/g,'');
+}
+
+function formatDist(km){
+  if(km==null||!isFinite(km))return '';
+  return km<1?`${Math.round(km*1000)} m`:`${km.toFixed(1)} km`;
+}
+
+function formatDurationMin(sec){
+  const mins=Math.max(1,Math.round(sec/60));
+  if(mins<60)return `~${mins} phút`;
+  const h=Math.floor(mins/60),m=mins%60;
+  return m?`~${h} giờ ${m} phút`:`~${h} giờ`;
+}
+
+function allHospitalsWithDistance(){
+  const merged=[...verifiedHospitals,...nearbyLocalHospitals];
+  return merged.map(h=>{
+    const distKm=userLoc?haversineKm(userLoc.lat,userLoc.lng,h.lat,h.lng):null;
+    return {...h,distKm};
+  });
+}
+
+function getFilteredHospitals(){
+  const reg=$('region').value;
+  const q=norm($('hospSearch').value.trim());
+  let list=allHospitalsWithDistance().filter(h=>{
+    if(reg==='__VERIFIED__'&&!h.verified)return false;
+    if(reg==='__LOCAL__'&&h.verified)return false;
+    if(reg&&reg!=='__VERIFIED__'&&reg!=='__LOCAL__'&&h.region!==reg)return false;
+    if(!q)return true;
+    return norm(`${h.name} ${h.city} ${h.address} ${h.specialty} ${h.hotline} ${h.hotlineAlt||''}`).includes(q);
+  });
+  if(userLoc){
+    list.sort((a,b)=>(a.distKm??1e9)-(b.distKm??1e9));
+  }
+  return list;
+}
+
+function ensureHospitalMap(){
+  if(hospMap||!window.L)return hospMap;
+  const gRoad=L.tileLayer('https://mt{s}.google.com/vt/lyrs=m&hl=vi&x={x}&y={y}&z={z}',{
+    subdomains:['0','1','2','3'],maxZoom:20,attribution:'© Bản đồ Google Maps'
+  });
+  const gHybrid=L.tileLayer('https://mt{s}.google.com/vt/lyrs=y&hl=vi&x={x}&y={y}&z={z}',{
+    subdomains:['0','1','2','3'],maxZoom:20,attribution:'© Google Maps Vệ tinh'
+  });
+  const osm=L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{
+    maxZoom:19,attribution:'© OpenStreetMap'
+  });
+  hospMap=L.map('hospitalMap',{center:[16.2,106.6],zoom:6,layers:[gRoad]});
+  L.control.layers({
+    '🗺️ Google Maps Đường phố':gRoad,
+    '🛰️ Google Maps Vệ tinh':gHybrid,
+    '🌐 Bản đồ OpenStreetMap':osm
+  },null,{position:'topright'}).addTo(hospMap);
+  hospMarkerLayer=L.layerGroup().addTo(hospMap);
+  routeLayer=L.layerGroup().addTo(hospMap);
+  renderMapMarkers();
+  return hospMap;
+}
+
+window._c360ActivateHospitalTab=()=>{
+  const m=ensureHospitalMap();
+  if(m)m.invalidateSize();
+};
+
+function renderUserOnMap(){
+  const m=ensureHospitalMap();
+  if(!m||!userLoc)return;
+  if(userMarker)m.removeLayer(userMarker);
+  if(userAccCircle)m.removeLayer(userAccCircle);
+  const icon=L.divIcon({className:'',html:'<div class="user-gps-dot" title="Vị trí của bạn"></div>',iconSize:[18,18],iconAnchor:[9,9]});
+  userMarker=L.marker([userLoc.lat,userLoc.lng],{icon,zIndexOffset:900}).addTo(m);
+  userMarker.bindPopup(`<b>📍 Vị trí của bạn</b><br>${esc(userLoc.label||'Tọa độ GPS thực tế')}<br><span style="font-size:12px;color:#555">${userLoc.lat.toFixed(5)}, ${userLoc.lng.toFixed(5)}</span>`);
+  if(userLoc.accuracy&&userLoc.accuracy<3500){
+    userAccCircle=L.circle([userLoc.lat,userLoc.lng],{radius:userLoc.accuracy,color:'#0b74de',fillColor:'#0b74de',fillOpacity:0.1,weight:1}).addTo(m);
+  }
+}
+
+function renderMapMarkers(){
+  if(!hospMap||!hospMarkerLayer)return;
+  hospMarkerLayer.clearLayers();
+  markerById.clear();
+  const list=getFilteredHospitals();
+  for(const h of list){
+    const bg=h.verified?'#c92a2a':'#097969';
+    const sym=h.verified?'🏥':'➕';
+    const icon=L.divIcon({
+      className:'',
+      html:`<div class="hosp-pin" style="background:${bg}" title="${esc(h.name)}">${sym}</div>`,
+      iconSize:[30,30],iconAnchor:[15,15],popupAnchor:[0,-14]
+    });
+    const distLine=h.distKm!=null?`<div style="color:#065f46;font-weight:700;margin:3px 0">📍 Cách bạn: ${formatDist(h.distKm)}</div>`:'';
+    const telHtml=h.hotline
+      ? `<div style="margin:4px 0">📞 Hotline: <a href="tel:${esc(cleanTel(h.hotline))}"><b>${esc(h.hotline)}</b></a></div>`
+      : `<div style="margin:4px 0">🚨 Cấp cứu: <a href="tel:115"><b>115</b></a></div>`;
+    const gmapDir=userLoc
+      ? `https://www.google.com/maps/dir/?api=1&origin=${userLoc.lat},${userLoc.lng}&destination=${h.lat},${h.lng}&travelmode=driving`
+      : `https://www.google.com/maps/dir/?api=1&destination=${h.lat},${h.lng}&travelmode=driving`;
+    const mk=L.marker([h.lat,h.lng],{icon}).addTo(hospMarkerLayer);
+    mk.bindPopup(`<div style="min-width:220px;max-width:270px;line-height:1.45">
+      <b style="color:#075078;font-size:14.5px">${esc(h.name)}</b>
+      ${distLine}
+      <div style="font-size:12.5px;color:#334e62;margin:3px 0">🏠 ${esc(h.address)}</div>
+      ${telHtml}
+      <div style="display:flex;gap:6px;margin-top:8px">
+        <button type="button" data-route-hosp="${esc(h.id)}" style="padding:6px 10px;font-size:12.5px;flex:1">🚗 Vẽ tuyến đường</button>
+        <a href="${gmapDir}" target="_blank" rel="noopener" style="padding:6px 9px;font-size:12.5px;background:#eef6fb;border:1px solid #bdd7e8;border-radius:8px;text-decoration:none;color:#075c88;font-weight:650">🧭 Google Maps ↗</a>
+      </div>
+    </div>`);
+    markerById.set(h.id,mk);
+  }
+}
+
+function drawHosp(){
+  const list=getFilteredHospitals();
+  const nearCount=nearbyLocalHospitals.length;
+  $('hospCountText').textContent=userLoc
+    ? `Hiển thị ${list.length} cơ sở y tế (đã sắp xếp từ gần vị trí của bạn nhất${nearCount?` • bao gồm ${nearCount} bệnh viện quét trực tiếp quanh GPS`:''}).`
+    : `Hiển thị ${list.length} bệnh viện tiêu biểu toàn quốc. Hãy bật Định vị GPS ở trên để tự động tìm các bệnh viện gần bạn nhất và tính khoảng cách thực tế.`;
+
+  const frag=document.createDocumentFragment();
+  list.forEach((h,idx)=>{
+    const card=document.createElement('article');
+    card.className='card hosp-card'+(h.id===selectedHospId?' selected':'');
+    const isTopNear=userLoc&&idx<3&&h.distKm!=null;
+    const gmapDir=userLoc
+      ? `https://www.google.com/maps/dir/?api=1&origin=${userLoc.lat},${userLoc.lng}&destination=${h.lat},${h.lng}&travelmode=driving`
+      : `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(h.name+', '+h.address)}&travelmode=driving`;
+    const gmapPlace=`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(h.name+' '+h.address)}`;
+
+    const hotlines=[];
+    if(h.hotline){
+      hotlines.push(`<a class="hotline-chip" href="tel:${esc(cleanTel(h.hotline))}" title="Nhấn để gọi tổng đài / hotline">📞 Hotline: ${esc(h.hotline)}</a>`);
+    }
+    if(h.hotlineAlt){
+      hotlines.push(`<a class="hotline-chip alt" href="tel:${esc(cleanTel(h.hotlineAlt))}" title="Số hỗ trợ / đặt khám bổ sung">☎️ Hỗ trợ: ${esc(h.hotlineAlt)}</a>`);
+    }
+    if(!h.hotline){
+      hotlines.push(`<a class="hotline-chip" href="tel:115">🚨 Cấp cứu: 115</a>`);
+      hotlines.push(`<a class="hotline-chip alt" href="${gmapPlace}" target="_blank" rel="noopener">🔎 Xem SĐT trên Google Maps ↗</a>`);
+    }
+
+    card.innerHTML=`<div>
+      <div class="hosp-badges">
+        <span class="pill ${h.verified?'':'pill-local'}">${esc(h.verified?h.region:'📡 Quét quanh GPS')}</span>
+        ${isTopNear?`<span class="pill pill-nearest">🏆 Gần bạn nhất #${idx+1}</span>`:''}
+        ${h.distKm!=null?`<span class="pill pill-dist">📍 Cách ${formatDist(h.distKm)}</span>`:''}
+      </div>
+      <h3>${esc(h.name)}</h3>
+      <div class="hosp-meta">
+        <div><b>📍 Địa chỉ:</b> ${esc(h.address)}</div>
+        <div><b>🩺 Chuyên môn:</b> ${esc(h.specialty)}</div>
+        <div><b>🕒 Giờ khám:</b> ${esc(h.hours||'Liên hệ tổng đài hoặc xem trên Google Maps trước khi đến • Cấp cứu 24/7')}</div>
+        ${h.website?`<div><b>🌐 Website:</b> <a href="${esc(h.website)}" target="_blank" rel="noopener">${esc(h.website.replace(/^https?:\/\//,''))} ↗</a></div>`:''}
+      </div>
+      <div class="hotline-row">${hotlines.join('')}</div>
+    </div>
+    <div class="hosp-actions">
+      <button type="button" data-route-hosp="${esc(h.id)}">🚗 Tuyến đường</button>
+      <a class="link-gmap" href="${gmapDir}" target="_blank" rel="noopener">🧭 Chỉ đường Maps ↗</a>
+      <button type="button" class="btn-secondary" data-ask-hosp="${esc(h.id)}">🤖 Tư vấn khám</button>
+    </div>`;
+    frag.appendChild(card);
+  });
+  if(!list.length){
+    const empty=document.createElement('div');
+    empty.className='card';
+    empty.textContent='Không tìm thấy cơ sở y tế phù hợp với bộ lọc hiện tại. Hãy thử đổi vùng hoặc nhấn “Định vị GPS vị trí của tôi” để quét bệnh viện xung quanh.';
+    frag.appendChild(empty);
+  }
+  $('hospitalGrid').replaceChildren(frag);
+  renderMapMarkers();
+}
+
+function describeOsrmStepVi(step){
+  const m=step.maneuver||{},type=m.type||'',mod=m.modifier||'';
+  const road=step.name?` vào <b>${esc(step.name)}</b>`:'';
+  const onRoad=step.name?` trên <b>${esc(step.name)}</b>`:'';
+  const dist=step.distance>=1000?`${(step.distance/1000).toFixed(1)} km`:`${Math.round(step.distance)} m`;
+  const dirMap={'left':'Rẽ trái','right':'Rẽ phải','slight left':'Chếch nhẹ sang trái','slight right':'Chếch nhẹ sang phải','sharp left':'Rẽ ngoặt sang trái','sharp right':'Rẽ ngoặt sang phải','uturn':'Quay đầu','straight':'Đi thẳng'};
+  if(type==='depart')return `🚩 Xuất phát${onRoad} (${dist})`;
+  if(type==='arrive')return `🏥 Đến đích tại bệnh viện`;
+  if(type==='roundabout'||type==='rotary')return `🔄 Đi vào vòng xuyến rồi ra${road} (${dist})`;
+  if(type==='merge')return `↗️ Nhập làn${road} (${dist})`;
+  if(type==='fork')return `${dirMap[mod]||'Đi theo nhánh'}${road} (${dist})`;
+  if(type==='new name'||type==='continue')return `⬆️ Tiếp tục đi thẳng${road} (${dist})`;
+  return `➡️ ${dirMap[mod]||'Đi tiếp'}${road} (${dist})`;
+}
+
+function updateGmapEmbed(h){
+  const frame=$('gmapEmbedFrame');
+  if(!frame||!h)return;
+  if(userLoc){
+    frame.src=`https://www.google.com/maps?f=d&saddr=${userLoc.lat},${userLoc.lng}&daddr=${h.lat},${h.lng}&hl=vi&output=embed`;
+  }else{
+    frame.src=`https://www.google.com/maps?q=${encodeURIComponent(h.name+', '+h.address)}&hl=vi&z=15&output=embed`;
+  }
+}
+
+async function showRouteToHospital(hospId, shouldScroll=true){
+  const all=allHospitalsWithDistance();
+  const h=all.find(x=>x.id===hospId);
+  if(!h)return;
+  selectedHospId=h.id;
+  drawHosp();
+  updateGmapEmbed(h);
+  if(shouldScroll)$('hospitalMapSection').scrollIntoView({behavior:'smooth',block:'start'});
+
+  const m=ensureHospitalMap();
+  const banner=$('routeBanner');
+  banner.hidden=false;
+
+  const gmapDir=userLoc
+    ? `https://www.google.com/maps/dir/?api=1&origin=${userLoc.lat},${userLoc.lng}&destination=${h.lat},${h.lng}&travelmode=driving`
+    : `https://www.google.com/maps/dir/?api=1&destination=${h.lat},${h.lng}&travelmode=driving`;
+
+  if(!userLoc){
+    if(m){
+      m.setView([h.lat,h.lng],15);
+      markerById.get(h.id)?.openPopup();
+    }
+    banner.innerHTML=`<div><b>🏥 Đang chọn: ${esc(h.name)}</b></div>
+      <div class="mini" style="margin:5px 0">📍 ${esc(h.address)} ${h.hotline?`• 📞 Hotline: <a href="tel:${esc(cleanTel(h.hotline))}"><b>${esc(h.hotline)}</b></a>`:''}</div>
+      <div class="notice" style="margin:8px 0">📍 Bạn chưa bật GPS nên chưa có điểm xuất phát thực tế. Nhấn <b>“Định vị GPS ngay”</b> bên dưới để vẽ tuyến đường chính xác từ vị trí của bạn tới bệnh viện này!</div>
+      <div class="actions">
+        <button type="button" class="btn-gps" id="btnPromptGpsRoute">📍 Định vị GPS ngay & Vẽ tuyến đường</button>
+        <a class="link-gmap" href="${gmapDir}" target="_blank" rel="noopener" style="padding:10px 14px;border-radius:10px">🧭 Mở chỉ đường trên Google Maps ↗</a>
+      </div>`;
+    const btn=$('btnPromptGpsRoute');
+    if(btn)btn.onclick=()=>locateUserGps(h.id);
+    return;
+  }
+
+  banner.innerHTML=`⏳ Đang tính toán tuyến đường giao thông ngắn nhất từ vị trí của bạn tới <b>${esc(h.name)}</b>...`;
+  if(routeLayer)routeLayer.clearLayers();
+
+  try{
+    const url=`https://router.project-osrm.org/route/v1/driving/${userLoc.lng},${userLoc.lat};${h.lng},${h.lat}?overview=full&geometries=geojson&steps=true`;
+    const ctrl=new AbortController();
+    const timer=setTimeout(()=>ctrl.abort(),12000);
+    const res=await fetch(url,{signal:ctrl.signal}).finally(()=>clearTimeout(timer));
+    if(!res.ok)throw new Error('OSRM HTTP '+res.status);
+    const data=await res.json();
+    const route=data?.routes?.[0];
+    if(!route)throw new Error('Không tìm thấy lộ trình đường bộ');
+
+    if(m&&route.geometry?.coordinates){
+      const latlngs=route.geometry.coordinates.map(([lng,lat])=>[lat,lng]);
+      L.polyline(latlngs,{color:'#ffffff',weight:9,opacity:0.9}).addTo(routeLayer);
+      const poly=L.polyline(latlngs,{color:'#0b6bcb',weight:5.5,opacity:0.95}).addTo(routeLayer);
+      m.fitBounds(poly.getBounds().pad(0.18));
+      markerById.get(h.id)?.openPopup();
+    }
+
+    const steps=route.legs?.[0]?.steps||[];
+    const mainRoads=[...new Set(steps.map(s=>s.name).filter(n=>n&&n.length>1))].slice(0,8);
+    const stepsHtml=steps.length
+      ? `<details><summary>📋 Xem hướng dẫn chi tiết từng chặng rẽ (${steps.length} chặng)</summary><ol class="route-steps">${steps.map(st=>`<li>${describeOsrmStepVi(st)}</li>`).join('')}</ol></details>`
+      : '';
+
+    banner.innerHTML=`<div style="font-size:16px"><b>🚗 Tuyến đường tới: ${esc(h.name)}</b></div>
+      <div class="route-stats">
+        <div class="route-metric">📏 Quãng đường: <b>${formatDist(route.distance/1000)}</b></div>
+        <div class="route-metric">⏱️ Thời gian dự kiến: <b>${formatDurationMin(route.duration)}</b></div>
+        ${h.hotline?`<div class="route-metric">📞 Hotline BV: <a href="tel:${esc(cleanTel(h.hotline))}"><b>${esc(h.hotline)}</b></a></div>`:`<div class="route-metric">🚨 Cấp cứu: <a href="tel:115"><b>115</b></a></div>`}
+      </div>
+      <div class="mini"><b>🚩 Từ:</b> ${esc(userLoc.label||`${userLoc.lat.toFixed(4)}, ${userLoc.lng.toFixed(4)}`)}<br><b>🏥 Đến:</b> ${esc(h.address)}</div>
+      ${mainRoads.length?`<div class="mini" style="margin-top:6px"><b>🛣️ Lộ trình các trục đường chính:</b> ${mainRoads.map(esc).join(' → ')}</div>`:''}
+      ${stepsHtml}
+      <div class="actions" style="margin-top:10px">
+        <a class="btn-gps" href="${gmapDir}" target="_blank" rel="noopener" style="text-decoration:none;padding:10px 14px;border-radius:10px;text-align:center;font-weight:700">🧭 Mở dẫn đường giọng nói trên Google Maps ↗</a>
+        <button type="button" class="btn-secondary" id="btnSwitchGmapFrame">🌐 Xem trong khung Google Maps nhúng</button>
+      </div>`;
+    const sw=$('btnSwitchGmapFrame');
+    if(sw)sw.onclick=()=>$('tabEmbeddedGmap').click();
+  }catch(_){
+    const approxRoadKm=(h.distKm||haversineKm(userLoc.lat,userLoc.lng,h.lat,h.lng))*1.28;
+    if(m){
+      const line=L.polyline([[userLoc.lat,userLoc.lng],[h.lat,h.lng]],{color:'#0b6bcb',weight:4,dashArray:'8,8'}).addTo(routeLayer);
+      m.fitBounds(line.getBounds().pad(0.22));
+    }
+    banner.innerHTML=`<div><b>🚗 Tuyến đường tới: ${esc(h.name)}</b></div>
+      <div class="route-stats">
+        <div class="route-metric">📏 Khoảng cách ước tính: <b>~${formatDist(approxRoadKm)}</b></div>
+        ${h.hotline?`<div class="route-metric">📞 Hotline: <a href="tel:${esc(cleanTel(h.hotline))}"><b>${esc(h.hotline)}</b></a></div>`:''}
+      </div>
+      <div class="mini">📍 ${esc(h.address)}</div>
+      <div class="actions" style="margin-top:10px">
+        <a class="btn-gps" href="${gmapDir}" target="_blank" rel="noopener" style="text-decoration:none;padding:10px 14px;border-radius:10px;text-align:center;font-weight:700">🧭 Mở chỉ đường chi tiết trên Google Maps ↗</a>
+      </div>`;
+  }
+}
+
+async function reverseGeocodeVi(lat,lng){
+  try{
+    const ctrl=new AbortController();
+    const t=setTimeout(()=>ctrl.abort(),6000);
+    const r=await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lng}&accept-language=vi`,{signal:ctrl.signal}).finally(()=>clearTimeout(t));
+    if(!r.ok)return '';
+    const d=await r.json();
+    return d?.display_name||'';
+  }catch(_){return '';}
+}
+
+async function scanNearbyHospitals(lat,lng){
+  const radiusKm=+$('scanRadius').value||10;
+  const radiusM=radiusKm*1000;
+  const query=`[out:json][timeout:12];(node["amenity"="hospital"](around:${radiusM},${lat},${lng});way["amenity"="hospital"](around:${radiusM},${lat},${lng});relation["amenity"="hospital"](around:${radiusM},${lat},${lng}););out center 35;`;
+  const endpoints=['https://overpass-api.de/api/interpreter','https://overpass.kumi.systems/api/interpreter'];
+  for(const ep of endpoints){
+    try{
+      const ctrl=new AbortController();
+      const t=setTimeout(()=>ctrl.abort(),13000);
+      const r=await fetch(ep,{
+        method:'POST',
+        headers:{'Content-Type':'application/x-www-form-urlencoded; charset=UTF-8'},
+        body:'data='+encodeURIComponent(query),
+        signal:ctrl.signal
+      }).finally(()=>clearTimeout(t));
+      if(!r.ok)continue;
+      const data=await r.json();
+      const els=data?.elements||[];
+      const found=[];
+      for(const el of els){
+        const tags=el.tags||{};
+        const name=(tags['name:vi']||tags.name||'').trim();
+        if(!name)continue;
+        const hLat=el.lat??el.center?.lat,hLng=el.lon??el.center?.lon;
+        if(hLat==null||hLng==null)continue;
+        const isDupVerified=verifiedHospitals.some(v=>haversineKm(v.lat,v.lng,hLat,hLng)<0.45||norm(v.name)===norm(name));
+        if(isDupVerified)continue;
+        const isDupLocal=found.some(f=>haversineKm(f.lat,f.lng,hLat,hLng)<0.2||norm(f.name)===norm(name));
+        if(isDupLocal)continue;
+        const addrParts=[tags['addr:housenumber'],tags['addr:street'],tags['addr:suburb']||tags['addr:quarter'],tags['addr:district']||tags['addr:city']||tags['addr:province']].filter(Boolean);
+        const phone=(tags.phone||tags['contact:phone']||tags['emergency:phone']||'').split(';')[0].trim();
+        found.push({
+          id:`osm_${el.type}_${el.id}`,
+          verified:false,
+          region:'Quanh vị trí của bạn',
+          city:tags['addr:city']||tags['addr:province']||'Gần vị trí hiện tại',
+          name,
+          address:addrParts.length?addrParts.join(', '):`Khu vực bán kính ${radiusKm} km quanh vị trí GPS của bạn (${hLat.toFixed(4)}, ${hLng.toFixed(4)})`,
+          hotline:phone,
+          hotlineAlt:'',
+          specialty:tags.healthcare_speciality||tags['healthcare:speciality']?'Cơ sở khám chữa bệnh đa khoa / chuyên khoa tại địa phương ('+(tags.healthcare_speciality||tags['healthcare:speciality'])+').':'Bệnh viện / cơ sở y tế gần vị trí thực tế của bạn (quét trực tiếp từ dữ liệu bản đồ GPS).',
+          hours:tags.opening_hours?(tags.opening_hours==='24/7'?'Hoạt động & Cấp cứu 24/7':`Giờ hoạt động: ${tags.opening_hours}`):'Liên hệ cơ sở hoặc xem trên Google Maps trước khi đến',
+          website:tags.website||tags['contact:website']||'',
+          lat:hLat,
+          lng:hLng
+        });
+      }
+      nearbyLocalHospitals=found;
+      return found.length;
+    }catch(_){}
+  }
+  return 0;
+}
+
+async function applyUserCoordinates(lat,lng,accuracy,sourceLabel,targetRouteId=''){
+  userLoc={lat,lng,accuracy:accuracy||0,label:sourceLabel||`Tọa độ ${lat.toFixed(5)}, ${lng.toFixed(5)}`};
+  $('btnRescanNearby').disabled=false;
+  $('gpsStatusText').textContent=`🔵 Đã lấy tọa độ (${lat.toFixed(5)}, ${lng.toFixed(5)}) — Đang xác định địa chỉ & quét bệnh viện gần bạn nhất...`;
+  renderUserOnMap();
+  drawHosp();
+
+  const [addr,nearCount]=await Promise.all([
+    sourceLabel?Promise.resolve(sourceLabel):reverseGeocodeVi(lat,lng),
+    scanNearbyHospitals(lat,lng)
+  ]);
+  if(addr)userLoc.label=addr;
+  renderUserOnMap();
+  drawHosp();
+
+  const nearest=getFilteredHospitals()[0];
+  $('gpsStatusText').textContent=`🟢 Vị trí thực tế: ${userLoc.label}${accuracy?` (±${Math.round(accuracy)}m)`:''} • Đã tìm thấy ${nearCount} bệnh viện địa phương trong bán kính ${$('scanRadius').value} km${nearest?` • Gần nhất: ${nearest.name} (${formatDist(nearest.distKm)})`:''}.`;
+
+  if(targetRouteId){
+    await showRouteToHospital(targetRouteId,false);
+  }else if(nearest){
+    await showRouteToHospital(nearest.id,false);
+  }
+}
+
+function locateUserGps(targetRouteId=''){
+  if(!('geolocation'in navigator)){
+    $('gpsStatusText').textContent='⚠️ Trình duyệt không hỗ trợ GPS. Hãy nhập địa chỉ của bạn vào ô bên dưới để tìm bệnh viện gần nhất.';
+    return;
+  }
+  $('btnGpsLocate').disabled=true;
+  $('gpsStatusText').textContent='⏳ Đang kết nối GPS để lấy vị trí thực tế của bạn (hãy bấm “Cho phép / Allow” nếu trình duyệt hỏi quyền vị trí)...';
+
+  const onPos=async pos=>{
+    $('btnGpsLocate').disabled=false;
+    await applyUserCoordinates(pos.coords.latitude,pos.coords.longitude,pos.coords.accuracy,'',targetRouteId);
+  };
+  const onErr=err=>{
+    $('btnGpsLocate').disabled=false;
+    const msg=err.code===1
+      ? 'Bạn đã từ chối quyền truy cập GPS trên trình duyệt. Hãy bật quyền Vị trí (Location) ở biểu tượng ổ khóa trên thanh địa chỉ, hoặc nhập tên quận/thành phố vào ô bên dưới!'
+      : 'Chưa bắt được tín hiệu GPS chính xác. Bạn có thể thử lại hoặc nhập địa chỉ/quận/thành phố vào ô bên dưới.';
+    $('gpsStatusText').textContent='🟠 '+msg;
+  };
+
+  navigator.geolocation.getCurrentPosition(onPos,()=>{
+    navigator.geolocation.getCurrentPosition(onPos,onErr,{enableHighAccuracy:false,timeout:10000,maximumAge:30000});
+  },{enableHighAccuracy:true,timeout:8000,maximumAge:0});
+}
+
+$('btnGpsLocate').addEventListener('click',()=>locateUserGps());
+
+$('btnGpsWatch').addEventListener('click',()=>{
+  if(!('geolocation'in navigator)){alert('Thiết bị không hỗ trợ định vị GPS.');return;}
+  if(gpsWatchId!=null){
+    navigator.geolocation.clearWatch(gpsWatchId);
+    gpsWatchId=null;
+    $('btnGpsWatch').textContent='🛰️ Theo dõi vị trí liên tục: Tắt';
+    $('btnGpsWatch').classList.remove('watching');
+    return;
+  }
+  $('btnGpsWatch').textContent='🛰️ Đang cập nhật GPS trực tiếp...';
+  $('btnGpsWatch').classList.add('watching');
+  let lastScanAt=0;
+  gpsWatchId=navigator.geolocation.watchPosition(async pos=>{
+    const lat=pos.coords.latitude,lng=pos.coords.longitude,acc=pos.coords.accuracy;
+    const movedFar=!userLoc||haversineKm(userLoc.lat,userLoc.lng,lat,lng)>0.25;
+    userLoc={lat,lng,accuracy:acc,label:userLoc?.label||`GPS trực tiếp (${lat.toFixed(5)}, ${lng.toFixed(5)})`};
+    $('btnRescanNearby').disabled=false;
+    renderUserOnMap();
+    if(movedFar&&Date.now()-lastScanAt>15000){
+      lastScanAt=Date.now();
+      const [addr]=await Promise.all([reverseGeocodeVi(lat,lng),scanNearbyHospitals(lat,lng)]);
+      if(addr)userLoc.label=addr;
+    }
+    drawHosp();
+    const nearest=getFilteredHospitals()[0];
+    $('gpsStatusText').textContent=`🟢 Đang theo dõi GPS trực tiếp: ${userLoc.label} (±${Math.round(acc)}m)${nearest?` • Gần nhất: ${nearest.name} (${formatDist(nearest.distKm)})`:''}`;
+  },()=>{
+    $('gpsStatusText').textContent='🟠 Không thể duy trì theo dõi GPS liên tục. Hãy kiểm tra quyền truy cập vị trí.';
+  },{enableHighAccuracy:true,maximumAge:5000,timeout:15000});
+});
+
+async function setManualLocation(){
+  const q=$('manualLocInput').value.trim();
+  if(!q){alert('Hãy nhập địa chỉ, phường/quận hoặc tỉnh/thành phố của bạn.');return;}
+  $('btnSetManualLoc').disabled=true;
+  $('gpsStatusText').textContent=`⏳ Đang tìm tọa độ cho địa điểm "${q}"...`;
+  try{
+    const r=await fetch(`https://nominatim.openstreetmap.org/search?format=jsonv2&q=${encodeURIComponent(q)}&limit=1&accept-language=vi`);
+    const arr=await r.json();
+    if(!Array.isArray(arr)||!arr.length)throw new Error('Không tìm thấy địa điểm này. Hãy nhập rõ hơn (VD: Quận Cầu Giấy, Hà Nội).');
+    const hit=arr[0];
+    await applyUserCoordinates(parseFloat(hit.lat),parseFloat(hit.lon),0,hit.display_name);
+  }catch(err){
+    $('gpsStatusText').textContent='🟠 '+(err.message||'Không tra cứu được địa chỉ.');
+  }finally{
+    $('btnSetManualLoc').disabled=false;
+  }
+}
+$('btnSetManualLoc').addEventListener('click',setManualLocation);
+$('manualLocInput').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();setManualLocation();}});
+
+$('btnRescanNearby').addEventListener('click',async()=>{
+  if(!userLoc)return;
+  $('btnRescanNearby').disabled=true;
+  $('gpsStatusText').textContent=`📡 Đang quét lại các bệnh viện trong bán kính ${$('scanRadius').value} km quanh vị trí của bạn...`;
+  const count=await scanNearbyHospitals(userLoc.lat,userLoc.lng);
+  drawHosp();
+  const nearest=getFilteredHospitals()[0];
+  $('gpsStatusText').textContent=`🟢 Vị trí thực tế: ${userLoc.label} • Tìm thấy ${count} bệnh viện địa phương trong bán kính ${$('scanRadius').value} km${nearest?` • Gần nhất: ${nearest.name} (${formatDist(nearest.distKm)})`:''}.`;
+  $('btnRescanNearby').disabled=false;
+});
+$('scanRadius').addEventListener('change',()=>{if(userLoc)$('btnRescanNearby').click();});
+
+$('tabInteractiveMap').addEventListener('click',()=>{
+  $('tabInteractiveMap').classList.add('active');
+  $('tabEmbeddedGmap').classList.remove('active');
+  $('interactiveMapWrap').hidden=false;
+  $('embeddedGmapWrap').hidden=true;
+  setTimeout(()=>{if(hospMap)hospMap.invalidateSize();},50);
+});
+$('tabEmbeddedGmap').addEventListener('click',()=>{
+  $('tabEmbeddedGmap').classList.add('active');
+  $('tabInteractiveMap').classList.remove('active');
+  $('interactiveMapWrap').hidden=true;
+  $('embeddedGmapWrap').hidden=false;
+  if(!selectedHospId&&userLoc){
+    $('gmapEmbedFrame').src=`https://www.google.com/maps?q=${encodeURIComponent('bệnh viện gần đây')}&ll=${userLoc.lat},${userLoc.lng}&hl=vi&z=14&output=embed`;
+  }
+});
+
+document.addEventListener('click',e=>{
+  const rb=e.target.closest('[data-route-hosp]');
+  if(rb){
+    showRouteToHospital(rb.dataset.routeHosp,true);
+    return;
+  }
+  const ab=e.target.closest('[data-ask-hosp]');
+  if(ab){
+    const h=allHospitalsWithDistance().find(x=>x.id===ab.dataset.askHosp);
+    if(!h)return;
+    go('chat');
+    const prompt=`Tôi dự định đi khám tại ${h.name} (Địa chỉ: ${h.address}${h.hotline?`, Hotline: ${h.hotline}`:''}). Hãy hướng dẫn chi tiết giúp tôi: cần chuẩn bị giấy tờ gì (CCCD, BHYT, giấy chuyển tuyến, hồ sơ cũ), có cần nhịn ăn trước khi xét nghiệm không, quy trình đăng ký khám cơ bản và các lưu ý quan trọng khi đến khám tại cơ sở y tế này.`;
+    if(!busy)send(prompt,`Hướng dẫn chuẩn bị đi khám tại ${h.name}`);
+    else{$('chatInput').value=prompt;$('chatInput').focus();}
+  }
+});
+
+$('region').onchange=drawHosp;
+$('hospSearch').oninput=drawHosp;
+drawHosp();
 
 let events=[];try{const e=JSON.parse(localStorage.getItem('c360events')||'[]');if(Array.isArray(e))events=e}catch(e){}
 function saveEvents(){try{localStorage.setItem('c360events',JSON.stringify(events))}catch(e){}}
