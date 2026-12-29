@@ -13,7 +13,10 @@ Cổng thông tin giáo dục trực quan bằng tiếng Việt giúp cộng đ�
 - **🧬 Thư viện 85 loại & phân nhóm ung thư:** Tra cứu nhanh theo tên bệnh và hệ cơ quan, kèm nguồn đối chiếu chính thống từ **NCI**, **MedlinePlus** và **WHO**, tích hợp nút hỏi AI chuyên sâu cho từng bệnh.
 - **📋 Tìm hiểu 18 yếu tố nguy cơ:** Công cụ giáo dục nhận diện và giảm phơi nhiễm các yếu tố nguy cơ phổ biến.
 - **🔬 Minh họa quy trình AI trong hình ảnh y khoa:** Giải thích trực quan quy trình 5 bước nghiên cứu và kiểm định lâm sàng.
-- **🏥 Danh mục 15 bệnh viện & trung tâm ung bướu:** Lọc theo vùng miền trên toàn quốc kèm liên kết Google Maps.
+- **🏥 Bản đồ Google Maps, Định vị GPS & Chỉ đường Bệnh viện gần nhất (Không cần API key):**
+  - Định vị tọa độ **GPS thực tế** và theo dõi vị trí liên tục khi di chuyển (kèm ô nhập địa chỉ thủ công dự phòng).
+  - Tự động quét các bệnh viện địa phương xung quanh vị trí GPS (bán kính 5–25 km) kết hợp danh mục **21 bệnh viện ung bướu & đa khoa tuyến đầu** trên toàn quốc, sắp xếp từ gần nhất đến xa nhất.
+  - Vẽ **tuyến đường giao thông thực tế**, tính quãng đường (`km`), thời gian di chuyển (`phút`), hướng dẫn từng chặng rẽ bằng tiếng Việt, nhúng khung Google Maps trực tiếp và gọi nhanh **Hotline đặt khám / Cấp cứu 115**.
 - **📅 Lịch nhắc sức khỏe cá nhân:** Lưu trữ cục bộ riêng tư ngay trên trình duyệt.
 - **🎮 Trò chơi trắc nghiệm 20 câu hỏi:** Ôn tập kiến thức phòng ngừa và tầm soát ung thư có giải thích chi tiết.
 
