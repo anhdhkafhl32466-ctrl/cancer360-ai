@@ -41,6 +41,13 @@ input,select,textarea{width:100%;padding:12px;border:1px solid #afc8d7;border-ra
 .chat{height:380px;overflow-y:auto;overflow-x:hidden;background:#f4f9fc;border-radius:12px;padding:13px;margin:12px 0;border:1px solid #ddebf4}
 .bubble{background:white;padding:13px 15px;border-radius:12px;margin:8px 0;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;line-height:1.55;box-shadow:0 1px 4px #0e324d0a}
 .bubble.user{background:#d4ecff;margin-left:15%}
+.bubble-imgs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.bubble-imgs img{max-width:150px;max-height:130px;border-radius:9px;border:1px solid #b6d4ea;object-fit:cover;background:white}
+.chat-img-strip{display:flex;flex-wrap:wrap;gap:8px;padding:8px 10px;background:#eaf5fc;border:1px solid #c3ddec;border-radius:11px;margin:6px 0}
+.chat-img-chip{position:relative;width:68px;height:68px;border-radius:9px;overflow:hidden;border:1px solid #9fc6df;background:white}
+.chat-img-chip img{width:100%;height:100%;object-fit:cover;display:block}
+.chat-img-chip button{position:absolute;top:3px;right:3px;width:22px;height:22px;padding:0;border-radius:50%;background:#102a42d9;color:white;font-size:12px;line-height:22px}
+.btn-attach{background:#0b879e;white-space:nowrap;display:inline-flex;align-items:center;gap:5px}
 details{margin-top:12px}
 summary{cursor:pointer;font-weight:650}
 .quizoption{display:block;width:100%;text-align:left;background:#e3f3fb;color:#164c69;margin:8px 0}
@@ -170,12 +177,15 @@ a{color:#086e9e}
       <option value="openai">🚀 AI Nhanh dự phòng (OpenAI Fast)</option>
     </select>
   </div>
-  <div class="card">
+  <div class="card" id="chatCard">
     <div class="chat" id="chatlog" aria-live="polite">
-      <div class="bubble">Chào bạn! Mình là Cancer360 AI — trợ lý giáo dục sức khỏe trực tuyến miễn phí (không cần nhập API key). Bạn có thể hỏi mình ngay về tất cả các loại bệnh (ung thư, tim mạch, hô hấp, tiêu hóa, da liễu, thần kinh, truyền nhiễm...), triệu chứng, nguyên nhân, cách phòng ngừa hoặc tải lên tài liệu PDF y khoa để phân tích.</div>
+      <div class="bubble">Chào bạn! Mình là Cancer360 AI — trợ lý giáo dục sức khỏe trực tuyến miễn phí (không cần nhập API key). Bạn có thể hỏi mình ngay về tất cả các loại bệnh, <b>gửi trực tiếp ảnh chụp hồ sơ bệnh án / phiếu xét nghiệm / đơn thuốc</b> (nút <b>📷 Gửi ảnh</b> hoặc dán <b>Ctrl+V</b>) hoặc tải lên tài liệu PDF y khoa để phân tích.</div>
     </div>
+    <input id="chatImgInput" type="file" accept="image/*" multiple hidden>
+    <div id="chatImgStrip" class="chat-img-strip" hidden aria-live="polite"></div>
     <div class="row">
-      <input id="chatInput" maxlength="5000" placeholder="Nhập câu hỏi về bất kỳ bệnh nào..." aria-label="Câu hỏi">
+      <button id="chatImgBtn" type="button" class="btn-attach" title="Đính kèm ảnh hồ sơ bệnh án, xét nghiệm, đơn thuốc">📷 Gửi ảnh</button>
+      <input id="chatInput" maxlength="5000" placeholder="Nhập câu hỏi hoặc đính kèm ảnh bệnh án (Ctrl+V để dán ảnh)..." aria-label="Câu hỏi">
       <button id="sendChat">Gửi</button>
     </div>
     <div class="toolrow">
@@ -1044,13 +1054,25 @@ let busy=false,chatHistory=[];
 const CHAT_STORAGE_KEY='cancer360_chat_history_v2';
 let selectedPdfText='',selectedPdfName='',lastAssistantReply='',lastUserQuestion='';
 
-function bubble(text,user){
+function bubble(text,user,imgUrls=[]){
   const d=document.createElement('div');
   d.className='bubble'+(user?' user':'');
-  d.textContent=text;
+  if(Array.isArray(imgUrls)&&imgUrls.length){
+    const wrap=document.createElement('div');
+    wrap.className='bubble-imgs';
+    for(const u of imgUrls){
+      const im=document.createElement('img');
+      im.src=u;im.alt='Ảnh đính kèm';
+      wrap.appendChild(im);
+    }
+    d.appendChild(wrap);
+  }
+  const txt=document.createElement('div');
+  txt.textContent=text;
+  d.appendChild(txt);
   $('chatlog').appendChild(d);
   $('chatlog').scrollTop=$('chatlog').scrollHeight;
-  return d;
+  return txt;
 }
 
 try{
@@ -1281,20 +1303,72 @@ async function queryKeylessAi(q, history, onStreamUpdate){
   return {reply:smartOfflineReply(q),engine:'Cơ sở tri thức tích hợp',offline:true,error:lastErr};
 }
 
+let chatPendingImages=[];
+
+function isVisionRefusal(text){
+  const s=String(text||'');
+  return /không thể\s*(trực tiếp\s*)?(xem|đọc|phân tích|nhận diện|truy cập|mở|xử lý)\s*(hình ảnh|ảnh|tệp|file|hồ sơ)|chưa nhận được\s*(hình ảnh|ảnh)|không thấy\s*(hình ảnh|ảnh)|mô hình\s*ngôn ngữ\s*(chỉ\s*xử lý\s*)?văn bản|cannot\s*(directly\s*)?(view|see|analyze|read|access)\s*(the\s*)?(medical\s*)?image|unable\s+to\s+(view|see|analyze)\s+(the\s*)?image/i.test(s);
+}
+
+function renderChatImgStrip(){
+  const strip=$('chatImgStrip');
+  strip.replaceChildren();
+  if(!chatPendingImages.length){
+    strip.hidden=true;
+    return;
+  }
+  strip.hidden=false;
+  for(const item of chatPendingImages){
+    const chip=document.createElement('div');
+    chip.className='chat-img-chip';
+    chip.innerHTML=`<img src="${item.previewUrl}" alt="${esc(item.displayName)}"><button type="button" data-rm-chat-img="${esc(item.id)}" title="Bỏ ảnh này">✕</button>`;
+    strip.appendChild(chip);
+  }
+  const hint=document.createElement('div');
+  hint.className='mini';
+  hint.style.alignSelf='center';
+  hint.textContent=`📎 Đã đính kèm ${chatPendingImages.length}/5 ảnh — Nhấn “Gửi” để AI đọc ảnh & tư vấn ngay`;
+  strip.appendChild(hint);
+}
+
+async function addChatImageFiles(fileList){
+  const files=[...(fileList||[])];
+  if(!files.length)return;
+  const slots=5-chatPendingImages.length;
+  if(slots<=0){alert('Tối đa 5 ảnh trong một lượt gửi.');return;}
+  $('aiStatus').textContent='⏳ Đang chuẩn bị ảnh đính kèm...';
+  for(const f of files.slice(0,slots)){
+    try{
+      const prep=await prepareRecordImage(f);
+      chatPendingImages.push(prep);
+    }catch(err){alert(err.message);}
+  }
+  $('aiStatus').textContent='🟢 Ảnh đã sẵn sàng — Nhấn “Gửi” để AI Vision phân tích';
+  renderChatImgStrip();
+  $('chatInput').focus();
+}
+
 async function send(customPrompt, customDisplay){
   const typed=$('chatInput').value.trim().slice(0,5000);
-  const q=(customPrompt||typed).trim();
-  if(!q||busy)return;
-  const displayUser=(customDisplay||q).trim();
+  const hasImages=!customPrompt&&chatPendingImages.length>0;
+  const q=(customPrompt||typed||(hasImages?'Hãy đọc kỹ ảnh hồ sơ bệnh án / phiếu y tế đính kèm này, giải thích nội dung bệnh lý và đưa ra lời khuyên chăm sóc cho bệnh nhân.':'')).trim();
+  if((!q&&!hasImages)||busy)return;
+  const displayUser=(customDisplay||(hasImages?(typed||`📸 Phân tích ${chatPendingImages.length} ảnh bệnh án đính kèm`):q)).trim();
+  const imgsToSend=hasImages?[...chatPendingImages]:[];
 
   busy=true;
   $('sendChat').disabled=true;
+  $('chatImgBtn').disabled=true;
   $('analyzePdf').disabled=!selectedPdfText;
   if(!customPrompt)$('chatInput').value='';
-  $('aiStatus').textContent='🔵 AI đang phân tích và trả lời trực tuyến...';
+  if(hasImages){
+    chatPendingImages=[];
+    renderChatImgStrip();
+  }
+  $('aiStatus').textContent=hasImages?'🔵 AI Vision đang đọc ảnh bệnh án và tổng hợp lời khuyên...':'🔵 AI đang phân tích và trả lời trực tuyến...';
 
-  bubble(displayUser,true);
-  const out=bubble('⏳ Đang kết nối AI y khoa và tổng hợp câu trả lời...',false);
+  bubble(displayUser,true,imgsToSend.map(x=>x.previewUrl));
+  const out=bubble(hasImages?'⏳ Đang tải ảnh lên AI Vision và đọc nội dung bệnh án...':'⏳ Đang kết nối AI y khoa và tổng hợp câu trả lời...',false);
   lastUserQuestion=displayUser;
 
   let lastPaint=0;
@@ -1307,28 +1381,52 @@ async function send(customPrompt, customDisplay){
   };
 
   try{
-    const topicForLinks=customDisplay?selectedPdfName||'tai lieu y khoa':q;
-    const res=await queryKeylessAi(q,chatHistory,onStreamUpdate);
-    const finalReply=appendReferenceFooter(res.reply,topicForLinks);
-    out.textContent=finalReply;
-    lastAssistantReply=finalReply;
-    chatHistory.push(
-      {role:'user',content:q.slice(0,3000),display:displayUser},
-      {role:'assistant',content:finalReply}
-    );
-    chatHistory=chatHistory.slice(-30);
-    persistChat();
-    showRelated();
-    $('aiStatus').textContent=res.offline
-      ? '🟡 Chế độ dự phòng cục bộ — Kiểm tra mạng để dùng AI đám mây'
-      : `🟢 AI Trực tuyến sẵn sàng (${res.engine}) — Không cần API key`;
+    if(hasImages){
+      const visionPrompt=buildMedicalRecordPrompt('Tự động nhận diện từ ảnh gửi trong khung chat',typed,imgsToSend.length);
+      const ocrPrompt=buildOcrTextMedicalPrompt('Hồ sơ y tế gửi trong khung chat',typed);
+      const vRes=await runVisionPipeline(imgsToSend,visionPrompt,ocrPrompt,onStreamUpdate);
+      const finalReply=appendReferenceFooter(vRes.reply,typed||'ho so benh an');
+      out.textContent=finalReply;
+      lastAssistantReply=finalReply;
+      chatHistory.push(
+        {role:'user',content:`[Người dùng đã gửi ${imgsToSend.length} ảnh hồ sơ y tế] ${typed}`.trim(),display:displayUser},
+        {role:'assistant',content:finalReply}
+      );
+      chatHistory=chatHistory.slice(-30);
+      persistChat();
+      showRelated();
+      $('aiStatus').textContent=`🟢 AI Vision sẵn sàng (${vRes.engine}) — Không cần API key`;
+    }else{
+      const topicForLinks=customDisplay?selectedPdfName||'tai lieu y khoa':q;
+      const res=await queryKeylessAi(q,chatHistory,onStreamUpdate);
+      let replyBody=res.reply;
+      if(!customPrompt&&isVisionRefusal(replyBody)){
+        replyBody+='\n\n💡 Mẹo gửi ảnh: Bạn chưa đính kèm file ảnh vào tin nhắn. Hãy nhấn nút “📷 Gửi ảnh” ngay bên trái ô nhập câu hỏi (hoặc nhấn Ctrl+V để dán ảnh) rồi bấm Gửi để AI đọc ảnh trực tiếp nhé!';
+      }
+      const finalReply=appendReferenceFooter(replyBody,topicForLinks);
+      out.textContent=finalReply;
+      lastAssistantReply=finalReply;
+      chatHistory.push(
+        {role:'user',content:q.slice(0,3000),display:displayUser},
+        {role:'assistant',content:finalReply}
+      );
+      chatHistory=chatHistory.slice(-30);
+      persistChat();
+      showRelated();
+      $('aiStatus').textContent=res.offline
+        ? '🟡 Chế độ dự phòng cục bộ — Kiểm tra mạng để dùng AI đám mây'
+        : `🟢 AI Trực tuyến sẵn sàng (${res.engine}) — Không cần API key`;
+    }
   }catch(e){
-    out.textContent=smartOfflineReply(q);
+    out.textContent=hasImages
+      ? '⚠️ Chưa đọc được hình ảnh này do kết nối mạng gián đoạn hoặc ảnh quá mờ. Bạn hãy chọn ảnh chụp rõ chữ, đủ sáng rồi nhấn 📷 Gửi ảnh thử lại nhé.'
+      : smartOfflineReply(q);
     lastAssistantReply=out.textContent;
     $('aiStatus').textContent='🟢 AI Trực tuyến sẵn sàng — Không cần API key';
   }finally{
     busy=false;
     $('sendChat').disabled=false;
+    $('chatImgBtn').disabled=false;
     if(selectedPdfText)$('analyzePdf').disabled=false;
     $('chatlog').scrollTop=$('chatlog').scrollHeight;
   }
@@ -1442,8 +1540,8 @@ const MAX_RECORD_IMAGES=5;
 
 function prepareRecordImage(file){
   return new Promise((resolve,reject)=>{
-    if(!file||(!file.type.startsWith('image/')&&!/\.(png|jpe?g|webp|gif)$/i.test(file.name))){
-      reject(new Error('Vui lòng chỉ chọn file hình ảnh (JPG, PNG, WEBP).'));return;
+    if(!file||(!file.type.startsWith('image/')&&!/\.(png|jpe?g|webp|gif|bmp|jfif)$/i.test(file.name||''))){
+      reject(new Error('Vui lòng chọn file hình ảnh hợp lệ (JPG, PNG, WEBP).'));return;
     }
     if(file.size>15*1024*1024){
       reject(new Error(`Ảnh "${file.name}" vượt quá 15 MB.`));return;
@@ -1453,18 +1551,6 @@ function prepareRecordImage(file){
     img.onload=()=>{
       const ow=img.naturalWidth||img.width,oh=img.naturalHeight||img.height;
       const maxDim=2048;
-      if(ow<=maxDim&&oh<=maxDim&&file.size<=2.5*1024*1024&&['image/png','image/jpeg','image/webp'].includes(file.type)){
-        resolve({
-          id:Date.now()+'_'+Math.random().toString(36).slice(2,7),
-          name:file.name||'benh_an.png',
-          blob:file,
-          mime:file.type||'image/png',
-          previewUrl:rawUrl,
-          width:ow,
-          height:oh
-        });
-        return;
-      }
       const scale=Math.min(1,maxDim/Math.max(ow,oh));
       const tw=Math.max(1,Math.round(ow*scale)),th=Math.max(1,Math.round(oh*scale));
       const canvas=document.createElement('canvas');
@@ -1478,19 +1564,22 @@ function prepareRecordImage(file){
       URL.revokeObjectURL(rawUrl);
       canvas.toBlob(blob=>{
         if(!blob){reject(new Error('Không thể xử lý ảnh.'));return;}
-        const cleanName=(file.name||'benh_an').replace(/\.[^.]+$/,'')+'.jpg';
+        const uid=Date.now()+'_'+Math.random().toString(36).slice(2,6);
+        const safeAsciiName=`benh_an_${uid}.jpg`;
         resolve({
-          id:Date.now()+'_'+Math.random().toString(36).slice(2,7),
-          name:cleanName,
+          id:uid,
+          name:safeAsciiName,
+          uploadName:safeAsciiName,
+          displayName:file.name||safeAsciiName,
           blob,
           mime:'image/jpeg',
           previewUrl:URL.createObjectURL(blob),
           width:tw,
           height:th
         });
-      },'image/jpeg',0.92);
+      },'image/jpeg',0.93);
     };
-    img.onerror=()=>{URL.revokeObjectURL(rawUrl);reject(new Error(`Không đọc được file ảnh "${file.name}".`));};
+    img.onerror=()=>{URL.revokeObjectURL(rawUrl);reject(new Error(`Không đọc được định dạng ảnh "${file.name||'đính kèm'}". Hãy đổi sang ảnh JPG hoặc PNG.`));};
     img.src=rawUrl;
   });
 }
@@ -1501,7 +1590,7 @@ function renderRecordPreviews(){
   for(const item of recordImages){
     const card=document.createElement('div');
     card.className='preview-item';
-    card.innerHTML=`<img src="${item.previewUrl}" alt="${esc(item.name)}"><button type="button" class="remove-img" data-rm-img="${esc(item.id)}" title="Xóa ảnh này" aria-label="Xóa ảnh">✕</button><div class="preview-caption" title="${esc(item.name)}">${esc(item.name)} (${item.width}×${item.height})</div>`;
+    card.innerHTML=`<img src="${item.previewUrl}" alt="${esc(item.displayName)}"><button type="button" class="remove-img" data-rm-img="${esc(item.id)}" title="Xóa ảnh này" aria-label="Xóa ảnh">✕</button><div class="preview-caption" title="${esc(item.displayName)}">${esc(item.displayName)} (${item.width}×${item.height})</div>`;
     grid.appendChild(card);
   }
   $('analyzeRecordBtn').disabled=!recordImages.length||visionBusy;
@@ -1527,6 +1616,24 @@ async function addRecordFiles(fileList){
   renderRecordPreviews();
 }
 
+$('chatImgBtn').addEventListener('click',()=>$('chatImgInput').click());
+$('chatImgInput').addEventListener('change',e=>{addChatImageFiles(e.target.files);e.target.value='';});
+$('chatImgStrip').addEventListener('click',e=>{
+  const b=e.target.closest('[data-rm-chat-img]');
+  if(!b||busy)return;
+  const idx=chatPendingImages.findIndex(x=>x.id===b.dataset.rmChatImg);
+  if(idx>-1){
+    URL.revokeObjectURL(chatPendingImages[idx].previewUrl);
+    chatPendingImages.splice(idx,1);
+    renderChatImgStrip();
+  }
+});
+$('chatCard').addEventListener('dragover',e=>{e.preventDefault();});
+$('chatCard').addEventListener('drop',e=>{
+  const imgs=[...(e.dataTransfer?.files||[])].filter(f=>f.type.startsWith('image/')||/\.(png|jpe?g|webp|gif|bmp|jfif)$/i.test(f.name||''));
+  if(imgs.length){e.preventDefault();addChatImageFiles(imgs);}
+});
+
 $('recordDropzone').addEventListener('click',()=>$('recordFileInput').click());
 $('recordDropzone').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('recordFileInput').click();}});
 $('recordFileInput').addEventListener('change',e=>{addRecordFiles(e.target.files);e.target.value='';});
@@ -1538,9 +1645,13 @@ $('recordDropzone').addEventListener('drop',e=>{
   addRecordFiles(e.dataTransfer?.files);
 });
 document.addEventListener('paste',e=>{
-  if(!$('images').classList.contains('active'))return;
   const items=[...(e.clipboardData?.items||[])].filter(x=>x.type.startsWith('image/')).map(x=>x.getAsFile()).filter(Boolean);
-  if(items.length){e.preventDefault();addRecordFiles(items);}
+  if(!items.length)return;
+  if($('images').classList.contains('active')){
+    e.preventDefault();addRecordFiles(items);
+  }else if($('chat').classList.contains('active')){
+    e.preventDefault();addChatImageFiles(items);
+  }
 });
 $('recordPreviewGrid').addEventListener('click',e=>{
   const b=e.target.closest('[data-rm-img]');
@@ -1565,36 +1676,47 @@ $('clearRecordBtn').addEventListener('click',()=>{
 });
 
 function buildMedicalRecordPrompt(docType, userNote, count){
-  return `Bạn là Cancer360 AI — trợ lý y khoa thông minh hỗ trợ bệnh nhân đọc hiểu hồ sơ bệnh án bằng tiếng Việt.
-Hãy quan sát và đọc thật kỹ ${count} hình ảnh hồ sơ y tế đính kèm (Loại giấy tờ gợi ý: ${docType}).
-${userNote?`Thông tin/câu hỏi bệnh nhân cung cấp thêm: "${userNote}".\n`:''}
-NGUYÊN TẮC BẮT BUỘC:
-• Chỉ trích xuất chính xác chữ, con số xét nghiệm, tên thuốc và chẩn đoán thực sự nhìn thấy trên ảnh. Nếu chỗ nào chữ viết tay quá mờ hoặc bị che khuất không đọc chắc chắn được, hãy ghi rõ [chữ mờ trên ảnh - cần đối chiếu bản gốc], tuyệt đối không tự suy diễn số liệu.
-• Định dạng văn bản sạch, dễ đọc: KHÔNG dùng dấu # hoặc dấu * của Markdown. Viết tiêu đề từng phần trên một dòng riêng; dùng dấu • cho ý chính và dấu – cho ý phụ; cách một dòng trống giữa các phần.
+  return `Nhiệm vụ hỗ trợ giáo dục sức khỏe và đọc văn bản tiếng Việt trên tài liệu chụp (${count} ảnh đã được đính kèm trực tiếp trong tin nhắn này; Loại tài liệu: ${docType}).
+${userNote?`Câu hỏi / ghi chú thêm của người bệnh: "${userNote}".\n`:''}
+QUY TẮC BẮT BUỘC:
+• Hình ảnh tài liệu đã được cung cấp đầy đủ trong tin nhắn này — hãy đọc trực tiếp mọi chữ, con số, bảng xét nghiệm và chi tiết hiển thị trên ảnh (tuyệt đối không trả lời rằng bạn không xem được ảnh).
+• Chỉ trích xuất trung thực chữ, chỉ số, tên thuốc và kết luận nhìn thấy trên ảnh; chỗ nào mờ không đọc chắc chắn được thì ghi [chữ mờ trên ảnh - cần đối chiếu bản gốc], không tự đoán số liệu.
+• Trình bày tiếng Việt rõ ràng, KHÔNG dùng dấu # hoặc dấu * của Markdown; viết tiêu đề từng phần trên dòng riêng; dùng dấu • cho ý chính và dấu – cho ý phụ.
 
-HÃY TRÌNH BÀY PHÂN TÍCH ĐẦY ĐỦ THEO 5 PHẦN SAU:
+HÃY TRÌNH BÀY ĐẦY ĐỦ 5 PHẦN DỄ HIỂU CHO BỆNH NHÂN:
 
-1. Tóm tắt nội dung đọc được từ hồ sơ bệnh án
-• Ghi rõ loại phiếu, lý do khám/triệu chứng, các kết quả xét nghiệm hoặc chẩn đoán hình ảnh chính (nêu rõ chỉ số nào bình thường, chỉ số nào cao/thấp hơn ngưỡng tham chiếu), kết luận chẩn đoán và thuốc/dặn dò ghi trên hồ sơ.
+1. Nội dung đọc được từ hồ sơ / phiếu khám
+• Nêu loại phiếu, triệu chứng/lý do khám, các kết quả xét nghiệm hoặc mô tả hình ảnh chính (chỉ rõ chỉ số nào bình thường, chỉ số nào cao/thấp hơn ngưỡng tham chiếu), kết luận trên phiếu và đơn thuốc/dặn dò nếu có.
 
-2. Giải thích chi tiết về bệnh lý và ý nghĩa các chỉ số
-• Giải thích bằng ngôn ngữ dễ hiểu cho bệnh nhân: bệnh hoặc tình trạng ghi trong bệnh án là gì, nguyên nhân thường gặp và ý nghĩa thực tế của các kết quả/chỉ số bất thường đối với cơ thể.
+2. Giải thích dễ hiểu về bệnh lý và ý nghĩa các chỉ số
+• Giải thích bằng ngôn ngữ đời thường: tình trạng ghi trong hồ sơ là gì, nguyên nhân phổ biến và ý nghĩa của các chỉ số bất thường đối với sức khỏe.
 
-3. Lời khuyên chăm sóc sức khỏe và sinh hoạt dành cho bệnh nhân
-• Hướng dẫn cụ thể, thiết thực cho bệnh nhân: nguyên tắc tuân thủ đơn thuốc/phác đồ của bác sĩ, chế độ ăn uống (thực phẩm nên bổ sung, thực phẩm nên kiêng/hạn chế), chế độ nghỉ ngơi, vận động và theo dõi tại nhà.
+3. Lời khuyên chăm sóc sức khỏe và sinh hoạt cho bệnh nhân
+• Đưa ra lời khuyên thực tế về tuân thủ hướng dẫn điều trị của bác sĩ, chế độ dinh dưỡng (nên ăn gì, nên kiêng/hạn chế gì), nghỉ ngơi, vận động và theo dõi tại nhà.
 
 4. Dấu hiệu cảnh báo cần tái khám sớm hoặc cấp cứu
-• Nêu rõ các triệu chứng bất thường mà nếu xuất hiện bệnh nhân cần quay lại cơ sở y tế khám sớm hoặc gọi cấp cứu 115 ngay.
+• Các biểu hiện bất thường cần quay lại bệnh viện kiểm tra sớm hoặc gọi cấp cứu 115.
 
-5. Gợi ý câu hỏi nên trao đổi với bác sĩ điều trị
-• Đề xuất 3 đến 4 câu hỏi cụ thể, sát với hồ sơ bệnh án này để bệnh nhân chủ động hỏi bác sĩ trong lần khám/tái khám tiếp theo.
+5. Câu hỏi gợi ý nên trao đổi với bác sĩ điều trị
+• 3–4 câu hỏi thiết thực dựa trên kết quả hồ sơ này để bệnh nhân hỏi bác sĩ ở lần tái khám tới.
 
-Cuối cùng, nhắc ngắn gọn: Kết quả phân tích AI giúp bệnh nhân hiểu rõ hồ sơ để chăm sóc sức khỏe chủ động, không thay thế chẩn đoán và chỉ định điều trị trực tiếp của bác sĩ chuyên khoa.`;
+Cuối bài nhắc ngắn gọn: Thông tin giải thích từ AI giúp bệnh nhân hiểu rõ hồ sơ để chăm sóc sức khỏe chủ động, không thay thế chẩn đoán và chỉ định điều trị của bác sĩ chuyên khoa.`;
+}
+
+function buildOcrTextMedicalPrompt(docType, userNote){
+  return `Bạn là Cancer360 AI — trợ lý giáo dục sức khỏe tiếng Việt. Dưới đây là toàn bộ nội dung văn bản và số liệu đã được hệ thống quét OCR từ tài liệu y tế của người bệnh (Loại tài liệu: ${docType}).
+${userNote?`Câu hỏi / ghi chú thêm của người bệnh: "${userNote}".\n`:''}
+Hãy dựa trực tiếp vào nội dung văn bản OCR bên dưới để phân tích rõ ràng bằng tiếng Việt (KHÔNG dùng dấu # hay dấu * của Markdown, dùng dấu • cho ý chính và dấu – cho ý phụ) theo 5 phần:
+1. Tóm tắt thông tin, chỉ số xét nghiệm và chẩn đoán ghi trong hồ sơ
+2. Giải thích dễ hiểu về bệnh lý và ý nghĩa các chỉ số bất thường
+3. Lời khuyên chăm sóc sức khỏe, ăn uống và sinh hoạt cho bệnh nhân
+4. Dấu hiệu cảnh báo cần đi khám sớm hoặc cấp cứu
+5. Gợi ý 3–4 câu hỏi thiết thực nên trao đổi với bác sĩ điều trị (kèm lưu ý AI không thay thế bác sĩ).`;
 }
 
 async function uploadImagesToGradioSpace(baseUrl, images){
   const form=new FormData();
-  for(const item of images)form.append('files',item.blob,item.name);
+  for(const item of images)form.append('files',item.blob,item.uploadName||'benh_an.jpg');
   const ctrl=new AbortController();
   const timer=setTimeout(()=>ctrl.abort(),28000);
   try{
@@ -1604,8 +1726,9 @@ async function uploadImagesToGradioSpace(baseUrl, images){
     if(!Array.isArray(paths)||!paths.length)throw new Error('Không nhận được đường dẫn ảnh tải lên');
     return paths.map((p,i)=>({
       path:p,
-      orig_name:images[i]?.name||`benh_an_${i+1}.jpg`,
-      mime_type:images[i]?.mime||'image/jpeg',
+      url:`${baseUrl}/gradio_api/file=${p}`,
+      orig_name:images[i]?.uploadName||`benh_an_${i+1}.jpg`,
+      mime_type:'image/jpeg',
       meta:{_type:'gradio.FileData'}
     }));
   }finally{clearTimeout(timer);}
@@ -1613,7 +1736,7 @@ async function uploadImagesToGradioSpace(baseUrl, images){
 
 async function callCommandAPlusVision(images, prompt, onPartial){
   const base='https://coherelabs-command-a-plus-05-2026.hf.space';
-  onPartial('📤 Đang tải ảnh bệnh án lên hệ thống AI Vision (Command A+)...');
+  onPartial('📤 Đang tải ảnh bệnh án lên hệ thống AI Vision chuyên sâu (Command A+)...');
   const files=await uploadImagesToGradioSpace(base,images);
   const ctrl=new AbortController();
   const t=setTimeout(()=>ctrl.abort(),15000);
@@ -1635,13 +1758,13 @@ async function callCommandAPlusVision(images, prompt, onPartial){
       return;
     }
     const cleaned=formatAiReply(raw);
-    if(cleaned)onPartial(cleaned);
-  },65000);
+    if(cleaned&&!isVisionRefusal(cleaned))onPartial(cleaned);
+  },80000);
 }
 
 async function callCommandAVisionDedicated(images, prompt, onPartial){
   const base='https://coherelabs-command-a-vision.hf.space';
-  onPartial('📤 Đang kết nối luồng AI Vision chuyên biệt (Command A Vision)...');
+  onPartial('📤 Đang tải ảnh lên hệ thống AI Vision (Command A Vision)...');
   const files=await uploadImagesToGradioSpace(base,images);
   const ctrl=new AbortController();
   const t=setTimeout(()=>ctrl.abort(),15000);
@@ -1659,12 +1782,12 @@ async function callCommandAVisionDedicated(images, prompt, onPartial){
   if(!eventId)throw new Error('Không nhận được event_id từ CommandAVision');
   return await readGradioSse(`${base}/gradio_api/call/chat/${eventId}`,(raw)=>{
     const cleaned=formatAiReply(raw);
-    if(cleaned)onPartial(cleaned);
+    if(cleaned&&!isVisionRefusal(cleaned))onPartial(cleaned);
   },60000);
 }
 
-async function callBrowserOcrFallback(images, prompt, onPartial){
-  onPartial('🔎 Đang nhận diện chữ tiếng Việt trên ảnh bệnh án bằng OCR trình duyệt...');
+async function callBrowserOcrFallback(images, ocrPrompt, onPartial){
+  onPartial('🔎 Đang quét chữ tiếng Việt trên ảnh bệnh án bằng OCR trình duyệt...');
   if(!window.Tesseract){
     await new Promise((resolve,reject)=>{
       const sc=document.createElement('script');
@@ -1678,13 +1801,35 @@ async function callBrowserOcrFallback(images, prompt, onPartial){
     onPartial(`🔎 Đang quét chữ tiếng Việt trang ${i+1}/${images.length}...`);
     const res=await window.Tesseract.recognize(images[i].blob,'vie+eng');
     const txt=(res?.data?.text||'').trim();
-    if(txt)ocrTexts.push(`--- TRANG ${i+1} (${images[i].name}) ---\n${txt}`);
+    if(txt)ocrTexts.push(`--- TRANG ${i+1} (${images[i].displayName||images[i].name}) ---\n${txt}`);
   }
   const combined=ocrTexts.join('\n\n').trim();
   if(!combined)throw new Error('Ảnh quá mờ hoặc không nhận diện được văn bản trên bệnh án.');
-  onPartial('🧠 Đã trích xuất văn bản từ ảnh, AI đang phân tích bệnh lý và đưa lời khuyên...');
-  const aiRes=await queryKeylessAi(`${prompt}\n\nNỘI DUNG VĂN BẢN ĐỌC TỪ ẢNH BỆNH ÁN:\n${combined.slice(0,16000)}`,[],onPartial);
+  onPartial('🧠 Đã đọc xong văn bản từ ảnh, AI đang phân tích bệnh lý và tổng hợp lời khuyên...');
+  const aiRes=await queryKeylessAi(`${ocrPrompt}\n\nNỘI DUNG VĂN BẢN OCR TRÍCH XUẤT TỪ ẢNH BỆNH ÁN:\n${combined.slice(0,16000)}`,[],onPartial);
   return aiRes.reply;
+}
+
+async function runVisionPipeline(images, visionPrompt, ocrPrompt, onPartial){
+  const pipeline=[
+    {name:'Command A Vision',fn:()=>callCommandAVisionDedicated(images,visionPrompt,onPartial)},
+    {name:'Command A+ Vision',fn:()=>callCommandAPlusVision(images,visionPrompt,onPartial)},
+    {name:'OCR Tiếng Việt + Cloud AI',fn:()=>callBrowserOcrFallback(images,ocrPrompt,onPartial)}
+  ];
+  let lastErr=null;
+  for(const step of pipeline){
+    try{
+      const raw=await step.fn();
+      const cleaned=formatAiReply(raw);
+      if(cleaned&&cleaned.length>30&&!isVisionRefusal(cleaned)){
+        return {reply:cleaned,engine:step.name};
+      }
+      lastErr=new Error('Model refused or empty vision output');
+    }catch(err){
+      lastErr=err;
+    }
+  }
+  throw lastErr||new Error('Vision pipeline failed');
 }
 
 $('analyzeRecordBtn').addEventListener('click',async()=>{
@@ -1699,7 +1844,8 @@ $('analyzeRecordBtn').addEventListener('click',async()=>{
 
   const docType=$('recordDocType').value;
   const userNote=$('recordUserNote').value.trim();
-  const prompt=buildMedicalRecordPrompt(docType,userNote,recordImages.length);
+  const visionPrompt=buildMedicalRecordPrompt(docType,userNote,recordImages.length);
+  const ocrPrompt=buildOcrTextMedicalPrompt(docType,userNote);
 
   let lastPaint=0;
   const onPartial=(txt)=>{
@@ -1709,36 +1855,20 @@ $('analyzeRecordBtn').addEventListener('click',async()=>{
     box.textContent=txt;
   };
 
-  const pipeline=[
-    {name:'Command A Vision',fn:()=>callCommandAVisionDedicated(recordImages,prompt,onPartial)},
-    {name:'Command A+ Vision',fn:()=>callCommandAPlusVision(recordImages,prompt,onPartial)},
-    {name:'OCR + Cloud AI',fn:()=>callBrowserOcrFallback(recordImages,prompt,onPartial)}
-  ];
-
-  let succeeded=false;
-  for(const step of pipeline){
-    try{
-      const raw=await step.fn();
-      const cleaned=formatAiReply(raw);
-      if(cleaned&&cleaned.length>30){
-        const finalOut=appendReferenceFooter(cleaned,'ho so benh an');
-        box.textContent=finalOut;
-        lastRecordAnalysis=finalOut;
-        $('visionStatus').textContent=`🟢 Phân tích hoàn tất (${step.name}) — Không cần API key`;
-        succeeded=true;
-        break;
-      }
-    }catch(_){}
-  }
-
-  if(!succeeded){
+  try{
+    const res=await runVisionPipeline(recordImages,visionPrompt,ocrPrompt,onPartial);
+    const finalOut=appendReferenceFooter(res.reply,'ho so benh an');
+    box.textContent=finalOut;
+    lastRecordAnalysis=finalOut;
+    $('visionStatus').textContent=`🟢 Phân tích hoàn tất (${res.engine}) — Không cần API key`;
+  }catch(_){
     box.textContent='⚠️ Hiện không thể đọc được ảnh bệnh án do kết nối mạng gián đoạn hoặc ảnh chụp chưa rõ chữ. Bạn hãy kiểm tra lại kết nối Internet, chụp ảnh thẳng trang giấy dưới ánh sáng rõ và nhấn phân tích lại nhé.';
     $('visionStatus').textContent='🟠 Chưa phân tích được ảnh — Hãy thử lại';
+  }finally{
+    visionBusy=false;
+    $('analyzeRecordBtn').disabled=!recordImages.length;
+    $('clearRecordBtn').disabled=false;
   }
-
-  visionBusy=false;
-  $('analyzeRecordBtn').disabled=!recordImages.length;
-  $('clearRecordBtn').disabled=false;
 });
 
 $('readRecordBtn').addEventListener('click',()=>{
@@ -1765,7 +1895,7 @@ $('copyRecordBtn').addEventListener('click',async()=>{
 $('continueRecordChat').addEventListener('click',()=>{
   if(!lastRecordAnalysis)return;
   const userSummary=`📸 Đã tải lên ${recordImages.length} ảnh hồ sơ bệnh án (${$('recordDocType').value})${$('recordUserNote').value.trim()?` — Ghi chú: ${$('recordUserNote').value.trim()}`:''}`;
-  bubble(userSummary,true);
+  bubble(userSummary,true,recordImages.map(x=>x.previewUrl));
   bubble(lastRecordAnalysis,false);
   chatHistory.push(
     {role:'user',content:userSummary,display:userSummary},
