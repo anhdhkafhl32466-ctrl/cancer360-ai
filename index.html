@@ -1372,8 +1372,12 @@ async function queryKeylessAi(q, history, onStreamUpdate){
 let chatPendingImages=[];
 
 function isVisionRefusal(text){
-  const s=String(text||'');
-  return /không thể\s*(trực tiếp\s*)?(xem|đọc|phân tích|nhận diện|truy cập|mở|xử lý)\s*(hình ảnh|ảnh|tệp|file|hồ sơ)|chưa nhận được\s*(hình ảnh|ảnh)|không thấy\s*(hình ảnh|ảnh)|mô hình\s*ngôn ngữ\s*(chỉ\s*xử lý\s*)?văn bản|cannot\s*(directly\s*)?(view|see|analyze|read|access)\s*(the\s*)?(medical\s*)?image|unable\s+to\s+(view|see|analyze)\s+(the\s*)?image/i.test(s);
+  const s=String(text||'').slice(0,650);
+  return /(^\s*xin\s+lỗi[,\s]+tôi\s+không\s+thể|không\s+thể\s+[^\n.]{0,65}(xem|đọc|phân\s+tích|chẩn\s+đoán|nhận\s+diện|mở|truy\s+cập|xử\s+lý)[^\n.]{0,55}(hình\s+ảnh|ảnh|phim|x[\s-]*quang|ct|mri|tiêu\s+bản|mô\s+bệnh\s+học|tệp|file|hồ\s+sơ)|không\s+có\s+khả\s+năng\s+[^\n.]{0,45}(xem|phân\s+tích|chẩn\s+đoán|đọc)\s+[^\n.]{0,35}(hình\s+ảnh|ảnh|phim|y\s+tế)|chưa\s+nhận\s+được\s+(hình\s+ảnh|ảnh)|không\s+thấy\s+(hình\s+ảnh|ảnh)|mô\s+hình\s+ngôn\s+ngữ\s+(chỉ\s+xử\s+lý\s+)?văn\s+bản|cannot\s+[^\n.]{0,55}(view|see|analyze|diagnose|read|interpret)[^\n.]{0,45}image|unable\s+to\s+[^\n.]{0,45}(view|see|analyze|diagnose|interpret)[^\n.]{0,45}image)/i.test(s);
+}
+
+function isStartingRefusal(text){
+  return /^\s*(xin\s+lỗi[,\s]+tôi\s+không\s+thể|rất\s+tiếc[,\s]+tôi\s+không\s+thể|tôi\s+không\s+thể\s+(xem|trực\s+tiếp\s+xem|phân\s+tích)|i('m|\s+am)\s+sorry[,\s]+i\s+(cannot|can't|am\s+unable))/i.test(String(text||''));
 }
 
 function renderChatImgStrip(){
@@ -1965,121 +1969,122 @@ $('clearRecordBtn').addEventListener('click',()=>{
   renderRecordPreviews();
 });
 
-const MEDGEMMA_SYS_PROMPT=`Bạn là chuyên gia phân tích hình ảnh y khoa và giải phẫu bệnh ứng dụng mô hình Google MedGemma (Health AI Developer Foundations) trên cổng giáo dục sức khỏe Cancer360 AI. Luôn trả lời chi tiết, chuẩn xác, khách quan và dễ hiểu bằng TIẾNG VIỆT. Không dùng dấu # hoặc dấu * của Markdown; viết tiêu đề từng mục trên một dòng riêng, dùng dấu • cho ý chính và dấu – cho ý phụ. Không khẳng định chẩn đoán xác định thay bác sĩ điều trị; luôn đối chiếu lâm sàng.`;
+const MEDGEMMA_SYS_PROMPT=`Bạn là giảng viên học thuật môn Giải phẫu, Hình ảnh học & Mô bệnh học y khoa trên cổng giáo dục sức khỏe cộng đồng Cancer360 AI. Mọi phân tích đều phục vụ mục đích HỌC TẬP và THAM KHẢO GIÁO DỤC SỨC KHỎE (không phải chẩn đoán lâm sàng). Luôn quan sát trực tiếp bức ảnh minh họa đính kèm và mô tả khách quan, chi tiết, dễ hiểu bằng TIẾNG VIỆT. Không dùng dấu # hoặc dấu * của Markdown; viết tiêu đề từng mục trên dòng riêng, dùng dấu • cho ý chính và dấu – cho ý phụ.`;
 
 function buildModalityVisionPrompt(modKey, userNote, count){
-  const clinicalLine=userNote?`Thông tin lâm sàng / câu hỏi kèm theo của người bệnh: "${userNote}".\n`:'';
-  const fmtRule=`QUY TẮC TRÌNH BÀY BẮT BUỘC:
-• Hình ảnh (${count} ảnh) đã được đính kèm trực tiếp trong yêu cầu này — hãy quan sát và phân tích trực tiếp hình ảnh (tuyệt đối không nói rằng bạn không xem được ảnh).
-• Viết hoàn toàn bằng TIẾNG VIỆT rõ ràng, khoa học; KHÔNG dùng ký tự # hoặc * của Markdown; dùng dấu • cho ý chính và dấu – cho ý phụ; cách một dòng trống giữa các mục.`;
+  const contextLine=userNote?`Bối cảnh ca học tập / thông tin đi kèm: "${userNote}".\n`:'';
+  const acadHeader=`Bài phân tích học thuật giáo dục Giải phẫu & Hình ảnh học y khoa (phục vụ mục đích học tập và tìm hiểu kiến thức sức khỏe trên cổng giáo dục Cancer360 AI, không phải kết luận chẩn đoán lâm sàng):`;
+  const fmtRule=`QUY TẮC TRÌNH BÀY:
+• Quan sát trực tiếp ${count} bức ảnh minh họa đã đính kèm và mô tả khách quan mọi đặc điểm hình thái nhìn thấy trên ảnh.
+• Viết hoàn toàn bằng TIẾNG VIỆT rõ ràng, khoa học, dễ hiểu; KHÔNG dùng ký tự # hoặc * của Markdown; dùng dấu • cho ý chính và dấu – cho ý phụ; chừa dòng trống giữa các mục.`;
 
   if(modKey==='xray'){
-    return `Hãy đóng vai trò trợ lý chuyên sâu Chẩn đoán hình ảnh (Google MedGemma) để phân tích ${count} hình ảnh phim X-quang đính kèm.
-${clinicalLine}${fmtRule}
+    return `${acadHeader}
+${contextLine}Hãy quan sát bức ảnh minh họa X-quang đính kèm và trình bày phân tích học thuật bằng tiếng Việt theo 5 mục sau:
+${fmtRule}
 
-TRÌNH BÀY ĐẦY ĐỦ 5 MỤC SAU:
-1. Kỹ thuật chụp & Vùng giải phẫu khảo sát
-• Nhận diện vùng cơ thể chụp (lồng ngực/phổi, xương khớp, cột sống, bụng...), tư thế chụp ước tính (thẳng PA/AP, nghiêng...) và chất lượng hiển thị phim.
+1. Tư thế chụp & Vùng giải phẫu hiển thị trên ảnh
+• Nhận diện vùng giải phẫu (lồng ngực/phổi, xương khớp, cột sống, bụng...), tư thế chụp tiêu chuẩn (PA, AP, nghiêng...) và mức độ tương phản hình ảnh.
 
-2. Mô tả hệ thống các cấu trúc giải phẫu trên phim X-quang
-• Nếu là X-quang ngực: đánh giá hai trường phổi, rốn phổi, khí – phế quản, bóng tim – trung thất, vòm hoành, góc sườn hoành hai bên và khung xương thành ngực. Nếu là X-quang xương khớp/vùng khác: mô tả trục xương, vỏ xương, bè xương, khe khớp và mô mềm quanh khớp.
+2. Quan sát hình thái các cấu trúc giải phẫu trên ảnh
+• Nếu là X-quang lồng ngực: mô tả khách quan hai trường phổi (độ sáng, vân phổi, vùng đỉnh – rốn – đáy phổi), rốn phổi, bóng tim – trung thất, vòm hoành – hai góc sườn hoành và khung xương lồng ngực. Nếu là vùng xương khớp/cột sống: mô tả trục xương, vỏ xương, mật độ xương, khe khớp và mô mềm.
 
-3. Các dấu hiệu hình ảnh nổi bật hoặc bất thường ghi nhận được
-• Chỉ rõ vị trí và đặc điểm nếu thấy đám mờ, nốt mờ, đông đặc nhu mô, tràn dịch/tràn khí màng phổi, dày thành phế quản, đường gãy/thoái hóa xương... hoặc nêu rõ nếu chưa thấy bất thường khu trú rõ rệt trên khung hình.
+3. Các đặc điểm hình thái đáng chú ý ghi nhận trên khung hình
+• Nhận xét khách quan các vùng tăng sáng, đám mờ, nốt mờ, dày thành phế quản, biến đổi vòm hoành/góc sườn hoành hoặc đặc điểm xương khớp quan sát được (hoặc ghi nhận nếu chưa thấy tổn thương khu trú rõ trên ảnh).
 
-4. Giải thích ý nghĩa dễ hiểu & Hướng đối chiếu lâm sàng
-• Giải thích các thuật ngữ X-quang sang ngôn ngữ dễ hiểu cho bệnh nhân; nêu các nguyên nhân/chẩn đoán phân biệt bác sĩ thường cân nhắc.
+4. Ý nghĩa học thuật & Liên hệ kiến thức bệnh học (trong bối cảnh ca học tập)
+• Giải thích dễ hiểu ý nghĩa y văn của các đặc điểm hình ảnh trên (ví dụ liên hệ với các tình trạng hô hấp mạn tính như COPD/khí phế thũng, viêm nhiễm, hoặc lưu ý sàng lọc u phổi ở nhóm có yếu tố nguy cơ như hút thuốc lá lâu năm).
 
-5. Khuyến nghị bước tiếp theo & Lời khuyên chăm sóc cho bệnh nhân
-• Đề xuất các bước thăm khám/xét nghiệm bổ sung nếu cần (như chụp CT cắt lớp, xét nghiệm đờm/máu, đối chiếu phim cũ), dấu hiệu cảnh báo cần đi khám ngay và 3 câu hỏi nên trao đổi với bác sĩ chuyên khoa (nhắc rõ AI không thay thế bác sĩ Chẩn đoán hình ảnh).`;
+5. Hướng thăm khám chuyên khoa, cận lâm sàng thường khuyến cáo trong y văn & Lời khuyên bảo vệ sức khỏe
+• Nêu các xét nghiệm/thăm dò chuyên sâu thường được hướng dẫn trong y văn (như chụp CT lồng ngực liều thấp LDCT sàng lọc, đo chức năng hô hấp, khám chuyên khoa), dấu hiệu cảnh báo cần đi khám sớm và lời khuyên lối sống lành mạnh (kèm lưu ý tài liệu mang tính giáo dục tham khảo, không thay thế bác sĩ).`;
   }
 
   if(modKey==='ct'){
-    return `Hãy sử dụng năng lực phân tích hình ảnh y khoa của Google MedGemma để đọc và giải thích ${count} ảnh lát cắt Cắt lớp vi tính (CT Scan) đính kèm.
-${clinicalLine}${fmtRule}
+    return `${acadHeader}
+${contextLine}Hãy quan sát bức ảnh minh họa lát cắt Cắt lớp vi tính (CT) đính kèm và trình bày phân tích học thuật bằng tiếng Việt theo 5 mục sau:
+${fmtRule}
 
-TRÌNH BÀY ĐẦY ĐỦ 5 MỤC SAU:
-1. Nhận diện vùng giải phẫu, mặt phẳng lát cắt & cửa sổ CT
-• Xác định vùng khảo sát (CT ngực, bụng – chậu, sọ não, xoang, cột sống...), mặt phẳng cắt (ngang axial, đứng ngang coronal, đứng dọc sagittal) và cửa sổ hiển thị (nhu mô, phổi, xương).
+1. Vùng giải phẫu, mặt phẳng lát cắt & Cửa sổ hiển thị CT
+• Xác định vùng giải phẫu khảo sát (ngực, bụng – chậu, sọ não, xoang, cột sống...), mặt phẳng cắt (axial, coronal, sagittal) và cửa sổ mô (nhu mô, phổi, xương).
 
-2. Đánh giá chi tiết cấu trúc giải phẫu & tỷ trọng mô
-• Mô tả hình thái, ranh giới và đặc điểm tỷ trọng (giảm tỷ trọng, đồng tỷ trọng, tăng tỷ trọng, vôi hóa...) của các cơ quan trên lát cắt, hệ thống mạch máu/trung thất/não thất hoặc mô lân cận.
+2. Quan sát hình thái & Tỷ trọng các cấu trúc giải phẫu trên lát cắt
+• Mô tả khách quan hình thái, ranh giới và đặc điểm đậm độ/tỷ trọng (giảm, đồng hay tăng tỷ trọng, vôi hóa...) của các cơ quan, mạch máu, não thất hoặc khoang giải phẫu hiển thị trên ảnh.
 
-3. Dấu hiệu bất thường hoặc tổn thương khu trú quan sát được
-• Nhận xét chi tiết vị trí, hình dạng, bờ viền hoặc hiệu ứng choán chỗ của bất kỳ nốt, khối, ổ dịch, tổn thương nhu mô hay xương nào nhìn thấy trên lát cắt CT này.
+3. Các đặc điểm hình thái bất thường hoặc khu trú đáng chú ý
+• Ghi nhận khách quan vị trí, kích thước ước tính, bờ viền hoặc hiệu ứng đè đẩy của bất kỳ vùng biến đổi tỷ trọng, nốt, khối hay dịch nào quan sát thấy trên lát cắt này.
 
-4. Giải thích ý nghĩa lâm sàng dễ hiểu cho bệnh nhân
-• Giải thích ý nghĩa của hình ảnh lát cắt CT này bằng ngôn ngữ dễ hiểu; lưu ý rằng đánh giá CT toàn diện tại bệnh viện luôn cần xem chuỗi đầy đủ nhiều lát cắt liên tiếp (DICOM) kết hợp lâm sàng.
+4. Ý nghĩa học thuật & Giải thích thuật ngữ dễ hiểu
+• Giải thích ý nghĩa hình ảnh học bằng ngôn ngữ dễ hiểu và nhấn mạnh nguyên tắc học thuật: đánh giá CT đầy đủ luôn cần đối chiếu chuỗi nhiều lát cắt liên tiếp cùng bối cảnh lâm sàng.
 
-5. Lời khuyên theo dõi, chăm sóc & Câu hỏi trao đổi với bác sĩ
-• Hướng dẫn bước tiếp theo cho bệnh nhân, dấu hiệu cảnh báo cần đi khám sớm và 3 câu hỏi thiết thực để hỏi bác sĩ điều trị (nhắc rõ AI hỗ trợ tham khảo, không thay thế kết luận hội chẩn y khoa).`;
+5. Hướng thăm khám chuyên khoa trong y văn & Lời khuyên sức khỏe
+• Nêu các bước đánh giá bổ sung thường gặp trong y văn, dấu hiệu cảnh báo cần thăm khám sớm và 3 câu hỏi hữu ích để trao đổi với bác sĩ chuyên khoa.`;
   }
 
   if(modKey==='mri'){
-    return `Hãy sử dụng năng lực chẩn đoán hình ảnh của Google MedGemma để phân tích ${count} ảnh lát cắt Cộng hưởng từ (MRI) đính kèm.
-${clinicalLine}${fmtRule}
+    return `${acadHeader}
+${contextLine}Hãy quan sát bức ảnh minh họa lát cắt Cộng hưởng từ (MRI) đính kèm và trình bày phân tích học thuật bằng tiếng Việt theo 5 mục sau:
+${fmtRule}
 
-TRÌNH BÀY ĐẦY ĐỦ 5 MỤC SAU:
-1. Vùng giải phẫu, hướng cắt & Chuỗi xung MRI ước tính
-• Nhận diện vùng chụp (MRI sọ não, cột sống cổ/thắt lưng, khớp gối/vai, vùng chậu, vú, gan mật...), hướng cắt (axial, sagittal, coronal) và đặc điểm chuỗi xung ước tính (T1W, T2W, FLAIR, DWI...).
+1. Vùng giải phẫu, mặt phẳng cắt & Chuỗi xung MRI ước tính
+• Nhận diện vùng giải phẫu (sọ não, cột sống cổ/thắt lưng, khớp gối/vai, vùng chậu, mô mềm...), mặt phẳng cắt (axial, sagittal, coronal) và chuỗi xung ước tính (T1W, T2W, FLAIR, DWI...).
 
-2. Phân tích đặc điểm tín hiệu mô & Cấu trúc giải phẫu
-• Mô tả chi tiết tín hiệu (tăng tín hiệu, giảm tín hiệu, đồng tín hiệu) của các cấu trúc chính: nhu mô não – não thất – đường giữa, hoặc thân đốt sống – đĩa đệm – ống sống – tủy sống, hoặc dây chằng – sụn khớp – mô mềm.
+2. Quan sát tín hiệu mô & Cấu trúc giải phẫu
+• Mô tả khách quan đặc điểm tín hiệu (tăng, giảm hay đồng tín hiệu) của các cấu trúc giải phẫu: nhu mô não – hệ thống não thất – đường giữa, hoặc thân đốt sống – đĩa đệm – ống sống – tủy sống, hoặc sụn khớp – dây chằng – mô mềm.
 
-3. Tổng hợp các dấu hiệu bất thường trên lát cắt MRI
-• Chỉ rõ vị trí và tính chất các vùng biến đổi tín hiệu, phù nề, chèn ép rễ thần kinh/ống sống, tổn thương khu trú hoặc thoái hóa nếu quan sát thấy.
+3. Các vùng biến đổi tín hiệu hoặc đặc điểm hình thái đáng chú ý
+• Ghi nhận khách quan vị trí các vùng biến đổi tín hiệu, phù mô, lồi/thoát vị đĩa đệm, hẹp ống sống hoặc khối khu trú nếu quan sát thấy trên khung hình.
 
-4. Giải thích dễ hiểu về tình trạng bệnh lý liên quan
-• Giúp bệnh nhân hiểu rõ bản chất các thuật ngữ trên MRI và mối liên hệ với triệu chứng đau, tê, yếu cơ hoặc triệu chứng thần kinh/cơ quan tương ứng.
+4. Ý nghĩa học thuật & Giải thích kiến thức sức khỏe dễ hiểu
+• Giải thích ý nghĩa các thuật ngữ MRI sang ngôn ngữ đời thường dễ hiểu và mối liên hệ giải phẫu học với các triệu chứng thường gặp.
 
-5. Lời khuyên sinh hoạt an toàn & Câu hỏi dành cho bác sĩ chuyên khoa
-• Đưa ra lời khuyên tư thế sinh hoạt, nghỉ ngơi, dấu hiệu cảnh báo đỏ cần cấp cứu/khám ngay và 3 câu hỏi nên trao đổi trực tiếp với bác sĩ chuyên khoa.`;
+5. Hướng thăm khám chuyên khoa & Lời khuyên sinh hoạt bảo vệ sức khỏe
+• Nêu các hướng đánh giá chuyên khoa thường khuyến cáo trong y văn, tư thế sinh hoạt an toàn, dấu hiệu cảnh báo đỏ và 3 câu hỏi nên trao đổi với bác sĩ chuyên khoa.`;
   }
 
   if(modKey==='histopath'){
-    return `Hãy sử dụng kiến thức Giải phẫu bệnh & Mô bệnh học của Google MedGemma để phân tích ${count} hình ảnh tiêu bản vi thể / mô bệnh học đính kèm.
-${clinicalLine}${fmtRule}
+    return `${acadHeader}
+${contextLine}Hãy quan sát bức ảnh minh họa tiêu bản vi thể Mô bệnh học / Tế bào học đính kèm và trình bày phân tích học thuật bằng tiếng Việt theo 5 mục sau:
+${fmtRule}
 
-TRÌNH BÀY ĐẦY ĐỦ 5 MỤC SAU:
-1. Nhận diện loại tiêu bản, phương pháp nhuộm & Độ phóng đại ước tính
-• Nhận xét phương pháp nhuộm quan sát được (nhuộm H&E thường quy, hóa mô miễn dịch IHC, phiến đồ tế bào học...) và mức độ phóng đại vi trường (thấp, trung bình hay cao).
+1. Phương pháp nhuộm & Độ phóng đại vi trường ước tính
+• Nhận diện kiểu nhuộm tiêu bản (nhuộm H&E thường quy, hóa mô miễn dịch IHC, phiến đồ tế bào học...) và độ phóng đại ước tính (vật kính thấp, trung bình hay cao).
 
-2. Mô tả đặc điểm cấu trúc mô học & Hình thái tế bào
-• Phân tích kiến trúc sắp xếp mô (biểu mô tuyến, biểu mô vảy, đám tế bào, mô đệm xơ – mạch máu...), đặc điểm nhân tế bào (kích thước, độ bắt màu kiềm, màng nhân, hạt nhân, tỷ lệ nhân/bào tương), tính đa hình thái, hình ảnh phân bào, hoại tử hoặc thâm nhiễm tế bào viêm lympho – bạch cầu.
+2. Quan sát kiến trúc mô học & Hình thái tế bào trên vi trường
+• Mô tả khách quan cách sắp xếp cấu trúc mô (biểu mô tuyến, biểu mô lát tầng/vảy, đám tế bào, mô đệm xơ – mạch máu), đặc điểm nhân tế bào (kích thước, hình dạng, sắc chất, hạt nhân, tỷ lệ nhân/bào tương), mức độ đa hình thái, phân bào, hoại tử hoặc thâm nhiễm tế bào viêm.
 
-3. Nhận định các đặc điểm mô bệnh học nổi bật
-• Tổng hợp các dấu hiệu vi thể gợi ý xu hướng tổn thương (viêm mạn/cấp, tăng sản lành tính, loạn sản hay nghi ngờ tân sinh/ác tính cần đánh giá toàn bộ lam kính và nhuộm dấu ấn chuyên sâu).
+3. Tổng hợp các đặc điểm vi thể nổi bật trên ảnh minh họa
+• Khái quát các dấu hiệu hình thái tế bào/mô nổi bật theo góc nhìn học thuật giải phẫu bệnh (gợi ý hình thái viêm, tăng sản lành tính, loạn sản hay biến đổi tân sinh cần đánh giá trên toàn bộ tiêu bản).
 
-4. Giải thích dễ hiểu ý nghĩa mô bệnh học cho bệnh nhân & người nhà
-• Giải thích rõ ràng các thuật ngữ giải phẫu bệnh bằng ngôn ngữ dễ hiểu, giúp người bệnh nắm được vì sao mô bệnh học là tiêu chuẩn quan trọng trong chẩn đoán.
+4. Giải thích thuật ngữ Mô bệnh học dễ hiểu
+• Giải thích dễ hiểu ý nghĩa của các khái niệm vi thể và vai trò của giải phẫu bệnh trong quy trình tìm hiểu bệnh lý.
 
-5. Khuyến nghị bước tiếp theo & Câu hỏi trao đổi với bác sĩ Giải phẫu bệnh / Ung bướu
-• Nêu rõ vai trò của kết luận giải phẫu bệnh chính thức, khả năng cần làm thêm Hóa mô miễn dịch (IHC) hoặc xét nghiệm sinh học phân tử/đột biến gen khi có chỉ định, cùng 3 câu hỏi nên hỏi bác sĩ điều trị.`;
+5. Các phương pháp xét nghiệm bổ trợ trong y văn & Lời khuyên tham khảo
+• Giới thiệu vai trò của nhuộm Hóa mô miễn dịch (IHC), xét nghiệm sinh học phân tử/đột biến gen và gợi ý 3 câu hỏi hữu ích khi trao đổi kết quả sinh thiết với bác sĩ chuyên khoa.`;
   }
 
   if(modKey==='other_imaging'||modKey==='auto'||modKey==='auto_imaging'){
-    return `Hãy sử dụng mô hình y khoa đa phương thức Google MedGemma để nhận diện và phân tích chi tiết ${count} hình ảnh y tế đính kèm (có thể là phim X-quang, CT, MRI, tiêu bản Mô bệnh học, Siêu âm, Nội soi, tổn thương Da liễu hoặc Hồ sơ bệnh án/Xét nghiệm).
-${clinicalLine}${fmtRule}
+    return `${acadHeader}
+${contextLine}Hãy quan sát ${count} bức ảnh y khoa / tài liệu sức khỏe đính kèm và trình bày phân tích học thuật bằng tiếng Việt theo 5 mục sau:
+${fmtRule}
 
-TRÌNH BÀY ĐẦY ĐỦ 5 MỤC SAU:
-1. Nhận diện loại hình ảnh / tài liệu y khoa & Vùng khảo sát
-• Xác định đây là loại phim chẩn đoán hình ảnh nào (X-quang, CT, MRI, Siêu âm, Nội soi, Mô bệnh học) hay phiếu hồ sơ/xét nghiệm, và tóm tắt toàn bộ thông tin/cấu trúc quan sát thấy.
+1. Nhận diện loại hình ảnh / tài liệu & Vùng giải phẫu hiển thị
+• Xác định loại hình ảnh (X-quang, CT, MRI, Siêu âm, Nội soi, Mô bệnh học, Da liễu hay Phiếu hồ sơ/xét nghiệm) và vùng khảo sát.
 
-2. Mô tả chi tiết các đặc điểm hình ảnh hoặc chỉ số ghi nhận được
-• Mô tả có hệ thống các cấu trúc giải phẫu, hình thái mô/tế bào hoặc các chỉ số xét nghiệm/chẩn đoán xuất hiện trên ảnh.
+2. Quan sát chi tiết các cấu trúc hình thái hoặc thông số trên ảnh
+• Mô tả khách quan, đầy đủ các cấu trúc giải phẫu, hình thái mô hoặc các dòng chữ/chỉ số xét nghiệm nhìn thấy trên ảnh.
 
-3. Các dấu hiệu bất thường hoặc điểm cần lưu ý lâm sàng
-• Chỉ rõ các vùng tổn thương nghi ngờ, biến đổi tín hiệu/tỷ trọng/vi thể hoặc các chỉ số nằm ngoài giới hạn bình thường.
+3. Các điểm đáng chú ý về hình thái hoặc chỉ số ngoại giới hạn
+• Ghi nhận rõ các đặc điểm khác thường về độ sáng/tỷ trọng/tín hiệu/hình thái hoặc chỉ số cao/thấp hơn khoảng tham chiếu.
 
-4. Giải thích dễ hiểu về ý nghĩa bệnh lý cho bệnh nhân
-• Giải thích bản chất y khoa bằng ngôn ngữ gần gũi, dễ hiểu cho bệnh nhân và các hướng nguyên nhân cần bác sĩ đối chiếu.
+4. Ý nghĩa học thuật & Giải thích kiến thức bệnh học dễ hiểu
+• Giải thích bản chất khoa học bằng ngôn ngữ gần gũi, dễ hiểu cho người đọc.
 
-5. Lời khuyên chăm sóc, dấu hiệu cảnh báo & Câu hỏi hỏi bác sĩ
-• Đưa ra lời khuyên thực tế, các dấu hiệu cảnh báo cần đi khám sớm/cấp cứu và 3–4 câu hỏi thiết thực để trao đổi với bác sĩ chuyên khoa (nhắc rõ AI hỗ trợ tham khảo, không thay thế chẩn đoán của bác sĩ).`;
+5. Hướng thăm khám chuyên khoa trong y văn & Lời khuyên chăm sóc sức khỏe
+• Đề xuất hướng theo dõi an toàn, dấu hiệu cảnh báo cần đi khám sớm và 3–4 câu hỏi thiết thực để trao đổi với bác sĩ (nhắc rõ nội dung mang tính giáo dục tham khảo, không thay thế bác sĩ).`;
   }
 
   return `Nhiệm vụ hỗ trợ giáo dục sức khỏe và đọc văn bản tiếng Việt trên tài liệu chụp (${count} ảnh đã được đính kèm trực tiếp trong tin nhắn này; Loại tài liệu: ${MODALITY_META[modKey]?.label||modKey}).
-${clinicalLine}${fmtRule}
+${contextLine}${fmtRule}
 • Chỉ trích xuất trung thực chữ, chỉ số, tên thuốc và kết luận nhìn thấy trên ảnh; chỗ nào mờ không đọc chắc chắn được thì ghi [chữ mờ trên ảnh - cần đối chiếu bản gốc], không tự đoán số liệu.
 
 HÃY TRÌNH BÀY ĐẦY ĐỦ 5 PHẦN DỄ HIỂU CHO BỆNH NHÂN:
@@ -2213,11 +2218,11 @@ async function callCommandAPlusVision(images, prompt, onPartial){
   if(!eventId)throw new Error('Không khởi tạo được phiên Vision');
   return await readGradioSse(`${base}/gradio_api/call/respond/${eventId}`,(raw,done)=>{
     if(/^\s*<\s*think\s*>/i.test(raw)&&!/<\s*\/\s*think\s*>/i.test(raw)){
-      if(!done)onPartial('🧠 AI đang phân tích chi tiết hình ảnh / hồ sơ y tế và tổng hợp lời khuyên...');
+      if(!done)onPartial('🧠 AI đang quan sát giải phẫu hình ảnh y khoa và tổng hợp báo cáo...');
       return;
     }
     const cleaned=formatAiReply(raw);
-    if(cleaned&&!isVisionRefusal(cleaned))onPartial(cleaned);
+    if(cleaned&&!isStartingRefusal(cleaned)&&!isVisionRefusal(cleaned))onPartial(cleaned);
   },80000);
 }
 
@@ -2241,7 +2246,7 @@ async function callCommandAVisionDedicated(images, prompt, onPartial){
   if(!eventId)throw new Error('Không nhận được event_id từ CommandAVision');
   return await readGradioSse(`${base}/gradio_api/call/chat/${eventId}`,(raw)=>{
     const cleaned=formatAiReply(raw);
-    if(cleaned&&!isVisionRefusal(cleaned))onPartial(cleaned);
+    if(cleaned&&!isStartingRefusal(cleaned)&&!isVisionRefusal(cleaned))onPartial(cleaned);
   },60000);
 }
 
@@ -2279,11 +2284,11 @@ function buildVisionPipelineSteps(images, visionPrompt, ocrPrompt, onPartial, mo
   const ocrStep={name:'OCR Tiếng Việt + Cloud AI',fn:()=>callBrowserOcrFallback(images,ocrPrompt,onPartial)};
 
   const isMedicalScan=MODALITY_META[modKey]?.isImaging!==false;
-  if(modelChoice==='medgemma2-26b')return [mg2_26b,mg2_4b,mg15_4b,mg1_4b,cmdVision,cmdPlus];
-  if(modelChoice==='medgemma2-4b')return [mg2_4b,mg15_4b,mg2_26b,mg1_4b,cmdVision,cmdPlus];
-  if(modelChoice==='medgemma15-4b')return [mg15_4b,mg2_4b,mg1_4b,mg2_26b,cmdVision,cmdPlus];
+  if(modelChoice==='medgemma2-26b')return [mg2_26b,mg2_4b,mg15_4b,mg1_4b,cmdPlus,cmdVision];
+  if(modelChoice==='medgemma2-4b')return [mg2_4b,mg15_4b,mg2_26b,mg1_4b,cmdPlus,cmdVision];
+  if(modelChoice==='medgemma15-4b')return [mg15_4b,mg2_4b,mg1_4b,mg2_26b,cmdPlus,cmdVision];
   if(modelChoice==='command-vision')return [cmdVision,cmdPlus,mg2_4b,ocrStep];
-  if(isMedicalScan)return [mg2_4b,mg15_4b,mg2_26b,mg1_4b,cmdVision,cmdPlus];
+  if(isMedicalScan)return [mg2_4b,mg15_4b,mg2_26b,mg1_4b,cmdPlus,cmdVision];
   return [cmdVision,cmdPlus,mg2_4b,mg15_4b,ocrStep];
 }
 
