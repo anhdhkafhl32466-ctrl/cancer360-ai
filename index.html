@@ -3,8 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#082e62">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="description" content="Cancer360 AI - cổng thông tin giáo dục về ung thư và sức khỏe tích hợp AI miễn phí không cần API key">
 <title>Cancer360 AI | Website giáo dục ung thư & sức khỏe</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.json">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" crossorigin="anonymous">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" crossorigin="anonymous"></script>
 <style>
@@ -137,14 +142,110 @@ summary{cursor:pointer;font-weight:650}
 .status-warn{color:#9a6500}
 footer{text-align:center;color:#567083;padding:25px;line-height:1.6}
 a{color:#086e9e}
-@media(max-width:600px){header{padding:18px}.hero{padding:20px}.row{flex-wrap:wrap}.row button{width:100%}.card{padding:16px}.ai-toolbar select{width:100%}}
-@media print{header,button,nav{display:none!important}section{display:block!important;break-before:page}}
+.header-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:12px}
+.util-bar{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+.util-btn{background:#ffffff1f;border:1px solid #ffffff66;color:white;padding:8px 12px;border-radius:10px;font-size:13px;font-weight:700;display:inline-flex;align-items:center;gap:5px}
+.util-btn.active{background:#ffd43b;color:#082e62;border-color:#ffd43b}
+.util-btn.btn-sos-top{background:#dc2626;border-color:#fca5a5;color:white;box-shadow:0 0 0 3px #dc262640;animation:sosPulse 2.2s infinite}
+@keyframes sosPulse{0%,100%{box-shadow:0 0 0 0 rgba(220,38,38,.55)}50%{box-shadow:0 0 0 7px rgba(220,38,38,0)}}
+.fab-sos{position:fixed;right:18px;bottom:18px;z-index:1100;background:linear-gradient(135deg,#dc2626,#991b1b);color:white;border:2px solid #fecaca;border-radius:999px;padding:12px 18px;font-weight:800;font-size:14.5px;box-shadow:0 8px 24px rgba(185,28,28,.42);display:inline-flex;align-items:center;gap:7px}
+.modal-backdrop{position:fixed;inset:0;z-index:1300;background:rgba(7,19,34,.68);backdrop-filter:blur(3px);display:flex;align-items:center;justify-content:center;padding:16px;overflow-y:auto}
+.modal-box{background:white;color:#163451;width:100%;max-width:860px;max-height:90vh;overflow-y:auto;border-radius:20px;padding:22px;box-shadow:0 20px 50px rgba(0,0,0,.35);border:1px solid #cbd5e1}
+.modal-head{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid #e2eef6;padding-bottom:12px;margin-bottom:14px}
+.modal-head h2{margin:0;font-size:22px}
+.triage-tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px;margin:12px 0}
+.triage-tab{background:#fff5f5;color:#7f1d1d;border:1px solid #fecaca;text-align:left;padding:10px 12px;border-radius:11px;font-size:13.5px;font-weight:700}
+.triage-tab.active{background:#dc2626;color:white;border-color:#b91c1c;box-shadow:0 4px 12px rgba(220,38,38,.25)}
+.triage-detail{background:#fff8f8;border:1px solid #fca5a5;border-left:5px solid #dc2626;border-radius:14px;padding:16px;margin-top:10px}
+.do-dont-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin-top:10px}
+.do-box{background:#ecfdf5;border:1px solid #86efac;border-radius:12px;padding:13px;color:#064e3b}
+.dont-box{background:#fef2f2;border:1px solid #fca5a5;border-radius:12px;padding:13px;color:#7f1d1d}
+.do-box ul,.dont-box ul{margin:8px 0 0;padding-left:18px;line-height:1.55}
+.cmp-wrap{position:relative;width:100%;max-width:680px;height:320px;margin:12px auto;border-radius:14px;overflow:hidden;border:2px solid #9ec5dd;background:#07111d;user-select:none}
+.cmp-wrap img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#07111d}
+.cmp-after-clip{position:absolute;inset:0;overflow:hidden}
+.cmp-divider{position:absolute;top:0;bottom:0;width:3px;background:#38bdf8;box-shadow:0 0 10px rgba(0,0,0,.7);pointer-events:none}
+.cmp-badge{position:absolute;top:10px;background:rgba(8,30,54,.85);color:white;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:700;z-index:4}
+.cmp-badge.before{left:10px}
+.cmp-badge.after{right:10px;background:rgba(9,121,105,.9)}
+.lab-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:11px;margin:12px 0}
+.lab-field{background:#f7fbfe;border:1px solid #cde2ef;border-radius:12px;padding:10px 12px}
+.lab-field label{display:block;font-weight:700;font-size:13.5px;color:#075078}
+.lab-field .lab-ref{font-size:12px;color:#567083}
+.lab-field input{margin:6px 0 2px;padding:9px 10px}
+.lab-badge{display:inline-block;padding:3px 9px;border-radius:999px;font-size:12px;font-weight:700}
+.lab-ok{background:#dcfce7;color:#166534}
+.lab-warn{background:#fef3c7;color:#92400e}
+.lab-crit{background:#fee2e2;color:#991b1b}
+.breath-stage{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 12px;background:linear-gradient(145deg,#e6f8f5,#eef7ff);border-radius:18px;border:1px solid #bce3dc;margin:12px 0}
+.breath-orb{width:156px;height:156px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#5eead4,#0d9488,#0f766e);color:white;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-weight:800;box-shadow:0 0 0 14px rgba(13,148,136,.15);transition:transform 1s ease-in-out,background .6s}
+.breath-orb .sec{font-size:32px;line-height:1.1}
+.breath-orb .phase{font-size:14px;margin-top:4px;padding:0 10px}
+.myth-card{border-left:5px solid #e11d48}
+.myth-truth{background:#ecfdf5;border-left:4px solid #059669;padding:11px 13px;border-radius:10px;margin-top:8px;color:#064e3b}
+.chart-box{background:#f8fcff;border:1px solid #cbe0ee;border-radius:14px;padding:12px;margin:12px 0;overflow-x:auto}
+.med-item{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;border:1px solid #d2e4ef;border-radius:12px;margin:8px 0;background:#fbfdff}
+.med-item.taken{background:#ecfdf5;border-color:#86efac}
+.summary-sheet{background:white;border:1px solid #94a3b8;border-radius:12px;padding:20px;line-height:1.58}
+.summary-sheet h3{color:#082e62;border-bottom:2px solid #0b879e;padding-bottom:4px;margin:14px 0 8px}
+.badge-shelf{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.earned-badge{background:linear-gradient(120deg,#fef3c7,#fde68a);color:#78350f;border:1px solid #f59e0b;border-radius:999px;padding:6px 13px;font-size:13px;font-weight:750}
+html.large-text{font-size:19px}
+html.large-text body{line-height:1.68}
+html.large-text .mini,html.large-text .pill,html.large-text .util-btn,html.large-text .mod-btn{font-size:15px}
+html.large-text input,html.large-text select,html.large-text textarea,html.large-text button{font-size:17.5px;padding:13px 16px}
+body.dark-mode{background:#0b1522;color:#e2edf7}
+body.dark-mode header{background:linear-gradient(120deg,#051b3b,#074f63)}
+body.dark-mode .hero{background:linear-gradient(120deg,#10273f,#132235);color:#eaf4fc}
+body.dark-mode .card,body.dark-mode .map-shell,body.dark-mode .modal-box,body.dark-mode .summary-sheet{background:#132235;border-color:#27425e;color:#e2edf7}
+body.dark-mode .card h3,body.dark-mode .summary-sheet h3,body.dark-mode .lab-field label{color:#67e8f9}
+body.dark-mode input,body.dark-mode select,body.dark-mode textarea{background:#0d1929;color:#eef6fc;border-color:#335374}
+body.dark-mode .chat,body.dark-mode .chat-tools,body.dark-mode .lab-field,body.dark-mode .chart-box,body.dark-mode .med-item,body.dark-mode .preview-item{background:#0e1b2b;border-color:#284461;color:#e2edf7}
+body.dark-mode .med-item.taken{background:#0b2e26;border-color:#10b981}
+body.dark-mode .bubble{background:#182b42;color:#eef6fc}
+body.dark-mode .bubble.user{background:#0c4a6e;color:#f0f9ff}
+body.dark-mode .notice{background:#2d2410;border-left-color:#f59e0b;color:#fde68a}
+body.dark-mode .notice-ready{background:#0b2e26;border-left-color:#10b981;color:#a7f3d0}
+body.dark-mode .result,body.dark-mode .insight,body.dark-mode .analysis-box,body.dark-mode .gps-panel,body.dark-mode .route-banner{background:#10253a;border-color:#2b5275;color:#e2edf7}
+body.dark-mode .insight b,body.dark-mode .route-metric b{color:#7dd3fc}
+body.dark-mode .route-metric,body.dark-mode .route-steps{background:#0d1929;border-color:#284461;color:#e2edf7}
+body.dark-mode .btn-secondary,body.dark-mode .link-gmap,body.dark-mode .mod-btn,body.dark-mode .map-tabs button,body.dark-mode .quizoption{background:#1a3049;color:#bae6fd;border-color:#325478}
+body.dark-mode .mod-btn.active,body.dark-mode .map-tabs button.active{background:#0284c7;color:white}
+body.dark-mode .dropzone{background:linear-gradient(180deg,#102338,#0d1c2e);border-color:#38bdf8}
+body.dark-mode .pill{background:#13383a;color:#6ee7b7}
+body.dark-mode .visual,body.dark-mode .breath-stage{background:#102938;border-color:#255068}
+body.dark-mode .triage-detail{background:#2a1215;border-color:#b91c1c;color:#fecaca}
+body.dark-mode .triage-tab{background:#2a1418;color:#fecaca;border-color:#7f1d1d}
+body.dark-mode .triage-tab.active{background:#dc2626;color:white}
+body.dark-mode .do-box,body.dark-mode .myth-truth{background:#0a2b22;border-color:#059669;color:#bbf7d0}
+body.dark-mode .dont-box{background:#2c1216;border-color:#dc2626;color:#fecaca}
+body.dark-mode .muted,body.dark-mode .mini,body.dark-mode footer{color:#9db4c8}
+body.dark-mode a{color:#38bdf8}
+@media(max-width:600px){header{padding:18px}.hero{padding:20px}.row{flex-wrap:wrap}.row button{width:100%}.card{padding:16px}.ai-toolbar select{width:100%}.fab-sos{right:12px;bottom:12px;padding:10px 14px;font-size:13px}}
+@media print{
+  header,button,nav,.fab-sos,.no-print{display:none!important}
+  body.printing-summary main,body.printing-summary footer,body.printing-summary #sosModal{display:none!important}
+  body.printing-summary #doctorModal{position:static!important;background:white!important;padding:0!important;display:block!important}
+  body.printing-summary #doctorModal .modal-box{max-width:100%!important;max-height:none!important;box-shadow:none!important;border:0!important;padding:0!important}
+  body:not(.printing-summary) section{display:block!important;break-before:page}
+}
 </style>
 </head>
 <body>
 <header>
-  <h1>🧬 Cancer360 AI</h1>
-  <p>Hiểu đúng về ung thư • Tra cứu kiến thức • Hỗ trợ tìm hiểu sức khỏe</p>
+  <div class="header-top">
+    <div>
+      <h1>🧬 Cancer360 AI</h1>
+      <p style="margin:6px 0 0">Hiểu đúng về ung thư • Tra cứu kiến thức • Đồng hành chăm sóc sức khỏe toàn diện</p>
+    </div>
+    <div class="util-bar" role="toolbar" aria-label="Công cụ trợ năng và khẩn cấp">
+      <button id="btnLargeText" type="button" class="util-btn" title="Bật/tắt chế độ chữ lớn dễ đọc cho người cao tuổi">🔠 A+ Chữ lớn</button>
+      <button id="btnDarkMode" type="button" class="util-btn" title="Chuyển đổi giao diện Sáng / Tối bảo vệ mắt">🌙 Giao diện tối</button>
+      <button id="btnHeaderSummary" type="button" class="util-btn" title="Xuất phiếu tóm tắt 1 trang chuẩn bị đi khám bác sĩ">📄 Phiếu khám BS</button>
+      <button id="btnInstallPwa" type="button" class="util-btn" title="Cài đặt Cancer360 AI như ứng dụng trên điện thoại / máy tính">📲 Cài App</button>
+      <button id="btnHeaderSos" type="button" class="util-btn btn-sos-top" title="Hướng dẫn xử trí khẩn cấp & gọi cấp cứu 115">🚨 SOS 115</button>
+    </div>
+  </div>
   <nav id="nav"></nav>
 </header>
 <main>
@@ -153,10 +254,13 @@ a{color:#086e9e}
     <span class="pill">CỔNG THÔNG TIN GIÁO DỤC</span>
     <h2>Hiểu đúng hôm nay, chủ động bảo vệ sức khỏe ngày mai</h2>
     <p>Thư viện ung thư, chatbot AI trực tuyến hỏi đáp mọi bệnh lý, công cụ AI đọc & phân tích ảnh hồ sơ bệnh án đưa ra lời khuyên cho bệnh nhân (dùng ngay, không cần lấy API key), bảng yếu tố nguy cơ, cơ sở y tế, lịch nhắc và trò chơi.</p>
-    <div class="actions" style="max-width:660px">
+    <div class="actions" style="max-width:980px">
       <button data-go="library">Khám phá thư viện →</button>
-      <button data-go="chat" style="background:#0b879e">Hỏi đáp AI ngay →</button>
-      <button data-go="images" style="background:#096c7a">📸 Phân tích ảnh bệnh án →</button>
+      <button data-go="chat" style="background:#0b879e">🤖 Hỏi đáp AI ngay →</button>
+      <button data-go="images" style="background:#096c7a">🔬 MedGemma &amp; Bệnh án →</button>
+      <button data-go="labs" style="background:#075985">🧪 Giải mã xét nghiệm →</button>
+      <button data-go="risk" style="background:#0f766e">🎯 Lộ trình tầm soát →</button>
+      <button data-go="wellness" style="background:#059669">🥗 Dinh dưỡng &amp; Tinh thần →</button>
     </div>
     <div class="notice notice-ready">✨ Đã tích hợp sẵn <b>Chatbot AI</b> & <b>AI Vision phân tích ảnh hồ sơ bệnh án</b> hoàn toàn miễn phí — không cần đăng ký hay nhập API key.</div>
   </div>
@@ -210,6 +314,7 @@ a{color:#086e9e}
       <button id="voiceInput" type="button">🎙️ Nhập bằng giọng nói</button>
       <button id="readLast" type="button">🔊 Đọc câu trả lời</button>
       <button id="suggestChat" type="button">💡 Gợi ý câu hỏi</button>
+      <button id="btnChatOpenDocSum" type="button" class="btn-secondary">📄 Xuất phiếu khám BS</button>
       <button id="clearChat" type="button">🗑️ Xóa hội thoại</button>
     </div>
     <div class="chat-tools">
@@ -223,13 +328,46 @@ a{color:#086e9e}
 </section>
 
 <section id="risk">
-  <h2>📋 Tìm hiểu yếu tố nguy cơ</h2>
-  <div class="notice">Không tính tỷ lệ ung thư. Đây là công cụ giáo dục, không phải thang điểm dự báo hay công cụ chẩn đoán.</div>
+  <h2>📋 Yếu tố nguy cơ &amp; Lộ trình Tầm soát Ung thư Cá nhân hóa</h2>
+  <div class="notice">Công cụ giáo dục dựa trên khuyến cáo tầm soát cộng đồng của WHO, NCI, USPSTF và Bộ Y tế — giúp bạn chủ động lên kế hoạch kiểm tra định kỳ cùng bác sĩ, không thay thế chỉ định lâm sàng cá nhân.</div>
+
+  <div class="card" style="margin-bottom:20px;border-top:4px solid #0b879e">
+    <h3>🎯 1. Công cụ Gợi ý Lịch Tầm soát Ung thư Cá nhân hóa</h3>
+    <p class="mini">Nhập độ tuổi, giới tính và các yếu tố liên quan để nhận danh mục các xét nghiệm tầm soát sớm phù hợp nhất và lưu thẳng vào <b>📅 Lịch sức khỏe</b> chỉ với 1 chạm.</p>
+    <div class="grid" style="margin:10px 0">
+      <div>
+        <label for="scrAge"><b>Độ tuổi của bạn</b></label>
+        <input id="scrAge" type="number" min="18" max="100" value="45">
+      </div>
+      <div>
+        <label for="scrSex"><b>Giới tính sinh học</b></label>
+        <select id="scrSex">
+          <option value="female" selected>👩 Nữ giới</option>
+          <option value="male">👨 Nam giới</option>
+        </select>
+      </div>
+    </div>
+    <div class="grid" style="margin:8px 0 14px">
+      <label class="card risklabel" style="padding:12px"><input id="scrSmoke" type="checkbox"> 🚬 Hút thuốc lá lâu năm (hoặc phơi nhiễm khói thuốc nặng)</label>
+      <label class="card risklabel" style="padding:12px"><input id="scrHep" type="checkbox"> 🫀 Viêm gan B / Viêm gan C mạn tính hoặc Xơ gan</label>
+      <label class="card risklabel" style="padding:12px"><input id="scrFam" type="checkbox"> 👨‍👩‍👧 Người thân bậc 1 mắc ung thư sớm (vú, đại tràng, buồng trứng...)</label>
+      <label class="card risklabel" style="padding:12px"><input id="scrGas" type="checkbox"> 🥣 Viêm dạ dày mạn tính / Nhiễm vi khuẩn H. pylori kéo dài</label>
+      <label class="card risklabel" style="padding:12px"><input id="scrOralSkin" type="checkbox"> ☀️ Uống rượu bia thường xuyên / Làm việc ngoài nắng gắt nhiều</label>
+    </div>
+    <div class="actions">
+      <button id="btnBuildScreening" type="button">🎯 Lập lộ trình tầm soát cá nhân hóa</button>
+      <button id="btnSaveAllScreening" type="button" class="btn-secondary" hidden>📅 Lưu tất cả vào Lịch sức khỏe</button>
+      <button id="btnAskAiScreening" type="button" class="btn-secondary" hidden>🤖 Hỏi AI tư vấn thêm về lộ trình này</button>
+    </div>
+    <div id="screeningPlanOut" style="margin-top:14px" aria-live="polite"></div>
+  </div>
+
+  <h3>🔍 2. Tra cứu 18 yếu tố nguy cơ phổ biến</h3>
   <div class="grid" id="riskList"></div>
   <label>Yếu tố khác muốn tìm hiểu<textarea id="otherRisk" rows="3" maxlength="300" placeholder="Nhập mô tả chung, không nhập dữ liệu cá nhân"></textarea></label>
   <div class="actions">
     <button id="riskBtn">Phân tích yếu tố đã chọn</button>
-    <button id="riskReset">Làm lại</button>
+    <button id="riskReset" class="btn-secondary">Làm lại</button>
   </div>
   <div id="riskResult" class="card" aria-live="polite">Chọn một số yếu tố và nhấn Phân tích.</div>
 </section>
@@ -321,9 +459,92 @@ a{color:#086e9e}
       <div id="recordResultBox" class="analysis-box" aria-live="polite"></div>
       <div class="toolrow" style="margin-top:12px">
         <button id="continueRecordChat" type="button">💬 Hỏi tiếp AI về kết quả này</button>
+        <button id="btnRecordToSummary" type="button" class="btn-secondary">📄 Đưa vào Phiếu khám Bác sĩ</button>
         <button id="readRecordBtn" type="button" class="btn-secondary">🔊 Đọc to kết quả</button>
         <button id="copyRecordBtn" type="button" class="btn-secondary">📋 Sao chép báo cáo</button>
       </div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:20px;border-top:4px solid #097969">
+    <h3>2️⃣ Chế độ So sánh 2 Phim / 2 Phiếu Xét nghiệm Trước &amp; Sau Điều trị</h3>
+    <p class="mini">Tải lên 2 ảnh chụp cùng vùng giải phẫu hoặc 2 phiếu xét nghiệm ở 2 thời điểm (Lần 1: Trước điều trị / Khám cũ — Lần 2: Sau điều trị / Khám mới) để kéo thanh trượt đối chiếu trực quan và nhờ <b>Google MedGemma / AI Vision</b> nhận xét diễn tiến.</p>
+    <input id="cmpBeforeInput" type="file" accept="image/*" hidden>
+    <input id="cmpAfterInput" type="file" accept="image/*" hidden>
+    <div class="grid" style="margin:10px 0">
+      <div class="card" style="padding:14px;text-align:center">
+        <b>🕒 Ảnh Lần 1 — TRƯỚC (Khám cũ)</b>
+        <p id="cmpBeforeMeta" class="mini">Chưa chọn ảnh Lần 1</p>
+        <button id="btnPickCmpBefore" type="button" class="btn-secondary" style="width:100%">📥 Chọn ảnh Lần 1 (Trước)</button>
+      </div>
+      <div class="card" style="padding:14px;text-align:center">
+        <b>✨ Ảnh Lần 2 — SAU (Khám mới)</b>
+        <p id="cmpAfterMeta" class="mini">Chưa chọn ảnh Lần 2</p>
+        <button id="btnPickCmpAfter" type="button" class="btn-secondary" style="width:100%">📥 Chọn ảnh Lần 2 (Sau)</button>
+      </div>
+    </div>
+
+    <div id="cmpStageWrap" hidden>
+      <div class="ai-toolbar" style="margin:6px 0">
+        <div class="map-tabs" style="margin:0">
+          <button id="btnCmpModeSlide" type="button" class="active">🎚️ Thanh trượt Đè lớp Trước / Sau</button>
+          <button id="btnCmpModeSide" type="button">🪟 Đặt cạnh nhau (Side-by-Side)</button>
+        </div>
+        <button id="btnSwapCmp" type="button" class="btn-secondary" style="padding:7px 12px;font-size:13px">⇄ Đảo thứ tự Trước / Sau</button>
+      </div>
+
+      <div id="cmpSlideView">
+        <div class="cmp-wrap" id="cmpWrapBox">
+          <span class="cmp-badge before">LẦN 1: TRƯỚC</span>
+          <span class="cmp-badge after">LẦN 2: SAU</span>
+          <img id="cmpBeforeImgEl" alt="Ảnh lần 1 trước điều trị">
+          <div id="cmpAfterClip" class="cmp-after-clip" style="clip-path:inset(0 0 0 50%)">
+            <img id="cmpAfterImgEl" alt="Ảnh lần 2 sau điều trị">
+          </div>
+          <div id="cmpDivider" class="cmp-divider" style="left:50%"></div>
+        </div>
+        <label style="display:block;max-width:680px;margin:6px auto 12px;text-align:center;font-size:13.5px">
+          ↔️ Kéo thanh trượt để soi thay đổi Trước – Sau: <b id="cmpPctLabel">50%</b>
+          <input id="cmpRange" type="range" min="0" max="100" value="50" style="margin:4px 0 0">
+        </label>
+      </div>
+
+      <div id="cmpSideView" class="grid" hidden style="margin:10px 0">
+        <div class="card" style="padding:10px;text-align:center">
+          <span class="pill">LẦN 1: TRƯỚC</span>
+          <img id="cmpSideBeforeImg" alt="Ảnh trước" style="width:100%;max-height:290px;object-fit:contain;background:#07111d;border-radius:10px;margin-top:8px">
+        </div>
+        <div class="card" style="padding:10px;text-align:center">
+          <span class="pill" style="background:#d1fae5;color:#065f46">LẦN 2: SAU</span>
+          <img id="cmpSideAfterImg" alt="Ảnh sau" style="width:100%;max-height:290px;object-fit:contain;background:#07111d;border-radius:10px;margin-top:8px">
+        </div>
+      </div>
+    </div>
+
+    <div class="grid" style="margin:10px 0 6px">
+      <div>
+        <label for="cmpModality"><b>Loại phim / phiếu đối chiếu</b></label>
+        <select id="cmpModality">
+          <option value="xray" selected>🫁 Hai phim X-quang (Đối chiếu diễn tiến phổi / xương)</option>
+          <option value="ct">🧠 Hai lát cắt CT Scan (Trước &amp; Sau điều trị)</option>
+          <option value="mri">🧲 Hai lát cắt MRI (Trước &amp; Sau điều trị)</option>
+          <option value="histopath">🧫 Hai ảnh Mô bệnh học / Tổn thương da</option>
+          <option value="lab">🧪 Hai phiếu Xét nghiệm / Siêu âm (So sánh chỉ số tăng/giảm)</option>
+        </select>
+      </div>
+      <div>
+        <label for="cmpNote"><b>Khoảng cách thời gian / Phác đồ giữa 2 lần chụp</b></label>
+        <input id="cmpNote" maxlength="350" placeholder="VD: Cách nhau 2 tháng sau đợt điều trị kháng sinh / hóa trị chu kỳ 3...">
+      </div>
+    </div>
+
+    <div class="actions">
+      <button id="btnAnalyzeCompare" type="button" disabled>🧬 AI &amp; MedGemma Đối chiếu Diễn tiến Trước – Sau</button>
+      <button id="btnClearCompare" type="button" class="btn-secondary">🗑️ Xóa cặp ảnh đối chiếu</button>
+    </div>
+    <div id="cmpResultWrap" hidden>
+      <h4 style="margin:16px 0 6px">📊 Báo cáo Đối chiếu Diễn tiến Thời gian (Trước vs. Sau)</h4>
+      <div id="cmpResultBox" class="analysis-box" aria-live="polite"></div>
     </div>
   </div>
 
@@ -340,6 +561,40 @@ a{color:#086e9e}
     <div class="step"><b>3</b>Huấn luyện mô hình nền tảng y khoa đa phương thức (Google HAI-DEF / MedGemma).</div>
     <div class="step"><b>4</b>Kiểm định độc lập về độ nhạy, độ đặc hiệu và đánh giá sai lệch.</div>
     <div class="step"><b>5</b>Bác sĩ Chẩn đoán hình ảnh &amp; Giải phẫu bệnh xem xét quyết định trước mọi ứng dụng lâm sàng.</div>
+  </div>
+</section>
+
+<section id="labs">
+  <h2>🧪 Bộ Giải mã Chỉ số Xét nghiệm Máu, Sinh hóa &amp; Dấu ấn Khối u</h2>
+  <div class="notice">Nhập các con số trên phiếu xét nghiệm của bạn (chỉ cần nhập những chỉ số bạn có). Hệ thống sẽ đối chiếu với khoảng tham chiếu người trưởng thành phổ biến, giải thích ý nghĩa khoa học dễ hiểu và kết nối AI tư vấn tổng hợp. <i>(Lưu ý: Mỗi phòng xét nghiệm có thể chênh lệch nhẹ ngưỡng tham chiếu tùy máy và đơn vị đo).</i></div>
+
+  <div class="card">
+    <div class="ai-toolbar" style="margin-top:0">
+      <h3 style="margin:0">1️⃣ Huyết học — Công thức máu (Quan trọng khi theo dõi Hóa / Xạ trị)</h3>
+      <button id="btnFillDemoLabs" type="button" class="btn-secondary" style="padding:8px 13px;font-size:13px">📋 Điền thử số liệu mẫu</button>
+    </div>
+    <div id="labGridHema" class="lab-grid"></div>
+
+    <h3>2️⃣ Sinh hóa Gan – Thận – Đường huyết</h3>
+    <div id="labGridBio" class="lab-grid"></div>
+
+    <h3>3️⃣ Dấu ấn Sinh học Khối u (Tumor Markers)</h3>
+    <div class="notice notice-ready" style="margin:8px 0 12px">
+      💡 <b>Hiểu đúng về Dấu ấn khối u:</b> Dấu ấn khối u (AFP, CEA, CA 19-9, CA 125, CA 15-3, PSA) <b>KHÔNG dùng đơn độc để khẳng định ung thư</b>. Viêm gan, hút thuốc lá, viêm dạ dày – đại tràng, sỏi mật, u xơ/nang lành tính hay kỳ kinh nguyệt đều có thể làm chỉ số tăng nhẹ. Giá trị lớn nhất của chúng là kết hợp với chẩn đoán hình ảnh và theo dõi đáp ứng sau điều trị!
+    </div>
+    <div id="labGridTumor" class="lab-grid"></div>
+
+    <label><b>Ghi chú bối cảnh xét nghiệm (tùy chọn)</b>
+      <input id="labContextNote" maxlength="350" placeholder="VD: Xét nghiệm máu sau hóa trị 10 ngày / Khám sức khỏe định kỳ nam 52 tuổi...">
+    </label>
+
+    <div class="actions">
+      <button id="btnDecodeLabs" type="button">🧪 Giải mã &amp; Đánh giá Bảng Xét nghiệm</button>
+      <button id="btnAskAiLabs" type="button" style="background:#0b879e">🤖 Nhờ AI Phân tích Tổng hợp &amp; Khuyên dinh dưỡng</button>
+      <button id="btnClearLabs" type="button" class="btn-secondary">🗑️ Xóa trắng</button>
+    </div>
+
+    <div id="labDecodeOut" style="margin-top:16px" aria-live="polite"></div>
   </div>
 </section>
 
@@ -406,21 +661,143 @@ a{color:#086e9e}
   <div class="hosp-grid" id="hospitalGrid"></div>
 </section>
 
+<section id="wellness">
+  <h2>🥗 Dinh dưỡng Theo Giai đoạn • Phá giải Tin đồn • Chăm sóc Tinh thần</h2>
+  <div class="notice notice-ready">Đồng hành toàn diện cả về thể chất lẫn tinh thần cho người bệnh và gia đình chăm bệnh — dựa trên hướng dẫn dinh dưỡng lâm sàng (ESPEN / NCI / Viện Dinh dưỡng) và liệu pháp thư giãn tâm lý.</div>
+
+  <div class="card" style="margin-bottom:20px;border-top:4px solid #059669">
+    <h3>🥗 1. Trợ lý Dinh dưỡng Theo Giai đoạn Điều trị &amp; Triệu chứng</h3>
+    <div class="grid" style="margin:10px 0">
+      <div>
+        <label for="nutriState"><b>Chọn giai đoạn điều trị hoặc khó khăn ăn uống hiện tại</b></label>
+        <select id="nutriState">
+          <option value="chemo_nausea" selected>🤢 Đang Hóa trị — Buồn nôn, chán ăn, đắng/nhạt miệng</option>
+          <option value="neutropenia_diet">🛡️ Đang Hạ bạch cầu hạt — Thực đơn an toàn vi sinh tuyệt đối</option>
+          <option value="mucositis">🍵 Viêm loét miệng / Xạ trị Đầu – Cổ – Thực quản (Đau họng, khó nuốt)</option>
+          <option value="post_surgery">💪 Phục hồi sau Phẫu thuật / Chống sụt cân &amp; suy mòn cơ</option>
+          <option value="digestive">🥣 Rối loạn tiêu hóa (Tiêu chảy hoặc Táo bón do điều trị)</option>
+          <option value="prevention">🥦 Dự phòng Ung thư &amp; Duy trì sức khỏe sau điều trị</option>
+        </select>
+      </div>
+      <div>
+        <label for="nutriExtra"><b>Cân nặng / Bệnh nền kèm theo (để AI thiết kế thực đơn sát hơn)</b></label>
+        <input id="nutriExtra" maxlength="250" placeholder="VD: Nữ 50kg, kèm tiểu đường type 2, dị ứng hải sản...">
+      </div>
+    </div>
+    <div id="nutriGuideBox"></div>
+    <div class="actions" style="margin-top:12px">
+      <button id="btnAiMealPlan" type="button" style="background:#059669">🤖 Nhờ AI Lên Thực đơn 3 Bữa Thuần Việt Dễ Chế biến</button>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:20px;border-top:4px solid #0d9488">
+    <h3>💚 2. Góc Chăm sóc Tinh thần &amp; Đồng hành cùng Người thân Chăm bệnh</h3>
+    <p class="mini">Bài tập <b>Hít thở sâu nhịp 4 – 4 – 6</b> kích hoạt hệ thần kinh phó giao cảm, giúp làm dịu nhanh cơn lo âu trước giờ chụp chiếu/nhận kết quả, giảm cảm giác buồn nôn, giảm căng cơ và hỗ trợ dễ ngủ.</p>
+    <div class="breath-stage">
+      <div id="breathOrb" class="breath-orb">
+        <div class="sec" id="breathSec">4-4-6</div>
+        <div class="phase" id="breathPhase">Nhấn Bắt đầu để tập thở</div>
+      </div>
+      <p id="breathCycleText" class="mini" style="margin:18px 0 10px">Chu kỳ hoàn thành: <b>0</b> • Hít vào bằng mũi 4 giây → Giữ hơi 4 giây → Thở ra chậm bằng miệng 6 giây</p>
+      <div class="actions" style="max-width:460px;width:100%">
+        <button id="btnToggleBreath" type="button" style="background:#0d9488">▶️ Bắt đầu Tập thở Thư giãn</button>
+        <button id="btnAiMentalSupport" type="button" class="btn-secondary">💬 Trò chuyện Tâm lý cùng AI</button>
+      </div>
+    </div>
+    <div class="grid" style="margin-top:14px">
+      <div class="insight">
+        <b>🌱 Dành cho Người bệnh: Cho phép bản thân được lắng nghe cảm xúc</b>
+        <p style="margin:6px 0 0">Lo lắng, buồn bã hay mệt mỏi khi đối diện bệnh tật là phản ứng hoàn toàn tự nhiên. Chia nhỏ mục tiêu từng ngày, ghi lại câu hỏi cho bác sĩ và duy trì vận động nhẹ nhàng (đi bộ 15 phút, phơi nắng sớm) giúp cải thiện giấc ngủ và miễn dịch rõ rệt.</p>
+      </div>
+      <div class="insight">
+        <b>🤝 Dành cho Người thân chăm bệnh (Chống kiệt sức Caregiver Burnout)</b>
+        <p style="margin:6px 0 0">Người chăm sóc khỏe mạnh mới là điểm tựa bền vững nhất. Hãy chia ca luân phiên với người thân khác, ngủ đủ tối thiểu 6–7 giờ, không tự trách bản thân khi người bệnh chán ăn/cáu gắt do tác dụng phụ thuốc, và chủ động nhờ bác sĩ tư vấn giảm đau/chống nôn cho người bệnh.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="border-top:4px solid #e11d48">
+    <h3>🛡️ 3. Phá giải 8 Tin đồn Sai lệch Phổ biến về Ung thư (Myth vs. Sự thật Khoa học)</h3>
+    <p class="mini">Nhận diện các thông tin truyền miệng sai lầm để bảo vệ người bệnh khỏi suy kiệt và tránh bỏ lỡ “thời gian vàng” điều trị chính thống.</p>
+    <div id="mythList" class="grid" style="grid-template-columns:repeat(auto-fit,minmax(310px,1fr))"></div>
+  </div>
+</section>
+
 <section id="calendar">
-  <h2>📅 Lịch sức khỏe</h2>
-  <div class="notice">Chỉ lưu trên trình duyệt hiện tại, không đồng bộ và không tự đề xuất lịch tầm soát.</div>
-  <div class="card">
-    <label>Tên việc cần nhớ<input id="eventName" maxlength="90" placeholder="Ví dụ: Hỏi bác sĩ về tầm soát"></label>
-    <label>Ngày<input id="eventDate" type="date"></label>
-    <button id="addEvent">Thêm lịch</button>
-    <div id="events"></div>
+  <div class="ai-toolbar">
+    <h2 style="margin:0">📅 Lịch khám • 💊 Nhắc giờ Uống thuốc • 📈 Nhật ký Triệu chứng</h2>
+    <button id="btnCalOpenDocSum" type="button" style="background:#097969">📄 Xuất Phiếu Tóm tắt Khám Bác sĩ (PDF / In)</button>
+  </div>
+  <div class="notice">Toàn bộ dữ liệu lịch hẹn, đơn thuốc nhắc giờ và nhật ký sức khỏe được lưu riêng tư ngay trên trình duyệt thiết bị của bạn (hoạt động cả khi mất mạng).</div>
+
+  <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(330px,1fr));align-items:start">
+    <div class="card">
+      <h3>📅 1. Lịch hẹn tái khám &amp; tầm soát</h3>
+      <label>Tên lịch hẹn / việc cần nhớ<input id="eventName" maxlength="90" placeholder="Ví dụ: Tái khám xét nghiệm máu / Siêu âm định kỳ"></label>
+      <label>Ngày hẹn<input id="eventDate" type="date"></label>
+      <button id="addEvent" type="button">➕ Thêm lịch hẹn</button>
+      <div id="events" style="margin-top:12px"></div>
+    </div>
+
+    <div class="card">
+      <div class="ai-toolbar" style="margin-top:0">
+        <h3 style="margin:0">💊 2. Nhắc giờ uống thuốc hằng ngày</h3>
+        <button id="btnMedNotifyPerm" type="button" class="btn-secondary" style="padding:6px 10px;font-size:12.5px">🔔 Bật chuông báo</button>
+      </div>
+      <div class="grid" style="margin:6px 0">
+        <div>
+          <label>Tên thuốc &amp; liều lượng<input id="medName" maxlength="80" placeholder="VD: Thuốc giảm đau / Thuốc đích 1 viên"></label>
+        </div>
+        <div>
+          <label>Giờ uống<input id="medTime" type="time" value="08:00"></label>
+        </div>
+      </div>
+      <label>Ghi chú cách uống<input id="medNote" maxlength="100" placeholder="VD: Uống sau ăn sáng 30 phút với nhiều nước"></label>
+      <button id="btnAddMed" type="button" style="background:#0b879e">➕ Thêm giờ nhắc thuốc</button>
+      <div id="medDueBanner" class="notice" hidden></div>
+      <div id="medList" style="margin-top:12px"></div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:18px;border-top:4px solid #076b9c">
+    <div class="ai-toolbar" style="margin-top:0">
+      <h3 style="margin:0">📈 3. Nhật ký Triệu chứng Hằng ngày &amp; Biểu đồ Theo dõi Sức khỏe</h3>
+      <button id="btnDemoDiary" type="button" class="btn-secondary" style="padding:7px 12px;font-size:12.5px">📊 Điền mẫu 5 ngày</button>
+    </div>
+    <p class="mini">Ghi chép ngắn mỗi ngày giúp bác sĩ nhìn rõ xu hướng cân nặng, cơn sốt, mức độ đau và mệt mỏi giữa các chu kỳ điều trị.</p>
+    <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(165px,1fr));margin:8px 0">
+      <label>Ngày ghi<input id="diaryDate" type="date"></label>
+      <label>Cân nặng (kg)<input id="diaryWeight" type="number" step="0.1" min="20" max="200" placeholder="VD: 54.5"></label>
+      <label>Nhiệt độ (°C)<input id="diaryTemp" type="number" step="0.1" min="35" max="42" placeholder="VD: 36.8"></label>
+      <label>Mức độ đau (0–10)<input id="diaryPain" type="number" min="0" max="10" value="1"></label>
+      <label>Mệt mỏi (0–10)<input id="diaryFatigue" type="number" min="0" max="10" value="2"></label>
+    </div>
+    <label>Triệu chứng cụ thể / Huyết áp / Ăn uống trong ngày
+      <input id="diaryNote" maxlength="220" placeholder="VD: Ăn được 2 bát cháo cá, hơi buồn nôn buổi sáng, ngủ 7 tiếng...">
+    </label>
+    <div class="actions">
+      <button id="btnSaveDiary" type="button">💾 Lưu vào Nhật ký Sức khỏe</button>
+      <button id="btnAiAnalyzeDiary" type="button" class="btn-secondary">🤖 Nhờ AI Nhận xét Xu hướng Nhật ký</button>
+    </div>
+    <div id="diaryFeverAlert" class="triage-detail" hidden></div>
+    <div id="diaryChartWrap" class="chart-box" style="margin-top:14px"></div>
+    <div id="diaryHistoryList" style="margin-top:10px"></div>
   </div>
 </section>
 
 <section id="quiz">
-  <h2>🎮 Trò chơi kiến thức</h2>
-  <p>20 câu hỏi có minh họa biểu tượng và giải thích.</p>
-  <div class="card">
+  <h2>🎮 Trò chơi Y khoa &amp; Xử lý Tình huống Thực tế</h2>
+  <p class="muted">Rèn luyện kỹ năng xử trí đúng đắn trước các tình huống chăm sóc sức khỏe đời thực và sưu tầm Huy hiệu Kiến thức Cancer360.</p>
+  <div id="quizBadgeShelf" class="badge-shelf"></div>
+  <div class="map-tabs" style="margin-bottom:14px">
+    <button id="tabQuizScenario" type="button" class="active">🩺 Đóng vai Xử lý Tình huống Thực tế (8 Ca)</button>
+    <button id="tabQuizClassic" type="button">⚡ Trắc nghiệm Kiến thức Nhanh (20 Câu)</button>
+  </div>
+  <div id="scenarioWrap" class="card">
+    <div id="scenarioArea"></div>
+    <button id="nextScenarioBtn" type="button" hidden>Ca tình huống tiếp theo →</button>
+  </div>
+  <div id="classicQuizWrap" class="card" hidden>
     <div id="quizArea"></div>
     <button id="nextQuiz" hidden>Tiếp tục</button>
   </div>
@@ -442,6 +819,57 @@ a{color:#086e9e}
 </main>
 <footer>© Cancer360 AI • Cổng thông tin giáo dục sức khỏe • AI trực tuyến miễn phí (Không cần API key) • Không thay thế tư vấn y khoa</footer>
 
+<button id="fabSos" type="button" class="fab-sos" aria-label="Mở bảng khẩn cấp SOS 115">🚨 Khẩn cấp SOS 115</button>
+
+<div id="sosModal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="sosModalTitle">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h2 id="sosModalTitle" style="color:#dc2626">🚨 Trợ giúp Khẩn cấp SOS &amp; Sàng lọc “Dấu hiệu Đỏ”</h2>
+      <button id="closeSosModal" type="button" class="btn-secondary">✕ Đóng</button>
+    </div>
+    <div class="notice" style="background:#fef2f2;border-left-color:#dc2626;color:#7f1d1d;margin-top:0">
+      <b>⚠️ NGUYÊN TẮC VÀNG:</b> Nếu người bệnh bất tỉnh, ngưng thở, khó thở dữ dội, đột quỵ hoặc chảy máu ồ ạt, hãy <b>GỌI NGAY 115</b> trước tiên — tuyệt đối không chờ đợi!
+    </div>
+    <div class="actions" style="margin:10px 0">
+      <a href="tel:115" class="btn-emergency" style="flex:1;font-size:16px;padding:13px">📞 GỌI NGAY CẤP CỨU 115</a>
+      <button id="btnSosGps" type="button" class="btn-gps">📍 Lấy địa chỉ GPS đọc cho 115</button>
+      <button id="btnSosNearestHosp" type="button">🏥 Mở bản đồ BV gần nhất</button>
+    </div>
+    <div id="sosGpsBox" class="result" hidden aria-live="polite"></div>
+
+    <h3 style="margin:16px 0 6px">🩺 Chọn nhanh tình huống để xem hướng dẫn sơ cứu an toàn trong lúc chờ 115:</h3>
+    <div id="triageTabs" class="triage-tabs"></div>
+    <div id="triageDetail" class="triage-detail" aria-live="polite"></div>
+  </div>
+</div>
+
+<div id="doctorModal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="doctorModalTitle">
+  <div class="modal-box">
+    <div class="modal-head no-print">
+      <h2 id="doctorModalTitle">📄 Xuất Phiếu Tóm tắt Chuẩn bị Khám Bác sĩ (1 Trang A4 / PDF)</h2>
+      <button id="closeDoctorModal" type="button" class="btn-secondary">✕ Đóng</button>
+    </div>
+    <p class="mini no-print" style="margin-top:0">Hệ thống tự động tổng hợp nhật ký triệu chứng, danh sách thuốc đang dùng, chỉ số xét nghiệm bất thường và kết quả AI gần nhất. Bạn có thể chỉnh sửa thêm trước khi nhấn <b>In / Lưu PDF</b> để mang theo khi đi khám.</p>
+    <div class="grid no-print" style="margin:10px 0">
+      <div>
+        <label><b>Họ tên / Tuổi / Giới tính (tùy chọn)</b><input id="docSumPatient" placeholder="VD: Nguyễn Văn A - 58 tuổi - Nam"></label>
+      </div>
+      <div>
+        <label><b>Lý do đi khám / Triệu chứng chính</b><input id="docSumReason" placeholder="VD: Tái khám định kỳ hóa trị chu kỳ 3 / Ho kéo dài 3 tuần..."></label>
+      </div>
+    </div>
+    <label class="no-print"><b>5 Câu hỏi quan trọng muốn trao đổi với bác sĩ (có thể sửa thêm)</b>
+      <textarea id="docSumQuestions" rows="4"></textarea>
+    </label>
+    <div class="actions no-print" style="margin-bottom:14px">
+      <button id="btnRefreshDocSum" type="button" class="btn-secondary">🔄 Cập nhật dữ liệu mới nhất</button>
+      <button id="btnPrintDocSum" type="button" style="background:#097969">🖨️ In phiếu / Lưu thành PDF (A4)</button>
+      <button id="btnCopyDocSum" type="button" class="btn-secondary">📋 Sao chép văn bản</button>
+    </div>
+    <div id="docSummaryPreview" class="summary-sheet"></div>
+  </div>
+</div>
+
 <script>
 (()=>{'use strict';
 const $=id=>document.getElementById(id),
@@ -450,7 +878,7 @@ norm=x=>String(x).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').
 
 const SYSTEM_PROMPT=`Bạn là Cancer360 AI, trợ lý giáo dục sức khỏe bằng tiếng Việt, hỗ trợ tìm hiểu TẤT CẢ bệnh lý và vấn đề sức khỏe. Trả lời rõ ràng, cụ thể, có chiều sâu vừa đủ, dùng ngôn ngữ dễ hiểu. QUY TẮC ĐỊNH DẠNG BẮT BUỘC: tuyệt đối không dùng dấu #, dấu * hoặc Markdown để tạo tiêu đề/in đậm/gạch đầu dòng. Viết tiêu đề thành dòng văn bản riêng; dùng dấu • cho ý chính và dấu – cho ý phụ. Mỗi ý một dòng, chừa dòng giữa các phần để dễ đọc. Khi câu hỏi phù hợp, trình bày theo cấu trúc: (1) Tổng quan bệnh là gì; (2) Nguyên nhân và yếu tố nguy cơ; (3) Dấu hiệu thường gặp và dấu hiệu cảnh báo; (4) Cách bác sĩ đánh giá, xét nghiệm/chẩn đoán thường dùng; (5) Hướng điều trị phổ biến theo mức độ và nguyên nhân; (6) Chăm sóc an toàn tại nhà và điều cần tránh; (7) Phòng ngừa và tái khám; (8) Nguồn y khoa tham khảo và lời khuyên tiếp theo. Không máy móc lặp đủ mục nếu câu hỏi ngắn hoặc không liên quan; nếu thiếu thông tin, nêu rõ điều còn thiếu và hỏi tối đa 2 câu cần thiết. Không khẳng định một triệu chứng đồng nghĩa với một bệnh; nêu các nguyên nhân khác có thể gặp. Không chẩn đoán cá nhân, không kê đơn, không tự đặt liều thuốc, không khuyên tự ngừng/đổi thuốc. Ưu tiên dẫn nguồn chính thức từ WHO, NCI, NIH/MedlinePlus, Bộ Y tế hoặc hiệp hội chuyên ngành (không bịa URL hoặc DOI không chắc chắn). Luôn nhắc thông tin AI chỉ mang tính giáo dục tham khảo, không thay thế bác sĩ. Nếu có dấu hiệu nguy hiểm như khó thở nặng, đau ngực dữ dội, bất tỉnh, co giật mới xuất hiện, dấu hiệu đột quỵ, chảy máu nhiều hoặc phản ứng dị ứng nặng, khuyên gọi 115 hoặc đến cấp cứu ngay.`;
 
-const pages=[['home','🏠 Trang chủ'],['library','🧬 Thư viện'],['chat','🤖 Chatbot'],['risk','📋 Nguy cơ'],['images','🔬 AI hình ảnh'],['hospital','🏥 Bệnh viện'],['calendar','📅 Lịch'],['quiz','🎮 Trò chơi'],['help','🩺 Hỗ trợ']];
+const pages=[['home','🏠 Trang chủ'],['library','🧬 Thư viện'],['chat','🤖 Chatbot'],['risk','🎯 Tầm soát & Nguy cơ'],['images','🔬 AI hình ảnh'],['labs','🧪 Xét nghiệm'],['wellness','🥗 Dinh dưỡng & Tinh thần'],['hospital','🏥 Bệnh viện'],['calendar','📅 Lịch & Nhật ký'],['quiz','🎮 Trò chơi'],['help','🩺 Hỗ trợ']];
 $('nav').innerHTML=pages.map(([id,n])=>`<button type="button" data-go="${id}" class="${id==='home'?'active':''}">${n}</button>`).join('');
 function go(id){
   document.querySelectorAll('main section').forEach(e=>e.classList.toggle('active',e.id===id));
@@ -2395,6 +2823,1170 @@ $('continueRecordChat').addEventListener('click',()=>{
   go('chat');
   $('chatInput').placeholder='Hỏi tiếp về bệnh án vừa phân tích (ví dụ: chế độ ăn, cách dùng thuốc, lịch tái khám...)';
   $('chatInput').focus();
+});
+
+/* ================= PWA OFFLINE, LARGE TEXT A+, DARK MODE & SOS 115 TRIAGE ================= */
+if('serviceWorker'in navigator){
+  window.addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js').catch(()=>{});});
+}
+let deferredPwaPrompt=null;
+window.addEventListener('beforeinstallprompt',e=>{
+  e.preventDefault();
+  deferredPwaPrompt=e;
+  $('btnInstallPwa').classList.add('active');
+});
+$('btnInstallPwa').addEventListener('click',async()=>{
+  if(deferredPwaPrompt){
+    deferredPwaPrompt.prompt();
+    try{await deferredPwaPrompt.userChoice;}catch(_){}
+    deferredPwaPrompt=null;
+    $('btnInstallPwa').classList.remove('active');
+  }else{
+    alert('📲 Hướng dẫn cài đặt Cancer360 AI như App trên điện thoại / máy tính:\n• Trên Chrome / Edge (Android & Máy tính): Nhấn biểu tượng Cài đặt ứng dụng trên thanh địa chỉ hoặc Menu ⋮ → "Cài đặt ứng dụng / Thêm vào màn hình chính".\n• Trên iPhone / iPad (Safari): Nhấn nút Chia sẻ (Share) ở dưới trình duyệt → chọn "Thêm vào MH chính (Add to Home Screen)".\n\nSau khi cài, bạn có thể mở nhanh như ứng dụng độc lập và tra cứu thư viện, lịch thuốc, nhật ký, sơ cứu SOS ngay cả khi mất mạng!');
+  }
+});
+
+function applyAccessibilityPrefs(){
+  const isDark=localStorage.getItem('c360_dark_mode')==='1';
+  const isLarge=localStorage.getItem('c360_large_text')==='1';
+  document.body.classList.toggle('dark-mode',isDark);
+  document.documentElement.classList.toggle('large-text',isLarge);
+  $('btnDarkMode').classList.toggle('active',isDark);
+  $('btnDarkMode').textContent=isDark?'☀️ Giao diện sáng':'🌙 Giao diện tối';
+  $('btnLargeText').classList.toggle('active',isLarge);
+  $('btnLargeText').textContent=isLarge?'🔠 A- Chữ chuẩn':'🔠 A+ Chữ lớn';
+}
+$('btnDarkMode').addEventListener('click',()=>{
+  const next=localStorage.getItem('c360_dark_mode')==='1'?'0':'1';
+  try{localStorage.setItem('c360_dark_mode',next);}catch(_){}
+  applyAccessibilityPrefs();
+});
+$('btnLargeText').addEventListener('click',()=>{
+  const next=localStorage.getItem('c360_large_text')==='1'?'0':'1';
+  try{localStorage.setItem('c360_large_text',next);}catch(_){}
+  applyAccessibilityPrefs();
+});
+applyAccessibilityPrefs();
+
+const SOS_CASES=[
+  {
+    id:'neutropenia',
+    label:'🌡️ Sốt ≥ 38.3°C khi đang Hóa trị',
+    title:'Sốt giảm bạch cầu hạt do Hóa trị / Xạ trị (Cấp cứu Ung bướu)',
+    summary:'Người bệnh đang trong đợt hóa trị (đặc biệt 7–14 ngày sau truyền) bị sốt ≥ 38.3°C một lần hoặc ≥ 38.0°C kéo dài trên 1 giờ là CẤP CỨU NỘI KHOA UNG BƯỚU (nguy cơ nhiễm khuẩn huyết diễn tiến rất nhanh do bạch cầu trung tính ANC giảm thấp).',
+    dos:[
+      'Đưa người bệnh đến Khoa Cấp cứu gần nhất NGAY LẬP TỨC (mục tiêu y khoa là được tiêm kháng sinh tĩnh mạch phổ rộng trong vòng 60 phút đầu).',
+      'Mang theo giấy ra viện / sổ phác đồ hóa trị gần nhất để bác sĩ cấp cứu biết tên thuốc và ngày truyền.',
+      'Cho uống từng ngụm nước ấm/oresol nếu người bệnh tỉnh táo hoàn toàn, mặc thoáng mát.'
+    ],
+    donts:[
+      'TUYỆT ĐỐI KHÔNG tự uống thuốc hạ sốt (Paracetamol/Ibuprofen) rồi nằm ở nhà chờ sáng mai vì thuốc sẽ che lấp triệu chứng sốt trong khi vi khuẩn tiếp tục tấn công máu.',
+      'KHÔNG đặt thuốc đạn hậu môn hay thụt tháo (dễ gây rách niêm mạc dẫn vi khuẩn vào máu khi bạch cầu và tiểu cầu đang thấp).'
+    ]
+  },
+  {
+    id:'stroke',
+    label:'🧠 Đột quỵ (F.A.S.T)',
+    title:'Nghi ngờ Đột quỵ não cấp — Quy tắc nhận diện F.A.S.T',
+    summary:'Kiểm tra ngay 3 dấu hiệu: F (Face - Cười bị méo một bên miệng), A (Arm - Giơ 2 tay lên thì 1 tay rơi xuống/yếu tê), S (Speech - Nói đớ, líu lưỡi hoặc không hiểu lời nói) → T (Time - Gọi 115 ngay lập tức để kịp "giờ vàng" tiêu sợi huyết!).',
+    dos:[
+      'Gọi ngay 115 và ghi nhớ CHÍNH XÁC thời điểm người bệnh bắt đầu xuất hiện triệu chứng bình thường cuối cùng.',
+      'Đặt người bệnh nằm nghiêng an toàn một bên (đầu hơi cao 15–30 độ) để tránh sặc đờm dãi nếu nôn.',
+      'Nới lỏng cổ áo, cà vạt, thắt lưng; theo dõi sát nhịp thở.'
+    ],
+    donts:[
+      'TUYỆT ĐỐI KHÔNG chích máu 10 đầu ngón tay hay dái tai (gây đau làm huyết áp tăng vọt và mất thời gian vàng).',
+      'KHÔNG cho uống nước, vắt chanh hay tự nhét thuốc hạ huyết áp / An cung ngưu hoàng hoàn vào miệng (nguy cơ sặc vào phổi gây tử vong và xuất huyết não nặng hơn).',
+      'KHÔNG cạo gió hay tự chở bằng xe máy nếu người bệnh yếu liệt.'
+    ]
+  },
+  {
+    id:'dyspnea',
+    label:'🫁 Khó thở cấp / Tím tái',
+    title:'Khó thở cấp tính, hụt hơi dữ dội hoặc tím môi/đầu chi',
+    summary:'Có thể gặp do tràn dịch màng phổi lượng nhiều, thuyên tắc phổi, chèn ép đường thở, cơn hen/COPD cấp hoặc suy tim cấp.',
+    dos:[
+      'Gọi ngay 115. Cho người bệnh ngồi tư thế nửa nằm nửa ngồi (tựa lưng 45–60 độ) hoặc ngồi hơi cúi người ra trước chống tay lên bàn để phổi giãn nở dễ nhất.',
+      'Mở cửa thoáng khí, nới lỏng quần áo quanh cổ và ngực.',
+      'Nếu người bệnh có sẵn bình xịt cắt cơn hoặc oxy tại nhà theo đơn bác sĩ, hỗ trợ dùng đúng chỉ định.'
+    ],
+    donts:[
+      'KHÔNG bắt người bệnh đang khó thở phải nằm ngửa đầu phẳng (sẽ làm dịch chèn ép phổi gây ngạt thở nặng hơn).',
+      'KHÔNG tụ tập đông người vây kín xung quanh người bệnh.'
+    ]
+  },
+  {
+    id:'chestpain',
+    label:'❤️ Đau ngực dữ dội',
+    title:'Đau thắt ngực dữ dội, đè ép ngực kèm vã mồ hôi lạnh',
+    summary:'Đau tức nặng sau xương ức lan lên hàm, vai hoặc cánh tay trái, vã mồ hôi, buồn nôn, choáng váng (nghi nhồi máu cơ tim cấp hoặc thuyên tắc động mạch phổi).',
+    dos:[
+      'Gọi cấp cứu 115 ngay lập tức. Yêu cầu người bệnh NGỪNG mọi hoạt động thể lực, ngồi tựa lưng nghỉ yên tĩnh tuyệt đối.',
+      'Trấn an tinh thần để giảm nhịp tim và nhu cầu oxy cơ tim.',
+      'Chuẩn bị sẵn sàng ép tim ngoài lồng ngực (CPR) nếu người bệnh đột ngột ngất và ngưng thở.'
+    ],
+    donts:[
+      'TUYỆT ĐỐI KHÔNG để người bệnh tự lái xe đến bệnh viện.',
+      'KHÔNG tự ý dùng thuốc ngậm dưới lưỡi của người khác nếu chưa được bác sĩ kê đơn hoặc khi người bệnh đang tụt huyết áp/choáng.'
+    ]
+  },
+  {
+    id:'bleeding',
+    label:'🩸 Chảy máu nhiều / Nôn máu',
+    title:'Chảy máu ồ ạt không cầm, ho/nôn ra máu hoặc phân đen',
+    summary:'Đặc biệt nguy hiểm ở người bệnh có giảm tiểu cầu, u xâm lấn mạch máu, loét dạ dày hoặc đang dùng thuốc chống đông.',
+    dos:[
+      'Với vết thương chảy máu ngoài: Dùng gạc sạch hoặc khăn vải sạch ẤN CHẶT TRỰC TIẾP và giữ liên tục lên vị trí chảy máu ít nhất 10–15 phút trong lúc gọi 115.',
+      'Nếu nôn ra máu hoặc ho ra máu: Cho người bệnh nằm đầu thấp, quay nghiêng đầu sang một bên để máu thoát ra ngoài không sặc vào đường thở; giữ ấm cơ thể.'
+    ],
+    donts:[
+      'KHÔNG rắc thuốc lào, tro, bột lá cây hay chất lạ lên vết thương hở.',
+      'KHÔNG liên tục nhấc gạc ra xem máu ngừng chưa (làm bong cục máu đông vừa hình thành).',
+      'KHÔNG cho ăn uống bất kỳ thứ gì khi đang xuất huyết tiêu hóa.'
+    ]
+  },
+  {
+    id:'seizure',
+    label:'⚡ Co giật / Bất tỉnh',
+    title:'Co giật mới xuất hiện, lú lẫn cấp hoặc hôn mê bất tỉnh',
+    summary:'Cơn co giật mới khởi phát hoặc rối loạn ý thức có thể liên quan tổn thương thần kinh trung ương, hạ đường huyết nặng, rối loạn điện giải (tăng canxi/hạ natri máu).',
+    dos:[
+      'Dọn sạch vật sắc nhọn/cứng xung quanh, lót gối hoặc áo mềm dưới đầu người bệnh.',
+      'Khi cơn giật dịu bớt, nhẹ nhàng xoay cả người bệnh sang TƯ THẾ NẰM NGHIÊNG AN TOÀN để đờm dãi chảy ra ngoài.',
+      'Nhìn đồng hồ bấm thời gian cơn giật và gọi ngay 115.'
+    ],
+    donts:[
+      'TUYỆT ĐỐI KHÔNG nhét đũa, thìa, khăn hay ngón tay vào miệng người đang co giật (không ai "nuốt lưỡi" được, nhét vật cứng gây gãy răng sặc vào khí quản rất nguy hiểm).',
+      'KHÔNG vắt chanh vào miệng, KHÔNG ghì đè cứng tay chân người bệnh đang giật.'
+    ]
+  }
+];
+
+let activeSosId=SOS_CASES[0].id;
+function renderSosTriage(){
+  $('triageTabs').innerHTML=SOS_CASES.map(c=>`<button type="button" class="triage-tab${c.id===activeSosId?' active':''}" data-sos-case="${c.id}">${esc(c.label)}</button>`).join('');
+  const cur=SOS_CASES.find(c=>c.id===activeSosId)||SOS_CASES[0];
+  $('triageDetail').innerHTML=`<h3 style="margin:0 0 6px;color:#b91c1c">${esc(cur.title)}</h3>
+    <p style="margin:6px 0">${esc(cur.summary)}</p>
+    <div class="do-dont-grid">
+      <div class="do-box"><b>✅ VIỆC CẦN LÀM NGAY</b><ul>${cur.dos.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
+      <div class="dont-box"><b>⛔ TUYỆT ĐỐI TRÁNH</b><ul>${cur.donts.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
+    </div>`;
+}
+$('triageTabs').addEventListener('click',e=>{
+  const b=e.target.closest('[data-sos-case]');
+  if(!b)return;
+  activeSosId=b.dataset.sosCase;
+  renderSosTriage();
+});
+function openSosModal(caseId){
+  if(caseId)activeSosId=caseId;
+  renderSosTriage();
+  $('sosModal').hidden=false;
+  if(userLoc)updateSosGpsReadout();
+}
+function closeSosModal(){$('sosModal').hidden=true;}
+$('btnHeaderSos').addEventListener('click',()=>openSosModal());
+$('fabSos').addEventListener('click',()=>openSosModal());
+$('closeSosModal').addEventListener('click',closeSosModal);
+$('sosModal').addEventListener('click',e=>{if(e.target===$('sosModal'))closeSosModal();});
+
+function updateSosGpsReadout(){
+  const box=$('sosGpsBox');
+  if(!userLoc)return;
+  box.hidden=false;
+  const near=getFilteredHospitals()[0];
+  box.innerHTML=`<b>📍 ĐỊA CHỈ HIỆN TẠI ĐỂ ĐỌC CHO TỔNG ĐÀI CẤP CỨU 115:</b>\n• Địa chỉ: ${esc(userLoc.label||'Đang tra cứu tên đường...')}\n• Tọa độ GPS: ${userLoc.lat.toFixed(5)}, ${userLoc.lng.toFixed(5)}${near?`\n• Bệnh viện gần nhất: ${esc(near.name)} (cách ${formatDist(near.distKm)}) — Địa chỉ: ${esc(near.address)}${near.hotline?` — Hotline: ${esc(near.hotline)}`:''}`:''}`;
+}
+$('btnSosGps').addEventListener('click',()=>{
+  const box=$('sosGpsBox');
+  box.hidden=false;
+  if(!('geolocation'in navigator)){box.textContent='⚠️ Trình duyệt không hỗ trợ GPS.';return;}
+  box.textContent='⏳ Đang lấy tọa độ GPS chính xác và tên đường phố hiện tại của bạn...';
+  navigator.geolocation.getCurrentPosition(async pos=>{
+    await applyUserCoordinates(pos.coords.latitude,pos.coords.longitude,pos.coords.accuracy,'');
+    updateSosGpsReadout();
+  },()=>{
+    box.textContent='🟠 Chưa lấy được GPS (hãy cho phép quyền Vị trí trên trình duyệt). Hãy đọc rõ số nhà, ngõ/đường, phường/xã, quận/huyện cho tổng đài viên 115!';
+  },{enableHighAccuracy:true,timeout:9000,maximumAge:0});
+});
+$('btnSosNearestHosp').addEventListener('click',()=>{
+  closeSosModal();
+  go('hospital');
+  if(!userLoc)locateUserGps();
+});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){
+    if(!$('sosModal').hidden)closeSosModal();
+    if(!$('doctorModal').hidden)$('doctorModal').hidden=true;
+  }
+});
+
+/* ================= FEATURE 1: PERSONALIZED CANCER SCREENING PLANNER ================= */
+let lastScreeningItems=[];
+function futureDateIso(daysAhead){
+  const d=new Date();
+  d.setDate(d.getDate()+daysAhead);
+  return d.toISOString().slice(0,10);
+}
+
+function generateScreeningRecommendations(){
+  const age=Math.max(18,Math.min(100,parseInt($('scrAge').value,10)||45));
+  $('scrAge').value=age;
+  const sex=$('scrSex').value;
+  const smoke=$('scrSmoke').checked;
+  const hep=$('scrHep').checked;
+  const fam=$('scrFam').checked;
+  const gas=$('scrGas').checked;
+  const oralSkin=$('scrOralSkin').checked;
+
+  const recs=[];
+  if(sex==='female'){
+    if(age>=21&&age<=65){
+      recs.push({
+        organ:'🎗️ Tầm soát Ung thư Cổ tử cung',
+        method:age>=30?'Xét nghiệm HPV DNA nguy cơ cao (mỗi 5 năm) hoặc Co-testing Pap + HPV (mỗi 5 năm) / Pap smear (mỗi 3 năm)':'Xét nghiệm tế bào cổ tử cung Pap smear định kỳ mỗi 3 năm (kết hợp tư vấn tiêm vắc-xin HPV nếu chưa tiêm đủ)',
+        cycle:age>=30?'Định kỳ 3–5 năm/lần':'Định kỳ 3 năm/lần',
+        reason:`Phù hợp cho phụ nữ ${age} tuổi theo hướng dẫn WHO / Bộ Y tế & USPSTF nhằm phát hiện sớm tổn thương tiền ung thư cổ tử cung.`,
+        calTitle:'Khám phụ khoa & Tầm soát UT Cổ tử cung (Pap/HPV)',
+        daysOffset:7
+      });
+    }
+    if(age>=40||(fam&&age>=30)){
+      recs.push({
+        organ:'🎀 Tầm soát Ung thư Vú',
+        method:fam?'Chụp Nhũ ảnh (Mammography) kết hợp Siêu âm tuyến vú (cân nhắc MRI vú nếu nguy cơ gia đình/gen BRCA cao)':'Chụp Nhũ ảnh (Mammography) kết hợp khám & siêu âm tuyến vú chuyên khoa',
+        cycle:'Định kỳ 1–2 năm/lần',
+        reason:fam?`Bạn có yếu tố tiền sử gia đình bậc 1 nên cần bắt đầu tầm soát vú sớm và sát hơn tiêu chuẩn cộng đồng.`:`Khuyến cáo chuẩn cho phụ nữ từ 40 tuổi trở lên giúp phát hiện khối u kích thước rất nhỏ trước khi sờ thấy.`,
+        calTitle:'Chụp Nhũ ảnh (Mammography) & Siêu âm tầm soát UT Vú',
+        daysOffset:10
+      });
+    }
+  }
+
+  if(age>=45||(fam&&age>=35)){
+    recs.push({
+      organ:'🩺 Tầm soát Ung thư Đại trực tràng',
+      method:'Xét nghiệm tìm máu ẩn trong phân (FIT/FOBT hằng năm) HOẶC Nội soi đại trực tràng toàn bộ (tiêu chuẩn vàng, giúp cắt bỏ polyp tiền ung thư ngay trong lúc soi)',
+      cycle:'FIT mỗi 1 năm hoặc Nội soi mỗi 5–10 năm (sớm hơn nếu có polyp/tiền sử gia đình)',
+      reason:fam?'Có người thân bậc 1 mắc ung thư sớm — khuyến cáo tầm soát đại trực tràng từ tuổi 35–40 hoặc sớm hơn 10 năm so với tuổi mắc bệnh của người thân.':'Khuyến cáo quốc tế (NCI / USPSTF) cho mọi người trưởng thành từ 45–75 tuổi.',
+      calTitle:'Tầm soát UT Đại trực tràng (Xét nghiệm phân FIT / Nội soi)',
+      daysOffset:14
+    });
+  }
+
+  if(smoke&&age>=45){
+    recs.push({
+      organ:'🫁 Tầm soát Ung thư Phổi (Nhóm nguy cơ thuốc lá)',
+      method:'Chụp Cắt lớp vi tính lồng ngực liều thấp (Low-Dose CT — LDCT). Lưu ý: X-quang phổi thường quy không đủ độ nhạy để phát hiện nốt phổi giai đoạn rất sớm.',
+      cycle:'Định kỳ hằng năm (1 năm/lần) kết hợp tư vấn cai thuốc lá',
+      reason:'Dành cho người có tiền sử hút thuốc lá lâu năm hoặc phơi nhiễm khói thuốc nặng từ trung niên trở lên.',
+      calTitle:'Chụp CT phổi liều thấp (LDCT) tầm soát UT Phổi',
+      daysOffset:12
+    });
+  }
+
+  if(hep){
+    recs.push({
+      organ:'🫀 Tầm soát Ung thư Biểu mô Tế bào Gan (HCC)',
+      method:'Siêu âm gan – mật chuyên sâu KẾT HỢP xét nghiệm máu chỉ số AFP (và kiểm tra tải lượng virus / chức năng gan AST, ALT)',
+      cycle:'Định kỳ nghiêm ngặt mỗi 6 tháng/lần',
+      reason:'Người có Viêm gan B/C mạn tính hoặc xơ gan thuộc nhóm nguy cơ cao cần theo dõi định kỳ mỗi 6 tháng theo phác đồ Bộ Y tế.',
+      calTitle:'Siêu âm Gan + Xét nghiệm AFP tầm soát UT Gan (chu kỳ 6 tháng)',
+      daysOffset:5
+    });
+  }
+
+  if(gas||(age>=40&&fam)){
+    recs.push({
+      organ:'🥣 Đánh giá & Tầm soát Ung thư Dạ dày – Thực quản',
+      method:'Nội soi thực quản – dạ dày – tá tràng dải tần hẹp (NBI) và kiểm tra / tiệt trừ vi khuẩn H. pylori theo chỉ định bác sĩ Tiêu hóa',
+      cycle:'Theo phân tầng niêm mạc của bác sĩ Tiêu hóa (thường 1–3 năm/lần)',
+      reason:'Phù hợp khi có viêm dạ dày mạn tính, nhiễm H. pylori kéo dài hoặc tiền sử gia đình ung thư đường tiêu hóa.',
+      calTitle:'Khám Tiêu hóa & Nội soi dạ dày kiểm tra H. pylori',
+      daysOffset:18
+    });
+  }
+
+  if(sex==='male'&&(age>=50||(fam&&age>=45))){
+    recs.push({
+      organ:'👨 Thảo luận Tầm soát Ung thư Tuyến tiền liệt',
+      method:'Trao đổi cùng bác sĩ Nam khoa / Tiết niệu về lợi ích & giới hạn của xét nghiệm máu PSA định lượng và siêu âm hệ tiết niệu',
+      cycle:'Theo quyết định chung với bác sĩ (thường mỗi 1–2 năm nếu chọn tầm soát)',
+      reason:`Nam giới ${age} tuổi${fam?' (có yếu tố tiền sử gia đình)':''} nên trao đổi cá thể hóa về kiểm tra PSA.`,
+      calTitle:'Khám Tiết niệu & Tư vấn xét nghiệm PSA tuyến tiền liệt',
+      daysOffset:21
+    });
+  }
+
+  if(oralSkin||smoke||age>=18){
+    recs.push({
+      organ:'☀️ Kiểm tra Da (Quy tắc ABCDE) & Khoang miệng – Tuyến giáp tổng quát',
+      method:oralSkin||smoke?'Khám Tai Mũi Họng – Răng Hàm Mặt soi niêm mạc miệng/họng & Khám Da liễu soi nốt ruồi/tổn thương da lâu lành':'Tự quan sát da theo quy tắc ABCDE (Bất đối xứng, Bờ nham nhở, Màu sắc không đều, Đường kính >6mm, Tiến triển nhanh) khi khám sức khỏe tổng quát hằng năm',
+      cycle:'Mỗi 1 năm/lần (đi khám ngay nếu có vết loét miệng > 2 tuần không lành)',
+      reason:oralSkin?'Rượu bia và nắng gắt làm tăng nguy cơ tổn thương niêm mạc khoang miệng và ung thư da.':'Thói quen kiểm tra sức khỏe định kỳ giúp nhận diện sớm bất thường ngoài da, hạch cổ và tuyến giáp.',
+      calTitle:'Khám sức khỏe tổng quát & Kiểm tra Da / Khoang miệng định kỳ',
+      daysOffset:30
+    });
+  }
+
+  lastScreeningItems=recs;
+  const host=$('screeningPlanOut');
+  host.innerHTML=`<div class="notice notice-ready">✅ Đã thiết lập <b>${recs.length} hạng mục tầm soát tham khảo</b> cho <b>${sex==='female'?'Nữ giới':'Nam giới'}, ${age} tuổi</b>. Bạn có thể bấm lưu từng mục vào <b>📅 Lịch sức khỏe</b> để đặt ngày đi khám!</div>`+
+    recs.map((r,i)=>`<div class="card" style="margin:10px 0;border-left:5px solid #0b879e">
+      <div class="ai-toolbar" style="margin:0 0 6px">
+        <h3 style="margin:0">${esc(r.organ)}</h3>
+        <span class="pill">${esc(r.cycle)}</span>
+      </div>
+      <p style="margin:6px 0"><b>🔬 Phương pháp chuẩn:</b> ${esc(r.method)}</p>
+      <p class="mini" style="margin:6px 0"><b>📌 Lý do phù hợp với bạn:</b> ${esc(r.reason)}</p>
+      <div style="margin-top:8px">
+        <button type="button" class="btn-secondary" data-save-scr="${i}" style="padding:8px 13px;font-size:13px">📅 Lưu vào Lịch sức khỏe (Dự kiến ${futureDateIso(r.daysOffset)})</button>
+      </div>
+    </div>`).join('');
+  $('btnSaveAllScreening').hidden=false;
+  $('btnAskAiScreening').hidden=false;
+}
+
+$('btnBuildScreening').addEventListener('click',generateScreeningRecommendations);
+$('screeningPlanOut').addEventListener('click',e=>{
+  const b=e.target.closest('[data-save-scr]');
+  if(!b)return;
+  const item=lastScreeningItems[+b.dataset.saveScr];
+  if(!item)return;
+  const dt=futureDateIso(item.daysOffset);
+  if(!events.some(ev=>ev.name===item.calTitle&&ev.date===dt)){
+    events.push({name:item.calTitle,date:dt});
+    events.sort((a,c)=>a.date.localeCompare(c.date));
+    saveEvents();drawEvents();
+  }
+  b.textContent='✅ Đã lưu vào Lịch sức khỏe!';
+  b.disabled=true;
+});
+$('btnSaveAllScreening').addEventListener('click',()=>{
+  if(!lastScreeningItems.length)return;
+  let added=0;
+  for(const item of lastScreeningItems){
+    const dt=futureDateIso(item.daysOffset);
+    if(!events.some(ev=>ev.name===item.calTitle)){
+      events.push({name:item.calTitle,date:dt});
+      added++;
+    }
+  }
+  events.sort((a,c)=>a.date.localeCompare(c.date));
+  saveEvents();drawEvents();
+  $('btnSaveAllScreening').textContent=`✅ Đã lưu ${added} lịch hẹn vào mục 📅 Lịch!`;
+});
+$('btnAskAiScreening').addEventListener('click',()=>{
+  if(!lastScreeningItems.length)return;
+  const age=$('scrAge').value,sex=$('scrSex').value==='female'?'Nữ':'Nam';
+  const summary=lastScreeningItems.map(r=>r.organ.replace(/^[^\wÀ-ỹ]+/,'')).join(', ');
+  go('chat');
+  const p=`Tôi là ${sex}, ${age} tuổi. Lộ trình tầm soát tham khảo của tôi gồm: ${summary}. Hãy hướng dẫn giúp tôi cách chuẩn bị trước khi đi khám các hạng mục này (cần nhịn ăn không, thời điểm nào trong tháng là tốt nhất, chi phí/BHYT cần lưu ý gì và nên khám chuyên khoa nào).`;
+  if(!busy)send(p,`Tư vấn chuẩn bị đi tầm soát (${sex}, ${age} tuổi)`);
+  else{$('chatInput').value=p;$('chatInput').focus();}
+});
+
+/* ================= FEATURE 6: BEFORE & AFTER 2-SCAN / 2-LAB COMPARISON ================= */
+let cmpBeforeItem=null,cmpAfterItem=null,cmpBusy=false,lastCompareReport='';
+
+function updateCmpStageUi(){
+  $('cmpBeforeMeta').textContent=cmpBeforeItem?`✅ ${cmpBeforeItem.displayName} (${cmpBeforeItem.width}×${cmpBeforeItem.height})`:'Chưa chọn ảnh Lần 1';
+  $('cmpAfterMeta').textContent=cmpAfterItem?`✅ ${cmpAfterItem.displayName} (${cmpAfterItem.width}×${cmpAfterItem.height})`:'Chưa chọn ảnh Lần 2';
+  const ready=Boolean(cmpBeforeItem&&cmpAfterItem);
+  $('cmpStageWrap').hidden=!ready;
+  $('btnAnalyzeCompare').disabled=!ready||cmpBusy;
+  if(ready){
+    $('cmpBeforeImgEl').src=cmpBeforeItem.previewUrl;
+    $('cmpAfterImgEl').src=cmpAfterItem.previewUrl;
+    $('cmpSideBeforeImg').src=cmpBeforeItem.previewUrl;
+    $('cmpSideAfterImg').src=cmpAfterItem.previewUrl;
+  }
+}
+
+$('btnPickCmpBefore').addEventListener('click',()=>$('cmpBeforeInput').click());
+$('btnPickCmpAfter').addEventListener('click',()=>$('cmpAfterInput').click());
+$('cmpBeforeInput').addEventListener('change',async e=>{
+  const f=e.target.files?.[0];e.target.value='';
+  if(!f)return;
+  try{
+    if(cmpBeforeItem)URL.revokeObjectURL(cmpBeforeItem.previewUrl);
+    cmpBeforeItem=await prepareRecordImage(f);
+    updateCmpStageUi();
+  }catch(err){alert(err.message);}
+});
+$('cmpAfterInput').addEventListener('change',async e=>{
+  const f=e.target.files?.[0];e.target.value='';
+  if(!f)return;
+  try{
+    if(cmpAfterItem)URL.revokeObjectURL(cmpAfterItem.previewUrl);
+    cmpAfterItem=await prepareRecordImage(f);
+    updateCmpStageUi();
+  }catch(err){alert(err.message);}
+});
+$('cmpRange').addEventListener('input',()=>{
+  const v=+$('cmpRange').value;
+  $('cmpPctLabel').textContent=v+'%';
+  $('cmpAfterClip').style.clipPath=`inset(0 0 0 ${v}%)`;
+  $('cmpDivider').style.left=v+'%';
+});
+$('btnCmpModeSlide').addEventListener('click',()=>{
+  $('btnCmpModeSlide').classList.add('active');
+  $('btnCmpModeSide').classList.remove('active');
+  $('cmpSlideView').hidden=false;
+  $('cmpSideView').hidden=true;
+});
+$('btnCmpModeSide').addEventListener('click',()=>{
+  $('btnCmpModeSide').classList.add('active');
+  $('btnCmpModeSlide').classList.remove('active');
+  $('cmpSlideView').hidden=true;
+  $('cmpSideView').hidden=false;
+});
+$('btnSwapCmp').addEventListener('click',()=>{
+  if(!cmpBeforeItem||!cmpAfterItem)return;
+  const tmp=cmpBeforeItem;cmpBeforeItem=cmpAfterItem;cmpAfterItem=tmp;
+  updateCmpStageUi();
+});
+$('btnClearCompare').addEventListener('click',()=>{
+  if(cmpBusy)return;
+  if(cmpBeforeItem)URL.revokeObjectURL(cmpBeforeItem.previewUrl);
+  if(cmpAfterItem)URL.revokeObjectURL(cmpAfterItem.previewUrl);
+  cmpBeforeItem=null;cmpAfterItem=null;lastCompareReport='';
+  $('cmpResultWrap').hidden=true;
+  $('cmpResultBox').textContent='';
+  updateCmpStageUi();
+});
+
+$('btnAnalyzeCompare').addEventListener('click',async()=>{
+  if(!cmpBeforeItem||!cmpAfterItem||cmpBusy)return;
+  cmpBusy=true;
+  $('btnAnalyzeCompare').disabled=true;
+  $('cmpResultWrap').hidden=false;
+  const box=$('cmpResultBox');
+  box.textContent='⏳ Đang tải đồng thời Ảnh Lần 1 (Trước) và Ảnh Lần 2 (Sau) lên AI Vision / Google MedGemma để đối chiếu diễn tiến...';
+  const mod=$('cmpModality').value;
+  const note=$('cmpNote').value.trim();
+  const cmpPrompt=`Bài phân tích học thuật giáo dục Đối chiếu Hình ảnh học & Cận lâm sàng theo thời gian (phục vụ học tập trên cổng giáo dục Cancer360 AI, không phải kết luận chẩn đoán lâm sàng):
+Hai bức ảnh đính kèm theo đúng thứ tự thời gian:
+• ẢNH THỨ NHẤT (Ảnh 1): Thời điểm LẦN 1 — TRƯỚC (cũ hơn).
+• ẢNH THỨ HAI (Ảnh 2): Thời điểm LẦN 2 — SAU (mới hơn).
+${note?`Bối cảnh khoảng thời gian / can thiệp giữa 2 lần: "${note}".\n`:''}
+QUY TẮC TRÌNH BÀY: Viết hoàn toàn bằng TIẾNG VIỆT rõ ràng, khách quan; KHÔNG dùng dấu # hoặc dấu * của Markdown; dùng dấu • cho ý chính và dấu – cho ý phụ.
+Hãy quan sát trực tiếp cả 2 ảnh và trình bày 5 phần:
+1. Nhận diện loại hình ảnh / phiếu xét nghiệm & sự tương đồng góc chụp giữa 2 lần
+2. Đặc điểm ghi nhận trên Ảnh Lần 1 (Thời điểm TRƯỚC)
+3. Đặc điểm ghi nhận trên Ảnh Lần 2 (Thời điểm SAU)
+4. Đối chiếu sự thay đổi theo thời gian (Giảm đi / Cải thiện, Ổn định hay Tăng lên / Xuất hiện điểm mới)
+5. Ý nghĩa tham khảo giáo dục & 3 câu hỏi gợi ý để người bệnh trao đổi với bác sĩ chuyên khoa ở buổi tái khám.`;
+  const ocrPrompt=buildOcrTextMedicalPrompt('Đối chiếu 2 phiếu xét nghiệm Trước và Sau',note);
+  let lastP=0;
+  const onP=t=>{const n=Date.now();if(n-lastP<60)return;lastP=n;box.textContent=t;};
+  try{
+    const pref=mod==='lab'?'command-vision':$('visionModelSelect').value;
+    const res=await runVisionPipeline([cmpBeforeItem,cmpAfterItem],cmpPrompt,ocrPrompt,onP,mod,pref);
+    lastCompareReport=res.reply;
+    box.textContent=res.reply;
+    lastRecordAnalysis=res.reply;
+  }catch(_){
+    box.textContent='⚠️ Hiện máy chủ AI Vision đang bận tạm thời. Bạn vẫn có thể kéo thanh trượt Trước – Sau ở trên để đối chiếu trực quan và nhấn nút Phân tích lại sau vài giây nhé.';
+  }finally{
+    cmpBusy=false;
+    updateCmpStageUi();
+  }
+});
+
+/* ================= FEATURE 4: BLOOD LAB & TUMOR MARKER DECODER ================= */
+const LAB_SPECS=[
+  {id:'wbc',group:'hema',name:'WBC (Tổng Bạch cầu)',unit:'G/L',min:4.0,max:10.0,critLow:2.0,critHigh:25.0,placeholder:'VD: 6.5',lowMsg:'Giảm bạch cầu (thường gặp sau hóa trị/xạ trị hoặc nhiễm siêu vi) — làm tăng nguy cơ nhiễm trùng.',highMsg:'Tăng bạch cầu — thường gặp trong viêm nhiễm khuẩn, phản ứng stress, dùng corticoid hoặc cần đối chiếu công thức bạch cầu.'},
+  {id:'anc',group:'hema',name:'ANC (Bạch cầu hạt trung tính)',unit:'G/L',min:1.5,max:7.5,critLow:1.0,critHigh:20.0,placeholder:'VD: 3.2',lowMsg:'Hạ bạch cầu hạt trung tính! Nếu ANC < 1.0 G/L (đặc biệt < 0.5 G/L) kèm SỐT ≥ 38.3°C thì là CẤP CỨU UNG BƯỚU cần vào viện ngay.',highMsg:'Tăng bạch cầu hạt trung tính — thường liên quan phản ứng viêm, nhiễm khuẩn hoặc sau tiêm thuốc kích bạch cầu (G-CSF).'},
+  {id:'hgb',group:'hema',name:'Hgb (Huyết sắc tố / Thiếu máu)',unit:'g/L (hoặc g/dL)',min:120,max:165,critLow:80,critHigh:190,autoGdl:true,placeholder:'VD: 128 hoặc 12.8',lowMsg:'Thiếu máu (giảm Hemoglobin) — gây mệt mỏi, hoa mắt, hụt hơi; cần tìm nguyên nhân thiếu sắt, thiếu B12/folate, bệnh mạn tính hay ảnh hưởng tủy xương.',highMsg:'Huyết sắc tố cao — có thể do cô đặc máu (mất nước), hút thuốc lá/thiếu oxy mạn hoặc tăng hồng cầu.'},
+  {id:'plt',group:'hema',name:'PLT (Tiểu cầu — Đông máu)',unit:'G/L',min:150,max:450,critLow:50,critHigh:1000,placeholder:'VD: 240',lowMsg:'Giảm tiểu cầu — cần chú ý nguy cơ bầm tím dưới da, chảy máu chân răng/chảy máu cam; tránh va đập mạnh và không tự dùng Aspirin/NSAID.',highMsg:'Tăng tiểu cầu — có thể là tăng tiểu cầu phản ứng sau viêm/thiếu sắt hoặc rối loạn tủy xương cần bác sĩ đánh giá.'},
+  {id:'glu',group:'bio',name:'Glucose (Đường huyết lúc đói)',unit:'mmol/L',min:3.9,max:6.1,critLow:3.0,critHigh:14.0,placeholder:'VD: 5.2',lowMsg:'Đường huyết thấp (hạ đường huyết) — chú ý nếu có vã mồ hôi, run tay, bủn rủn.',highMsg:'Đường huyết lúc đói tăng (> 6.1 mmol/L; ≥ 7.0 mmol/L gợi ý đái tháo đường nếu lặp lại hoặc do chưa nhịn ăn đủ 8 giờ / dùng corticoid).'},
+  {id:'ast',group:'bio',name:'AST / GOT (Men gan)',unit:'U/L',min:0,max:40,critLow:-1,critHigh:200,placeholder:'VD: 28',lowMsg:'',highMsg:'Tăng men gan AST — phản ánh tổn thương tế bào gan/cơ (do viêm gan virus, gan nhiễm mỡ, rượu bia hoặc tác dụng phụ chuyển hóa thuốc).'},
+  {id:'alt',group:'bio',name:'ALT / GPT (Men gan đặc hiệu)',unit:'U/L',min:0,max:40,critLow:-1,critHigh:200,placeholder:'VD: 31',lowMsg:'',highMsg:'Tăng men gan ALT — đặc hiệu cho nhu mô gan; bác sĩ thường theo dõi sát trước mỗi chu kỳ hóa trị hoặc điều trị đích.'},
+  {id:'cre',group:'bio',name:'Creatinine (Chức năng lọc Thận)',unit:'µmol/L',min:53,max:115,critLow:30,critHigh:250,placeholder:'VD: 82',lowMsg:'Creatinine thấp — thường liên quan khối cơ thấp hoặc suy dinh dưỡng.',highMsg:'Creatinine máu tăng — gợi ý mức lọc cầu thận giảm (mất nước, bệnh thận hoặc cần chỉnh liều thuốc thải qua thận và cản quang CT).'},
+  {id:'afp',group:'tumor',name:'AFP (Dấu ấn Gan / Tế bào mầm)',unit:'ng/mL',min:0,max:10,critLow:-1,critHigh:400,placeholder:'VD: 4.5',lowMsg:'',highMsg:'AFP tăng — có thể gặp trong viêm gan B/C hoạt động, xơ gan tái tạo, thai kỳ hoặc u tế bào gan/tế bào mầm; cần kết hợp siêu âm / CT gan đa pha.'},
+  {id:'cea',group:'tumor',name:'CEA (Tiêu hóa / Đại tràng / Phổi)',unit:'ng/mL',min:0,max:5.0,critLow:-1,critHigh:20,placeholder:'VD: 2.1',lowMsg:'',highMsg:'CEA tăng — lưu ý người hút thuốc lá, viêm đại tràng, viêm dạ dày, viêm phổi cũng có thể tăng nhẹ CEA (5–10 ng/mL); chủ yếu dùng theo dõi đáp ứng điều trị.'},
+  {id:'ca199',group:'tumor',name:'CA 19-9 (Tụy / Đường mật / Dạ dày)',unit:'U/mL',min:0,max:37,critLow:-1,critHigh:200,placeholder:'VD: 18',lowMsg:'',highMsg:'CA 19-9 tăng — rất dễ tăng trong tắc mật lành tính, sỏi mật, viêm tụy, viêm gan cũng như bệnh lý tụy – đường mật; cần đối chiếu siêu âm/CT bụng.'},
+  {id:'ca125',group:'tumor',name:'CA 125 (Buồng trứng / Phúc mạc)',unit:'U/mL',min:0,max:35,critLow:-1,critHigh:200,placeholder:'VD: 16',lowMsg:'',highMsg:'CA 125 tăng — có thể tăng sinh lý trong kỳ kinh nguyệt, lạc nội mạc tử cung, u xơ tử cung, viêm vùng chậu, tràn dịch màng bụng/màng phổi hoặc u buồng trứng.'},
+  {id:'ca153',group:'tumor',name:'CA 15-3 (Theo dõi Tuyến vú)',unit:'U/mL',min:0,max:30,critLow:-1,critHigh:100,placeholder:'VD: 14',lowMsg:'',highMsg:'CA 15-3 tăng — chủ yếu có giá trị theo dõi diễn tiến sau điều trị bệnh lý tuyến vú (ít nhạy ở giai đoạn sớm), cũng có thể tăng nhẹ trong bệnh gan/vú lành tính.'},
+  {id:'psa',group:'tumor',name:'PSA toàn phần (Tuyến tiền liệt)',unit:'ng/mL',min:0,max:4.0,critLow:-1,critHigh:20,placeholder:'VD: 1.8',lowMsg:'',highMsg:'PSA > 4.0 ng/mL — rất thường gặp trong phì đại lành tính tuyến tiền liệt (BPH), viêm đường tiết niệu, sau đặt thông tiểu cũng như tổn thương tuyến tiền liệt.'}
+];
+
+function renderLabInputs(){
+  const mk=s=>`<div class="lab-field">
+    <label for="lab_${s.id}">${esc(s.name)}</label>
+    <div class="lab-ref">Tham chiếu: ${s.min} – ${s.max} ${esc(s.unit)}</div>
+    <input id="lab_${s.id}" type="number" step="any" placeholder="${esc(s.placeholder)}">
+  </div>`;
+  $('labGridHema').innerHTML=LAB_SPECS.filter(x=>x.group==='hema').map(mk).join('');
+  $('labGridBio').innerHTML=LAB_SPECS.filter(x=>x.group==='bio').map(mk).join('');
+  $('labGridTumor').innerHTML=LAB_SPECS.filter(x=>x.group==='tumor').map(mk).join('');
+}
+renderLabInputs();
+
+let lastLabSummaryText='';
+function evaluateLabValues(){
+  const items=[];
+  let urgentAlert='';
+  for(const s of LAB_SPECS){
+    const raw=$('lab_'+s.id).value.trim();
+    if(raw==='')continue;
+    const val=parseFloat(raw);
+    if(!isFinite(val)||val<0)continue;
+    let min=s.min,max=s.max,critLow=s.critLow,critHigh=s.critHigh,dispUnit=s.unit;
+    if(s.autoGdl&&val>0&&val<30){
+      min=12.0;max=16.5;critLow=8.0;critHigh=19.0;dispUnit='g/dL';
+    }else if(s.autoGdl){
+      dispUnit='g/L';
+    }
+    let status='ok',badge='🟢 Trong giới hạn tham chiếu',cls='lab-ok',explain='Chỉ số nằm trong khoảng tham chiếu bình thường của người trưởng thành.';
+    if(val<min){
+      const isCrit=critLow>=0&&val<=critLow;
+      status=isCrit?'crit':'warn';
+      cls=isCrit?'lab-crit':'lab-warn';
+      badge=isCrit?'🔴 Giảm sâu — Cần lưu ý y tế sớm':'🟡 Thấp hơn ngưỡng tham chiếu';
+      explain=s.lowMsg||'Thấp hơn khoảng tham chiếu chuẩn.';
+      if(s.id==='anc'&&val<1.0)urgentAlert='⚠️ CẢNH BÁO HẠ BẠCH CẦU HẠT (ANC < 1.0 G/L): Hãy theo dõi nhiệt độ cơ thể sát sao, ăn chín uống sôi tuyệt đối, đeo khẩu trang tránh nơi đông người. Nếu có SỐT ≥ 38.3°C (hoặc ≥ 38.0°C trên 1 giờ), hãy bấm nút 🚨 SOS 115 để đi cấp cứu ngay!';
+      if(s.id==='plt'&&val<50)urgentAlert=(urgentAlert?urgentAlert+'\n':'')+'⚠️ CẢNH BÁO TIỂU CẦU THẤP (PLT < 50 G/L): Nguy cơ chảy máu cao — tránh vận động va chạm, dùng bàn chải đánh răng lông thật mềm và báo bác sĩ điều trị ngay nếu có chấm xuất huyết hoặc chảy máu chân răng/mũi.';
+    }else if(val>max){
+      const isCrit=critHigh>0&&val>=critHigh;
+      status=isCrit?'crit':'warn';
+      cls=isCrit?'lab-crit':'lab-warn';
+      badge=isCrit?'🔴 Tăng cao — Cần bác sĩ chuyên khoa đánh giá':'🟡 Cao hơn ngưỡng tham chiếu';
+      explain=s.highMsg||'Cao hơn khoảng tham chiếu chuẩn.';
+    }
+    items.push({spec:s,val,dispUnit,min,max,status,badge,cls,explain});
+  }
+  const out=$('labDecodeOut');
+  if(!items.length){
+    out.innerHTML='<div class="notice">Hãy nhập ít nhất 1 chỉ số xét nghiệm ở trên (hoặc nhấn <b>“📋 Điền thử số liệu mẫu”</b> để xem minh họa).</div>';
+    lastLabSummaryText='';
+    return [];
+  }
+  const abn=items.filter(x=>x.status!=='ok');
+  lastLabSummaryText=items.map(x=>`${x.spec.name}: ${x.val} ${x.dispUnit} (${x.status==='ok'?'Bình thường':'Ngoài ngưỡng '+x.min+'-'+x.max})`).join('; ');
+  out.innerHTML=(urgentAlert?`<div class="triage-detail" style="margin-bottom:12px"><b>${esc(urgentAlert)}</b></div>`:'')+
+    `<div class="notice ${abn.length?'':'notice-ready'}">📊 Đã giải mã <b>${items.length} chỉ số</b>: <b>${items.length-abn.length} chỉ số trong ngưỡng tham chiếu</b> và <b>${abn.length} chỉ số cần lưu ý / đối chiếu lâm sàng</b>. <button type="button" id="btnLabToDocSum" class="btn-secondary" style="padding:6px 11px;font-size:12.5px;margin-left:8px">📄 Đưa vào Phiếu khám Bác sĩ</button></div>`+
+    items.map(x=>`<div class="card" style="margin:9px 0;padding:14px 16px">
+      <div class="ai-toolbar" style="margin:0 0 6px">
+        <b>${esc(x.spec.name)}: <span style="font-size:17px;color:#075985">${x.val} ${esc(x.dispUnit)}</span></b>
+        <span class="lab-badge ${x.cls}">${esc(x.badge)}</span>
+      </div>
+      <div class="mini">Khoảng tham chiếu: ${x.min} – ${x.max} ${esc(x.dispUnit)}</div>
+      <p style="margin:6px 0 0;font-size:14.5px">${esc(x.explain)}</p>
+    </div>`).join('');
+  const btnDoc=$('btnLabToDocSum');
+  if(btnDoc)btnDoc.onclick=()=>{if(window._c360OpenDoctorModal)window._c360OpenDoctorModal();};
+  return items;
+}
+
+$('btnDecodeLabs').addEventListener('click',evaluateLabValues);
+$('btnFillDemoLabs').addEventListener('click',()=>{
+  const demo={wbc:3.1,anc:1.1,hgb:108,plt:168,glu:5.6,ast:48,alt:54,cre:84,cea:6.2,afp:4.1};
+  LAB_SPECS.forEach(s=>{$('lab_'+s.id).value=demo[s.id]??'';});
+  $('labContextNote').value='Minh họa: Xét nghiệm kiểm tra sau đợt hóa trị 10 ngày';
+  evaluateLabValues();
+});
+$('btnClearLabs').addEventListener('click',()=>{
+  LAB_SPECS.forEach(s=>{$('lab_'+s.id).value='';});
+  $('labContextNote').value='';
+  $('labDecodeOut').innerHTML='';
+  lastLabSummaryText='';
+});
+$('btnAskAiLabs').addEventListener('click',()=>{
+  const items=evaluateLabValues();
+  if(!items.length)return;
+  const ctx=$('labContextNote').value.trim();
+  const detailStr=items.map(x=>`${x.spec.name} = ${x.val} ${x.dispUnit} (tham chiếu ${x.min}-${x.max})`).join(', ');
+  go('chat');
+  const prompt=`Hãy giúp tôi phân tích tổng hợp và giải thích dễ hiểu bảng kết quả xét nghiệm máu sau${ctx?` (Bối cảnh: ${ctx})`:''}: ${detailStr}. Hãy giải thích mối liên hệ giữa các chỉ số bất thường, chế độ ăn uống – sinh hoạt an toàn tại nhà để cải thiện sức khỏe và 4 câu hỏi quan trọng tôi nên hỏi bác sĩ điều trị.`;
+  if(!busy)send(prompt,'🧪 Nhờ AI phân tích tổng hợp bảng chỉ số xét nghiệm máu');
+  else{$('chatInput').value=prompt;$('chatInput').focus();}
+});
+$('btnRecordToSummary').addEventListener('click',()=>{if(window._c360OpenDoctorModal)window._c360OpenDoctorModal();});
+
+/* ================= FEATURE 3 & 8: NUTRITION ADVISOR, MYTH-BUSTERS & 4-4-6 BREATHING ================= */
+const NUTRI_GUIDES={
+  chemo_nausea:{
+    title:'Chăm sóc ăn uống khi Hóa trị gây buồn nôn, chán ăn & thay đổi vị giác',
+    eat:['Chia thành 6–8 bữa nhỏ trong ngày thay vì 3 bữa lớn để dạ dày không bị quá tải.','Ưu tiên món mềm, thanh đạm, ít mùi nồng: cháo cá lóc/thịt bằm nấu gừng tươi, súp gà nấm, bánh quy lạt/bánh mì nướng khô vào buổi sáng.','Bổ sung đạm dễ tiêu (trứng hấp, đậu phụ non, cá hấp, sữa chua, sữa cao năng lượng chuyên biệt cho bệnh nhân ung bướu).','Ngậm lát gừng ấm hoặc uống từng ngụm nước chanh mật ong loãng/oresol mát giữa các bữa ăn.'],
+    avoid:['Thức ăn chiên rán ngập dầu mỡ, đồ quá ngọt gắt hoặc gia vị cay nồng/nặng mùi hành tỏi phi.','Không uống quá nhiều nước ngay trong bữa ăn (gây đầy trướng dạ dày), nên uống cách bữa ăn 30 phút.','Không ép người bệnh nằm phẳng ngay sau ăn (nên ngồi tựa lưng 45 phút).'],
+    tip:'Nếu người bệnh thấy miệng có vị kim loại đắng: hãy dùng thìa/đũa nhựa hoặc gỗ thay thìa inox, ướp nhẹ thịt cá với chút nước cam/chanh để kích thích vị giác.'
+  },
+  neutropenia_diet:{
+    title:'Nguyên tắc An toàn Vi sinh Tuyệt đối khi Hạ bạch cầu hạt (Neutropenic Safety)',
+    eat:['Tuân thủ nghiêm ngặt 100% ĂN CHÍN – UỐNG SÔI, thức ăn nấu xong nên dùng ngay trong vòng 2 giờ.','Trái cây chọn loại vỏ dày còn nguyên vẹn (cam, chuối, bưởi, táo gọt bỏ sạch vỏ dưới vòi nước sạch).','Thịt, cá, trứng, hải sản phải nấu chín kỹ hoàn toàn ở nhiệt độ cao; dùng sữa tiệt trùng UHT.'],
+    avoid:['TUYỆT ĐỐI TRÁNH: gỏi cá sống, sushi, trứng lòng đào, tiết canh, nem chua, rau sống chưa nấu chín, dưa muối xổi.','Tránh trái cây vỏ mỏng khó rửa sạch vi nấm (dâu tây sống, nho không gọt vỏ) hoặc hạt rang để hở lâu ngày dễ nhiễm nấm mốc Aspergillus.','Không uống nước đá viên mua ngoài hàng quán không rõ nguồn nước.'],
+    tip:'Rửa tay xà phòng 20 giây trước khi chế biến và trước khi ăn; dùng thớt riêng cho đồ sống và đồ chín.'
+  },
+  mucositis:{
+    title:'Chế độ ăn khi Viêm loét niêm mạc miệng hoặc Xạ trị vùng Đầu – Cổ – Thực quản',
+    eat:['Thức ăn xay nhuyễn, mềm mượt, trơn dễ nuốt và để nguội ấm vừa phải (cháo yến mạch sữa, súp bí đỏ thịt gà xay, bơ nghiền, đậu hũ non, flan trứng).','Tăng cường độ ẩm món ăn bằng nước dùng xương hầm trong, sốt bơ/dầu ô-liu để giảm ma sát khi nuốt.','Súc miệng nhẹ nhàng sau mỗi bữa bằng nước muối sinh lý 0.9% hoặc dung dịch baking soda loãng theo hướng dẫn bác sĩ.'],
+    avoid:['Đồ ăn khô cứng, sắc cạnh gây xước niêm mạc (bánh đa, bánh mì giòn, xương cá, đồ nướng khô).','Đồ chua có tính axit mạnh (nước cam chua, giấm, dứa, cà chua sống) và đồ cay nóng làm bỏng rát vết loét.','Tuyệt đối tránh rượu bia, thuốc lá và nước súc miệng có cồn.'],
+    tip:'Nếu đau rát nhiều trước bữa ăn, hãy hỏi bác sĩ điều trị về dung dịch súc miệng giảm đau tại chỗ trước khi ăn 15 phút để người bệnh ăn đủ dinh dưỡng.'
+  },
+  post_surgery:{
+    title:'Phục hồi lành vết mổ & Chống suy mòn cơ (Tăng Đạm – Giàu Năng lượng)',
+    eat:['Tăng cường thực phẩm giàu Protein chất lượng cao (1.2 – 1.5 g đạm/kg cân nặng/ngày nếu chức năng thận bình thường): thịt nạc thăn, ức gà, cá hồi/cá thu, trứng, tôm, sữa giàu đạm.','Bổ sung kẽm, vitamin C và sắt tự nhiên từ bông cải xanh nấu chín, cà rốt, bí đỏ, thịt bò mềm giúp liền sẹo nhanh.','Thêm 1–2 thìa dầu ô-liu/dầu mè vào bát cháo hoặc súp để tăng đậm độ năng lượng mà không làm tăng thể tích bữa ăn.'],
+    avoid:['Không kiêng khem vô căn cứ ("kiêng trứng, kiêng thịt gà, kiêng tôm sợ lồi sẹo/độc") trừ khi cơ địa thật sự dị ứng với món đó.','Hạn chế thực phẩm chế biến sẵn nhiều muối nitrit (xúc xích, thịt xông khói) và đồ uống có cồn.'],
+    tip:'Vận động đi lại nhẹ nhàng sớm quanh phòng theo hướng dẫn phẫu thuật viên giúp nhu động ruột hồi phục nhanh và ngừa huyết khối tĩnh mạch.'
+  },
+  digestive:{
+    title:'Điều chỉnh ăn uống khi Tiêu chảy hoặc Táo bón do điều trị',
+    eat:['Nếu ĐANG TIÊU CHẢY: Bù nước điện giải Oresol từng ngụm; ăn thực phẩm giàu chất xơ hòa tan giúp cô đặc phân (chuối chín, cháo gạo trắng cà rốt, táo hấp gọt vỏ, khoai tây nghiền); tạm ngưng sữa tươi có lactose.','Nếu ĐANG TÁO BÓN (thường do thuốc giảm đau nhóm opioid/thuốc chống nôn): Uống đủ 2 lít nước ấm/ngày, ăn rau mồng tơi, rau khoai lang, thanh long, đu đủ chín, yến mạch.'],
+    avoid:['Khi tiêu chảy: tránh đồ nhiều dầu mỡ, sữa tươi nguyên kem, cà phê, rau sống nhiều xơ thô và đồ ngọt đậm đặc.','Khi táo bón: không tự ý thụt tháo hậu môn nếu đang hạ bạch cầu/tiểu cầu thấp!'],
+    tip:'Báo bác sĩ ngay nếu tiêu chảy > 4–6 lần/ngày kèm đau quặn bụng, sốt hoặc mất nước mệt lả.'
+  },
+  prevention:{
+    title:'Dinh dưỡng Dự phòng Ung thư & Duy trì Sức khỏe Lâu dài (Sau điều trị)',
+    eat:['Quy tắc đĩa ăn cân đối: 1/2 đĩa là rau củ quả đa sắc màu (họ cải, cà chua chín giàu lycopene, rau lá xanh đậm), 1/4 ngũ cốc nguyên hạt, 1/4 đạm lành mạnh (cá, đậu đỗ, gia cầm).','Duy trì cân nặng hợp lý (BMI 18.5 – 22.9) và vận động thể lực đều đặn 150 phút/tuần.'],
+    avoid:['Hạn chế thịt chế biến sẵn (thịt nguội, xúc xích, lạp xưởng), giảm thịt đỏ xuống < 350–500g chín/tuần.','Tránh thực phẩm mốc (lạc/ngô mốc chứa độc tố Aflatoxin gây ung thư gan), đồ nướng cháy đen và đồ uống nhiều đường/cồn.'],
+    tip:'Không có một "siêu thực phẩm thần kỳ" đơn lẻ nào diệt được ung thư — sự cân bằng, đa dạng và an toàn thực phẩm mới là chìa khóa khoa học!'
+  }
+};
+
+function renderNutriGuide(){
+  const key=$('nutriState').value;
+  const g=NUTRI_GUIDES[key]||NUTRI_GUIDES.chemo_nausea;
+  $('nutriGuideBox').innerHTML=`<h4 style="margin:6px 0 8px;color:#065f46">🍽️ ${esc(g.title)}</h4>
+    <div class="do-dont-grid">
+      <div class="do-box"><b>✅ NÊN ƯU TIÊN &amp; CÁCH ĂN</b><ul>${g.eat.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
+      <div class="dont-box"><b>⛔ CẦN TRÁNH / HẠN CHẾ</b><ul>${g.avoid.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
+    </div>
+    <div class="notice notice-ready" style="margin:10px 0 0">💡 <b>Mẹo chăm sóc thực tế:</b> ${esc(g.tip)}</div>`;
+}
+$('nutriState').addEventListener('change',renderNutriGuide);
+renderNutriGuide();
+
+$('btnAiMealPlan').addEventListener('click',()=>{
+  const stateLabel=$('nutriState').options[$('nutriState').selectedIndex].text;
+  const extra=$('nutriExtra').value.trim();
+  go('chat');
+  const prompt=`Hãy thiết kế giúp tôi một thực đơn mẫu 3 bữa chính + 2 bữa phụ trong ngày bằng các món ăn thuần Việt dễ mua, dễ nấu cho người bệnh ở trạng thái: "${stateLabel}"${extra?` (Thông tin thể trạng/bệnh nền kèm theo: ${extra})`:''}. Nêu rõ định lượng ước tính, cách chế biến mềm dễ hấp thu và lưu ý vệ sinh an toàn thực phẩm.`;
+  if(!busy)send(prompt,`🥗 Thiết kế thực đơn 3 bữa: ${stateLabel}`);
+  else{$('chatInput').value=prompt;$('chatInput').focus();}
+});
+
+const CANCER_MYTHS=[
+  ['❌ Tin đồn 1: “Phải nhịn ăn, kiêng tuyệt đối thịt, sữa, đường để bỏ đói khối u”','Khi bạn nhịn ăn hoặc kiêng đạm cực đoan, khối u vẫn tự phân hủy khối cơ bắp và dự trữ của cơ thể để sống, khiến người bệnh nhanh chóng suy kiệt, sụt cân, hạ bạch cầu và phải hoãn hóa/xạ trị. Dinh dưỡng đầy đủ đạm mới giúp hệ miễn dịch chiến đấu và chịu đựng phác đồ tốt nhất!'],
+  ['❌ Tin đồn 2: “Ăn thực dưỡng gạo lứt muối mè độc đạo có thể chữa khỏi ung thư”','Tổ chức Y tế Thế giới (WHO) và Bệnh viện K khẳng định KHÔNG có bằng chứng khoa học nào cho thấy gạo lứt muối mè chữa được ung thư. Gạo lứt chỉ là một nguồn tinh bột tốt, nếu ăn độc đạo kéo dài sẽ thiếu hụt trầm trọng protein, sắt, kẽm, vitamin B12 gây suy mòn nguy hiểm tính mạng.'],
+  ['❌ Tin đồn 3: “Uống nước ion kiềm / nước pha baking soda để kiềm hóa máu diệt ung thư”','Hệ đệm của phổi và thận người khỏe mạnh luôn giữ độ pH máu hằng định nghiêm ngặt ở mức 7.35 – 7.45. Mọi loại nước kiềm uống vào đều bị axit HCl rất mạnh trong dạ dày trung hòa ngay lập tức; lạm dụng uống baking soda còn gây rối loạn điện giải và hại dạ dày – thận.'],
+  ['❌ Tin đồn 4: “Đụng dao kéo (sinh thiết hoặc phẫu thuật) làm khối u phát tán nhanh hơn”','Sinh thiết bằng kim chuẩn y khoa hiện đại có nguy cơ gieo rắc tế bào cực kỳ thấp và là TIÊU CHUẨN VÀNG BẮT BUỘC để xác định chính xác loại tế bào và đột biến gen (từ đó mới chọn đúng thuốc đích/miễn dịch). Sợ đụng dao kéo mà bỏ mổ ở giai đoạn sớm chính là đánh mất cơ hội chữa khỏi hoàn toàn!'],
+  ['❌ Tin đồn 5: “Đắp lá thuốc nam, cao dán gia truyền lên u vú / hạch cổ để hút độc tiêu u”','Đắp lá nóng hoặc hóa chất ăn mòn lên khối u không thể diệt được tế bào ác tính nằm sâu bên dưới mà gây bỏng da, loét hoại tử, chảy máu và nhiễm trùng huyết nặng, biến u giai đoạn sớm thành giai đoạn muộn khó can thiệp.'],
+  ['❌ Tin đồn 6: “Bệnh ung thư có thể lây qua đường ăn uống chung hoặc tiếp xúc chăm sóc”','Ung thư HOÀN TOÀN KHÔNG PHẢI BỆNH TRUYỀN NHIỄM — không lây qua hơi thở, ăn chung mâm hay ôm ấp chăm sóc. Người bệnh rất cần sự gần gũi yêu thương của gia đình. (Chỉ một số virus/vi khuẩn làm tăng nguy cơ như HBV, HPV, H. pylori là lây truyền và đã có vắc-xin/thuốc dự phòng).'],
+  ['❌ Tin đồn 7: “Xét nghiệm máu thấy chỉ số dấu ấn ung thư (CEA, CA 19-9, PSA...) tăng nhẹ là chắc chắn bị ung thư”','Dấu ấn khối u không đặc hiệu tuyệt đối: hút thuốc lá, viêm dạ dày, viêm gan, sỏi mật, u nang lành tính đều có thể làm chỉ số tăng nhẹ. Bác sĩ luôn phải kết hợp chẩn đoán hình ảnh và giải phẫu bệnh chứ không bao giờ chẩn đoán ung thư chỉ bằng 1 chỉ số máu.'],
+  ['❌ Tin đồn 8: “Mắc ung thư là dấu chấm hết, điều trị chỉ làm đau đớn thêm”','Với y học hiện đại hôm nay, nhiều bệnh ung thư phát hiện ở giai đoạn sớm (vú, tuyến giáp, cổ tử cung, đại trực tràng, tuyến tiền liệt...) có tỷ lệ sống khỏe mạnh sau 5–10 năm đạt 80%–98%. Ngay cả ở giai đoạn tiến triển, thuốc nhắm trúng đích, miễn dịch và chăm sóc giảm nhẹ giúp kéo dài tuổi thọ với chất lượng sống êm ái, không đau đớn.']
+];
+$('mythList').innerHTML=CANCER_MYTHS.map(([m,t])=>`<article class="card myth-card"><b style="color:#be123c">${esc(m)}</b><div class="myth-truth"><b>✅ Sự thật Y khoa:</b> ${esc(t)}</div></article>`).join('');
+
+let breathTimer=null,breathStep=0,breathCycles=0;
+function stopBreathing(){
+  if(breathTimer){clearInterval(breathTimer);breathTimer=null;}
+  $('breathOrb').style.transform='scale(1)';
+  $('breathSec').textContent='4-4-6';
+  $('breathPhase').textContent='Nhấn Bắt đầu để tập thở';
+  $('btnToggleBreath').textContent='▶️ Bắt đầu Tập thở Thư giãn';
+}
+$('btnToggleBreath').addEventListener('click',()=>{
+  if(breathTimer){stopBreathing();return;}
+  $('btnToggleBreath').textContent='⏹️ Dừng bài tập thở';
+  breathStep=0;
+  const tick=()=>{
+    const pos=breathStep%14; // 0..3 inhale (4s), 4..7 hold (4s), 8..13 exhale (6s)
+    if(pos<4){
+      $('breathOrb').style.transform='scale(1.26)';
+      $('breathOrb').style.background='radial-gradient(circle at 35% 35%,#5eead4,#0d9488,#0f766e)';
+      $('breathSec').textContent=String(4-pos)+'s';
+      $('breathPhase').textContent='🌬️ Hít vào sâu bằng mũi...';
+    }else if(pos<8){
+      $('breathOrb').style.transform='scale(1.26)';
+      $('breathOrb').style.background='radial-gradient(circle at 35% 35%,#7dd3fc,#0284c7,#0369a1)';
+      $('breathSec').textContent=String(8-pos)+'s';
+      $('breathPhase').textContent='✨ Giữ hơi nhẹ nhàng...';
+    }else{
+      $('breathOrb').style.transform='scale(0.94)';
+      $('breathOrb').style.background='radial-gradient(circle at 35% 35%,#6ee7b7,#059669,#047857)';
+      $('breathSec').textContent=String(14-pos)+'s';
+      $('breathPhase').textContent='🍃 Thở ra thật chậm bằng miệng...';
+      if(pos===13){
+        breathCycles++;
+        $('breathCycleText').innerHTML=`Chu kỳ hoàn thành: <b>${breathCycles}</b> • Tuyệt vời! Hãy thả lỏng hai vai và khuôn mặt.`;
+      }
+    }
+    breathStep++;
+  };
+  tick();
+  breathTimer=setInterval(tick,1000);
+});
+$('btnAiMentalSupport').addEventListener('click',()=>{
+  go('chat');
+  const p='Mình (hoặc người thân trong gia đình) đang cảm thấy rất lo lắng, căng thẳng và mất ngủ trong quá trình khám / điều trị bệnh. Hãy trò chuyện động viên tinh thần ấm áp, hướng dẫn các phương pháp thư giãn tâm lý an toàn tại nhà và cách chia sẻ cùng gia đình, bác sĩ.';
+  if(!busy)send(p,'💚 Trò chuyện hỗ trợ tâm lý & giảm lo âu cùng AI');
+  else{$('chatInput').value=p;$('chatInput').focus();}
+});
+
+/* ================= FEATURE 2: MEDICATION REMINDERS & SYMPTOM DIARY + SVG CHART ================= */
+const todayIso=()=>new Date().toISOString().slice(0,10);
+$('diaryDate').value=todayIso();
+$('eventDate').value=todayIso();
+
+let meds=[];
+try{const m=JSON.parse(localStorage.getItem('c360meds')||'[]');if(Array.isArray(m))meds=m;}catch(_){}
+function saveMeds(){try{localStorage.setItem('c360meds',JSON.stringify(meds));}catch(_){}}
+
+function drawMeds(){
+  const today=todayIso();
+  const host=$('medList');
+  if(!meds.length){
+    host.innerHTML='<p class="mini">Chưa có lịch nhắc uống thuốc hằng ngày.</p>';
+    return;
+  }
+  meds.sort((a,b)=>(a.time||'').localeCompare(b.time||''));
+  host.innerHTML=meds.map((m,i)=>{
+    const taken=m.takenDate===today;
+    return `<div class="med-item${taken?' taken':''}">
+      <div>
+        <b>⏰ ${esc(m.time)} — ${esc(m.name)}</b>
+        ${m.note?`<div class="mini">${esc(m.note)}</div>`:''}
+      </div>
+      <div style="display:flex;gap:6px">
+        <button type="button" data-toggle-med="${i}" style="padding:7px 11px;font-size:12.5px;background:${taken?'#059669':'#076b9c'}">${taken?'✅ Đã uống hôm nay':'☑️ Đánh dấu đã uống'}</button>
+        <button type="button" class="btn-secondary" data-del-med="${i}" style="padding:7px 10px;font-size:12.5px">🗑️</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+drawMeds();
+
+$('btnAddMed').addEventListener('click',()=>{
+  const name=$('medName').value.trim(),time=$('medTime').value,note=$('medNote').value.trim();
+  if(!name||!time){alert('Hãy nhập tên thuốc và khung giờ uống.');return;}
+  meds.push({id:Date.now(),name,time,note,takenDate:''});
+  saveMeds();drawMeds();
+  $('medName').value='';$('medNote').value='';
+});
+$('medList').addEventListener('click',e=>{
+  const tg=e.target.closest('[data-toggle-med]');
+  if(tg){
+    const m=meds[+tg.dataset.toggleMed];
+    if(m){m.takenDate=m.takenDate===todayIso()?'':todayIso();saveMeds();drawMeds();}
+    return;
+  }
+  const dl=e.target.closest('[data-del-med]');
+  if(dl){
+    meds.splice(+dl.dataset.delMed,1);
+    saveMeds();drawMeds();
+  }
+});
+$('btnMedNotifyPerm').addEventListener('click',async()=>{
+  if(!('Notification'in window)){alert('Trình duyệt này không hỗ trợ thông báo đẩy hệ thống.');return;}
+  const perm=await Notification.requestPermission();
+  if(perm==='granted'){
+    $('btnMedNotifyPerm').textContent='🔔 Đã bật chuông báo';
+    new Notification('Cancer360 AI — Đã bật nhắc giờ uống thuốc',{body:'Hệ thống sẽ nhắc bạn khi đến khung giờ uống thuốc hằng ngày.'});
+  }else{
+    alert('Quyền thông báo chưa được cấp. Hệ thống vẫn sẽ hiển thị thanh nhắc nhở ngay trên trang web khi đến giờ uống thuốc.');
+  }
+});
+
+let lastNotifiedKey='';
+setInterval(()=>{
+  if(!meds.length)return;
+  const now=new Date();
+  const hhmm=String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');
+  const today=todayIso();
+  const due=meds.filter(m=>m.time===hhmm&&m.takenDate!==today);
+  if(!due.length)return;
+  const key=today+'_'+hhmm;
+  if(key===lastNotifiedKey)return;
+  lastNotifiedKey=key;
+  const msg=`⏰ Đến giờ uống thuốc (${hhmm}): ${due.map(d=>d.name+(d.note?` (${d.note})`:'')).join(', ')}`;
+  const banner=$('medDueBanner');
+  banner.hidden=false;
+  banner.textContent=msg;
+  if('Notification'in window&&Notification.permission==='granted'){
+    try{new Notification('💊 Nhắc giờ uống thuốc — Cancer360 AI',{body:msg});}catch(_){}
+  }
+},25000);
+
+let diaryEntries=[];
+try{const d=JSON.parse(localStorage.getItem('c360diary')||'[]');if(Array.isArray(d))diaryEntries=d;}catch(_){}
+function saveDiary(){try{localStorage.setItem('c360diary',JSON.stringify(diaryEntries.slice(-60)));}catch(_){}}
+
+function renderDiaryChartAndList(){
+  diaryEntries.sort((a,b)=>(a.date||'').localeCompare(b.date||''));
+  const chartHost=$('diaryChartWrap');
+  const listHost=$('diaryHistoryList');
+  if(!diaryEntries.length){
+    chartHost.innerHTML='<p class="mini" style="margin:4px">Chưa có bản ghi nhật ký sức khỏe. Hãy nhập chỉ số hôm nay hoặc bấm <b>“📊 Điền mẫu 5 ngày”</b> để xem biểu đồ xu hướng trực quan.</p>';
+    listHost.innerHTML='';
+    return;
+  }
+  const recent=diaryEntries.slice(-10);
+  const W=680,H=210,padL=42,padR=24,padT=24,padB=34;
+  const plotW=W-padL-padR,plotH=H-padT-padB;
+  const xAt=i=>recent.length===1?padL+plotW/2:padL+(i/(recent.length-1))*plotW;
+  const yScore=v=>padT+plotH-(Math.max(0,Math.min(10,v))/10)*plotH;
+  const weights=recent.map(r=>r.weight).filter(w=>w!=null&&isFinite(w));
+  const minW=weights.length?Math.min(...weights)-1.5:45;
+  const maxW=weights.length?Math.max(...weights)+1.5:65;
+  const yWeight=w=>padT+plotH-((w-minW)/Math.max(1,maxW-minW))*plotH;
+
+  const painPts=recent.map((r,i)=>`${xAt(i).toFixed(1)},${yScore(r.pain||0).toFixed(1)}`).join(' ');
+  const fatPts=recent.map((r,i)=>`${xAt(i).toFixed(1)},${yScore(r.fatigue||0).toFixed(1)}`).join(' ');
+  const wPairs=recent.map((r,i)=>r.weight!=null&&isFinite(r.weight)?[xAt(i),yWeight(r.weight),r.weight]:null).filter(Boolean);
+  const wPts=wPairs.map(p=>`${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(' ');
+
+  const gridLines=[0,5,10].map(val=>{
+    const y=yScore(val).toFixed(1);
+    return `<line x1="${padL}" y1="${y}" x2="${W-padR}" y2="${y}" stroke="#cbd5e1" stroke-dasharray="4,4"/><text x="${padL-8}" y="${+y+4}" text-anchor="end" font-size="11" fill="#64748b">${val}</text>`;
+  }).join('');
+
+  const labels=recent.map((r,i)=>`<text x="${xAt(i).toFixed(1)}" y="${H-10}" text-anchor="middle" font-size="11" fill="#475569">${esc((r.date||'').slice(5))}</text>`).join('');
+  const dotsPain=recent.map((r,i)=>`<circle cx="${xAt(i).toFixed(1)}" cy="${yScore(r.pain||0).toFixed(1)}" r="4" fill="#e11d48"><title>${esc(r.date)}: Đau ${r.pain}/10</title></circle>`).join('');
+  const dotsFat=recent.map((r,i)=>`<circle cx="${xAt(i).toFixed(1)}" cy="${yScore(r.fatigue||0).toFixed(1)}" r="4" fill="#f59e0b"><title>${esc(r.date)}: Mệt ${r.fatigue}/10</title></circle>`).join('');
+  const dotsW=wPairs.map(p=>`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="4.5" fill="#0284c7"/><text x="${p[0].toFixed(1)}" y="${(p[1]-8).toFixed(1)}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0369a1">${p[2]}kg</text>`).join('');
+
+  chartHost.innerHTML=`<div style="display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;font-weight:700;margin-bottom:6px">
+      <span style="color:#0284c7">🔵 Cân nặng (kg)</span>
+      <span style="color:#e11d48">🔴 Mức độ đau (0–10)</span>
+      <span style="color:#d97706">🟠 Mức mệt mỏi (0–10)</span>
+    </div>
+    <svg viewBox="0 0 ${W} ${H}" style="width:100%;max-width:740px;height:auto;display:block" role="img" aria-label="Biểu đồ xu hướng sức khỏe">
+      ${gridLines}
+      ${recent.length>1?`<polyline fill="none" stroke="#e11d48" stroke-width="2.4" points="${painPts}"/>`:''}
+      ${recent.length>1?`<polyline fill="none" stroke="#f59e0b" stroke-width="2.4" stroke-dasharray="5,3" points="${fatPts}"/>`:''}
+      ${wPairs.length>1?`<polyline fill="none" stroke="#0284c7" stroke-width="2.8" points="${wPts}"/>`:''}
+      ${dotsPain}${dotsFat}${dotsW}${labels}
+    </svg>`;
+
+  listHost.innerHTML=[...diaryEntries].reverse().slice(0,7).map((r)=>{
+    const idx=diaryEntries.indexOf(r);
+    const fever=r.temp!=null&&r.temp>=38.3;
+    return `<div class="med-item" style="${fever?'border-color:#dc2626;background:#fef2f2;color:#7f1d1d':''}">
+      <div>
+        <b>📆 ${esc(r.date)}</b> • ${r.weight!=null?`⚖️ ${r.weight} kg • `:''}${r.temp!=null?`🌡️ ${r.temp}°C${fever?' (⚠️ SỐT CAO!)':''} • `:''}😣 Đau: ${r.pain}/10 • 🔋 Mệt: ${r.fatigue}/10
+        ${r.note?`<div class="mini">${esc(r.note)}</div>`:''}
+      </div>
+      <button type="button" class="btn-secondary" data-del-diary="${idx}" style="padding:6px 10px;font-size:12px">🗑️</button>
+    </div>`;
+  }).join('');
+}
+renderDiaryChartAndList();
+
+$('btnSaveDiary').addEventListener('click',()=>{
+  const date=$('diaryDate').value||todayIso();
+  const wRaw=$('diaryWeight').value.trim(),tRaw=$('diaryTemp').value.trim();
+  const weight=wRaw!==''?parseFloat(wRaw):null;
+  const temp=tRaw!==''?parseFloat(tRaw):null;
+  const pain=Math.max(0,Math.min(10,parseInt($('diaryPain').value,10)||0));
+  const fatigue=Math.max(0,Math.min(10,parseInt($('diaryFatigue').value,10)||0));
+  const note=$('diaryNote').value.trim();
+
+  const existingIdx=diaryEntries.findIndex(x=>x.date===date);
+  const entry={date,weight,temp,pain,fatigue,note};
+  if(existingIdx>-1)diaryEntries[existingIdx]=entry;
+  else diaryEntries.push(entry);
+  saveDiary();
+  renderDiaryChartAndList();
+  $('diaryNote').value='';
+
+  const alertBox=$('diaryFeverAlert');
+  if(temp!=null&&temp>=38.3){
+    alertBox.hidden=false;
+    alertBox.innerHTML=`<b>🚨 CẢNH BÁO NHIỆT ĐỘ ${temp}°C (≥ 38.3°C):</b> Nếu người bệnh đang trong quá trình hóa trị / xạ trị, đây là dấu hiệu cảnh báo <b>Sốt giảm bạch cầu hạt</b> cần vào Khoa Cấp cứu kiểm tra công thức máu ngay — KHÔNG tự uống thuốc hạ sốt rồi chờ ở nhà! <button type="button" id="btnFeverOpenSos" class="btn-emergency" style="padding:7px 12px;font-size:13px;margin-left:8px;border:0;cursor:pointer">🚨 Xem hướng dẫn SOS 115</button>`;
+    const sb=$('btnFeverOpenSos');
+    if(sb)sb.onclick=()=>openSosModal('neutropenia');
+  }else{
+    alertBox.hidden=true;
+  }
+});
+$('diaryHistoryList').addEventListener('click',e=>{
+  const b=e.target.closest('[data-del-diary]');
+  if(!b)return;
+  diaryEntries.splice(+b.dataset.delDiary,1);
+  saveDiary();renderDiaryChartAndList();
+});
+$('btnDemoDiary').addEventListener('click',()=>{
+  const samples=[
+    {offset:-4,weight:55.4,temp:36.7,pain:2,fatigue:3,note:'Ăn ngủ bình thường trước chu kỳ truyền'},
+    {offset:-3,weight:55.1,temp:36.9,pain:3,fatigue:5,note:'Sau truyền ngày 2, hơi buồn nôn nhẹ buổi sáng'},
+    {offset:-2,weight:54.8,temp:37.1,pain:3,fatigue:6,note:'Ăn cháo cá gừng, uống đủ 2 lít nước'},
+    {offset:-1,weight:54.9,temp:36.8,pain:2,fatigue:4,note:'Đỡ buồn nôn, đi bộ nhẹ 15 phút'},
+    {offset:0,weight:55.2,temp:36.7,pain:1,fatigue:2,note:'Ăn ngon miệng trở lại, ngủ sâu 7 tiếng'}
+  ];
+  for(const s of samples){
+    const dt=futureDateIso(s.offset);
+    const e={date:dt,weight:s.weight,temp:s.temp,pain:s.pain,fatigue:s.fatigue,note:s.note};
+    const idx=diaryEntries.findIndex(x=>x.date===dt);
+    if(idx>-1)diaryEntries[idx]=e;else diaryEntries.push(e);
+  }
+  saveDiary();renderDiaryChartAndList();
+});
+$('btnAiAnalyzeDiary').addEventListener('click',()=>{
+  if(!diaryEntries.length){alert('Hãy lưu ít nhất 1 ngày nhật ký trước khi nhờ AI phân tích.');return;}
+  const logText=diaryEntries.slice(-7).map(r=>`Ngày ${r.date}: Cân nặng ${r.weight??'N/A'}kg, Nhiệt độ ${r.temp??'N/A'}°C, Đau ${r.pain}/10, Mệt ${r.fatigue}/10${r.note?`, Ghi chú: ${r.note}`:''}`).join('\n');
+  go('chat');
+  const p=`Dưới đây là nhật ký theo dõi triệu chứng sức khỏe những ngày gần đây của tôi:\n${logText}\n\nHãy nhận xét xu hướng cân nặng, nhiệt độ, mức độ đau và mệt mỏi; gợi ý cách chăm sóc ăn uống – nghỉ ngơi phù hợp và những điểm cần báo cho bác sĩ ở lần tái khám tới.`;
+  if(!busy)send(p,'📈 Nhờ AI phân tích xu hướng Nhật ký triệu chứng');
+  else{$('chatInput').value=p;$('chatInput').focus();}
+});
+
+/* ================= FEATURE 5: 1-PAGE PRINTABLE DOCTOR VISIT SUMMARY (PDF / A4) ================= */
+const DEFAULT_DOC_QUESTIONS=`1. Kết quả xét nghiệm / hình ảnh lần này cho thấy bệnh đang đáp ứng hay thay đổi như thế nào?
+2. Các triệu chứng tôi ghi nhận ở nhà (đau, mệt mỏi, ăn uống) có phải tác dụng phụ dự kiến không và cách giảm nhẹ?
+3. Trong chu kỳ tới tôi cần đặc biệt theo dõi dấu hiệu cảnh báo nào (ví dụ sốt ≥ 38.3°C, chảy máu)?
+4. Chế độ dinh dưỡng và các thuốc/thực phẩm bổ sung hiện tại có cần điều chỉnh gì không?
+5. Lịch tái khám và xét nghiệm kiểm tra tiếp theo là vào ngày nào?`;
+$('docSumQuestions').value=DEFAULT_DOC_QUESTIONS;
+
+function buildDoctorSummaryHtml(){
+  const patient=$('docSumPatient').value.trim()||'(Chưa điền — Có thể ghi tay trên phiếu)';
+  const reason=$('docSumReason').value.trim()||'Tái khám định kỳ / Trao đổi kết quả cận lâm sàng & triệu chứng';
+  const questions=$('docSumQuestions').value.trim().split(/\r?\n/).filter(Boolean);
+  const recentDiary=[...diaryEntries].slice(-5);
+  const activeMeds=meds;
+  const upcomingEvs=events.slice(0,5);
+  const aiExcerpt=(lastRecordAnalysis||lastCompareReport||lastAssistantReply||'').slice(0,850);
+
+  return `<div style="display:flex;justify-content:space-between;align-items:flex-start;border-bottom:3px solid #082e62;padding-bottom:10px">
+      <div>
+        <h2 style="margin:0;color:#082e62">PHIẾU TÓM TẮT CHUẨN BỊ KHÁM BÁC SĨ</h2>
+        <div class="mini">Tổng hợp bởi Cổng giáo dục sức khỏe Cancer360 AI • Ngày lập: ${todayIso()}</div>
+      </div>
+      <span class="pill">Tài liệu hỗ trợ trao đổi lâm sàng</span>
+    </div>
+    <p style="margin:10px 0 6px"><b>👤 Thông tin người bệnh:</b> ${esc(patient)}<br><b>🩺 Lý do đi khám / Vấn đề chính:</b> ${esc(reason)}</p>
+
+    <h3>1. Nhật ký Triệu chứng &amp; Sinh hiệu gần nhất</h3>
+    ${recentDiary.length?`<ul style="margin:6px 0;padding-left:18px">${recentDiary.map(r=>`<li><b>${esc(r.date)}:</b> ${r.weight!=null?`Cân nặng ${r.weight}kg; `:''}${r.temp!=null?`Nhiệt độ ${r.temp}°C; `:''}Đau ${r.pain}/10; Mệt mỏi ${r.fatigue}/10${r.note?` — <i>${esc(r.note)}</i>`:''}</li>`).join('')}</ul>`:'<p class="mini">Chưa có dữ liệu nhật ký triệu chứng.</p>'}
+
+    <h3>2. Thuốc &amp; Thực phẩm bảo vệ sức khỏe đang sử dụng</h3>
+    ${activeMeds.length?`<ul style="margin:6px 0;padding-left:18px">${activeMeds.map(m=>`<li><b>${esc(m.time)} — ${esc(m.name)}</b>${m.note?` (${esc(m.note)})`:''}</li>`).join('')}</ul>`:'<p class="mini">Chưa ghi nhận danh sách thuốc hằng ngày (Hãy mang theo vỏ thuốc/toa thuốc cũ khi đi khám).</p>'}
+
+    <h3>3. Tóm tắt Chỉ số Xét nghiệm / Ghi chú AI gần nhất</h3>
+    ${lastLabSummaryText?`<p style="margin:6px 0"><b>🧪 Xét nghiệm đã nhập:</b> ${esc(lastLabSummaryText)}</p>`:''}
+    ${aiExcerpt?`<div style="font-size:13.5px;white-space:pre-line;background:#f8fafc;color:#1e293b;padding:10px;border-radius:8px;border:1px solid #cbd5e1">${esc(aiExcerpt)}${aiExcerpt.length>=850?'...':''}</div>`:'<p class="mini">Chưa có bản tóm tắt phân tích hình ảnh / bệnh án trong phiên này.</p>'}
+
+    ${upcomingEvs.length?`<h3>4. Lịch hẹn / Kế hoạch tầm soát đã lưu</h3><ul style="margin:6px 0;padding-left:18px">${upcomingEvs.map(ev=>`<li><b>${esc(ev.date)}:</b> ${esc(ev.name)}</li>`).join('')}</ul>`:''}
+
+    <h3>${upcomingEvs.length?'5':'4'}. Câu hỏi quan trọng xin ý kiến Bác sĩ điều trị</h3>
+    <ol style="margin:6px 0;padding-left:20px">${questions.map(q=>`<li>${esc(q.replace(/^\d+[.)]\s*/,''))}</li>`).join('')}</ol>
+    <p class="mini" style="margin-top:14px;border-top:1px dashed #94a3b8;padding-top:8px"><i>Ghi chú dành cho Bác sĩ (Phần ghi tay tại phòng khám): ........................................................................................................................</i></p>`;
+}
+
+window._c360OpenDoctorModal=()=>{
+  $('docSummaryPreview').innerHTML=buildDoctorSummaryHtml();
+  $('doctorModal').hidden=false;
+};
+$('btnHeaderSummary').addEventListener('click',window._c360OpenDoctorModal);
+$('btnCalOpenDocSum').addEventListener('click',window._c360OpenDoctorModal);
+$('btnChatOpenDocSum').addEventListener('click',window._c360OpenDoctorModal);
+$('closeDoctorModal').addEventListener('click',()=>{$('doctorModal').hidden=true;});
+$('doctorModal').addEventListener('click',e=>{if(e.target===$('doctorModal'))$('doctorModal').hidden=true;});
+$('btnRefreshDocSum').addEventListener('click',()=>{$('docSummaryPreview').innerHTML=buildDoctorSummaryHtml();});
+$('docSumPatient').addEventListener('input',()=>{$('docSummaryPreview').innerHTML=buildDoctorSummaryHtml();});
+$('docSumReason').addEventListener('input',()=>{$('docSummaryPreview').innerHTML=buildDoctorSummaryHtml();});
+$('docSumQuestions').addEventListener('input',()=>{$('docSummaryPreview').innerHTML=buildDoctorSummaryHtml();});
+
+$('btnPrintDocSum').addEventListener('click',()=>{
+  $('docSummaryPreview').innerHTML=buildDoctorSummaryHtml();
+  document.body.classList.add('printing-summary');
+  window.print();
+  setTimeout(()=>document.body.classList.remove('printing-summary'),600);
+});
+$('btnCopyDocSum').addEventListener('click',async()=>{
+  try{
+    await navigator.clipboard.writeText($('docSummaryPreview').innerText);
+    const old=$('btnCopyDocSum').textContent;
+    $('btnCopyDocSum').textContent='✅ Đã sao chép phiếu!';
+    setTimeout(()=>{$('btnCopyDocSum').textContent=old;},2000);
+  }catch(_){alert('Hãy bôi đen nội dung phiếu để sao chép.');}
+});
+
+/* ================= FEATURE 10: REALISTIC CLINICAL SCENARIO ROLEPLAY & BADGES ================= */
+const CLINICAL_SCENARIOS=[
+  {
+    icon:'🌡️',
+    badge:'🚨 Phản ứng Nhanh Cấp cứu',
+    title:'Ca 1: Cơn sốt lúc nửa đêm sau truyền hóa chất 9 ngày',
+    story:'Bác Minh (58 tuổi) vừa truyền hóa chất đợt 2 cách đây 9 ngày. Lúc 23h đêm, bác thấy ớn lạnh, cặp nhiệt độ nách lên 38.5°C nhưng vẫn tỉnh táo. Người nhà nên xử trí thế nào là ĐÚNG và AN TOÀN nhất?',
+    options:[
+      'Cho uống 1 viên Paracetamol 500mg hạ sốt rồi đắp chăn ngủ tiếp, sáng mai hết giờ hành chính mới đi khám.',
+      'Đưa bác Minh vào Khoa Cấp cứu ngay trong đêm (mang theo sổ phác đồ hóa trị) vì nghi ngờ Sốt hạ bạch cầu hạt cấp cứu.',
+      'Cạo gió, chườm đá lạnh và tự mua kháng sinh uống tại nhà.'
+    ],
+    ans:1,
+    explain:'Từ ngày 7–14 sau hóa trị là thời điểm bạch cầu hạt xuống thấp nhất (nadir). Sốt ≥ 38.3°C lúc này là CẤP CỨU UNG BƯỚU cần xét nghiệm công thức máu và tiêm kháng sinh tĩnh mạch trong "giờ vàng" 60 phút đầu. Tự uống hạ sốt ngủ ở nhà sẽ che lấp triệu chứng nhiễm khuẩn huyết cực kỳ nguy hiểm!'
+  },
+  {
+    icon:'🫁',
+    badge:'🎯 Đại sứ Tầm soát Chuẩn',
+    title:'Ca 2: Chọn đúng phương pháp tầm soát phổi cho người hút thuốc lâu năm',
+    story:'Chú Hùng (55 tuổi, hút 1 bao thuốc lá/ngày suốt 25 năm) hiện hoàn toàn khỏe mạnh, chưa ho hay đau ngực, muốn đi tầm soát phát hiện sớm ung thư phổi. Phương pháp nào được y văn quốc tế khuyến cáo chuẩn nhất?',
+    options:[
+      'Chụp X-quang ngực thẳng thông thường là đủ phát hiện mọi nốt phổi sớm.',
+      'Chỉ cần thử máu dấu ấn CEA và Cyfra 21-1, nếu bình thường thì yên tâm tuyệt đối.',
+      'Chụp Cắt lớp vi tính lồng ngực liều thấp (Low-Dose CT — LDCT) hằng năm kết hợp kế hoạch cai thuốc lá.'
+    ],
+    ans:2,
+    explain:'Các nghiên cứu lớn (NLST, NELSON) chứng minh chỉ có Chụp CT phổi liều thấp (LDCT) mới phát hiện được các nốt mờ phổi kích thước vài milimet ở giai đoạn rất sớm với liều tia xạ rất thấp, giúp giảm rõ rệt tử vong do ung thư phổi ở người hút thuốc lâu năm.'
+  },
+  {
+    icon:'🎀',
+    badge:'🛡️ Chiến binh Chống Tin đồn',
+    title:'Ca 3: Lời khuyên "đắp lá thuốc nam tránh đụng dao kéo" khi phát hiện u vú sớm',
+    story:'Cô Lan vừa được sinh thiết chẩn đoán Ung thư vú giai đoạn I (khối u 1.2 cm, chưa di căn hạch). Bác sĩ lên lịch phẫu thuật bảo tồn nhưng một người quen khuyên: "Đừng mổ, đụng dao kéo u chạy khắp người, về đắp lá hút mủ 3 tháng là khỏi!". Bạn khuyên cô Lan thế nào?',
+    options:[
+      'Nghe lời đắp lá thử 3 tháng xem u có nhỏ lại không rồi mới quay lại bệnh viện mổ.',
+      'Tuân thủ phác đồ phẫu thuật của bác sĩ chuyên khoa ngay — Ung thư vú giai đoạn I điều trị chuẩn có tỷ lệ kiểm soát thành công trên 90–95%; đắp lá gây loét hoại tử và mất giai đoạn vàng.',
+      'Không đắp lá nhưng chuyển sang nhịn ăn hoàn toàn chỉ uống nước kiềm để bỏ đói khối u.'
+    ],
+    ans:1,
+    explain:'Ung thư vú giai đoạn I có cơ hội chữa khỏi rất cao bằng y học chính thống. Trì hoãn 3–6 tháng để đắp lá hoặc thực dưỡng cực đoan làm khối u xâm lấn vỡ loét ngoài da và di căn hạch/xa, vô cùng đáng tiếc!'
+  },
+  {
+    icon:'🧪',
+    badge:'🔬 Người Giải mã Tỉnh táo',
+    title:'Ca 4: Chỉ số CEA tăng nhẹ 6.4 ng/mL trong phiếu khám sức khỏe định kỳ',
+    story:'Anh Tuấn (46 tuổi, có hút thuốc lá và viêm dạ dày) đi khám tổng quát thấy chỉ số dấu ấn CEA = 6.4 ng/mL (ngưỡng tham chiếu < 5.0 ng/mL). Anh vô cùng hoảng loạn nghĩ mình chắc chắn đã mắc ung thư đại tràng. Hiểu thế nào cho đúng?',
+    options:[
+      'CEA > 5.0 ng/mL khẳng định 100% đã mắc ung thư giai đoạn tiến triển.',
+      'Dấu ấn khối u tăng nhẹ KHÔNG đồng nghĩa chắc chắn ung thư (hút thuốc lá, viêm dạ dày – đại tràng lành tính đều có thể làm CEA ở mức 5–10 ng/mL). Anh nên bình tĩnh gặp bác sĩ Tiêu hóa để được thăm khám và chỉ định nội soi đại tràng/dạ dày kiểm tra.',
+      'Chỉ số này vô nghĩa hoàn toàn nên bỏ qua không cần khám hay bỏ thuốc lá.'
+    ],
+    ans:1,
+    explain:'CEA không phải xét nghiệm khẳng định ung thư đơn độc. Gặp bác sĩ chuyên khoa để nội soi kiểm tra niêm mạc đường tiêu hóa và bỏ thuốc lá là bước xử trí khoa học, vừa không hoảng loạn vừa không bỏ sót tổn thương.'
+  },
+  {
+    icon:'🧠',
+    badge:'⚡ Cứu hộ Giờ Vàng 115',
+    title:'Ca 5: Dấu hiệu méo miệng, nói đớ đột ngột trong bữa cơm gia đình',
+    story:'Đang ăn tối, ông ngoại đột ngột làm rơi bát, miệng lệch sang một bên, tay phải không nhấc lên được và nói líu lưỡi (F.A.S.T dương tính). Hành động nào Cứu sống não của ông?',
+    options:[
+      'Lấy kim chích nặn máu 10 đầu ngón tay và nhét ngay 1 viên An cung ngưu hoàng hoàn / vắt nước chanh vào miệng ông.',
+      'Để ông nằm nghỉ yên xem 2 tiếng sau có tự hết không rồi mới gọi xe.',
+      'GỌI NGAY CẤP CỨU 115, ghi nhớ giờ khởi phát triệu chứng, đặt ông nằm nghiêng an toàn đầu hơi cao và TUYỆT ĐỐI KHÔNG cho ăn uống hay chích máu ngón tay.'
+    ],
+    ans:2,
+    explain:'"Thời gian là tế bào não"! Chích máu ngón tay gây đau tăng vọt huyết áp, còn nhét thuốc/nước vào miệng người đang liệt hầu họng gây sặc vào phổi tử vong nhanh chóng. Đưa ngay tới bệnh viện có đơn vị Đột quỵ trong giờ vàng là cách duy nhất đúng.'
+  },
+  {
+    icon:'🥗',
+    badge:'💚 Người Chăm sóc Khoa học',
+    title:'Ca 6: Bồi dưỡng cho người bệnh đang sụt cân và nhạt miệng giữa đợt điều trị',
+    story:'Mẹ đang điều trị hóa chất nên rất sợ mùi dầu mỡ, ăn vài thìa đã đầy bụng và sụt 2kg trong tháng qua. Gia đình nên thay đổi cách chuẩn bị bữa ăn như thế nào?',
+    options:[
+      'Bắt mẹ phải ăn hết 1 tô phở/cơm thật lớn 3 bữa/ngày, đồng thời kiêng tuyệt đối thịt bò, thịt gà, tôm cá vì sợ "độc".',
+      'Chia nhỏ thành 6–8 bữa nhẹ trong ngày, ưu tiên món mềm giàu đạm ít mùi (cháo cá/thịt gà hầm gừng ấm, trứng hấp, sữa cao năng lượng y học), uống nước cách bữa ăn 30 phút.',
+      'Chỉ cho ăn cháo trắng với muối để nhẹ bụng suốt đợt truyền.'
+    ],
+    ans:1,
+    explain:'Chia nhỏ nhiều bữa giàu đạm dễ tiêu, thanh nhẹ ít mùi dầu mỡ kết hợp sữa dinh dưỡng y học giúp người bệnh hấp thu đủ năng lượng và protein để giữ khối cơ mà không bị quá tải dạ dày.'
+  },
+  {
+    icon:'👅',
+    badge:'🔎 Đôi mắt Cảnh giác Sớm',
+    title:'Ca 7: Vết loét nhỏ ở bờ lưỡi 3 tuần không đau nhưng không lành',
+    story:'Anh Nam có một vết trợt loét trắng đỏ nhỏ ở bờ bên lưỡi đã hơn 3 tuần, bôi thuốc nhiệt miệng thông thường vẫn không liền dù không đau nhiều. Anh nên làm gì?',
+    options:[
+      'Không đau nghĩa là nhiệt miệng lành tính, cứ kệ vài tháng sẽ tự khỏi.',
+      'Mua kháng sinh liều cao tự uống thêm 2 tuần.',
+      'Đi khám chuyên khoa Tai Mũi Họng / Răng Hàm Mặt hoặc Ung bướu sớm — mọi vết loét niêm mạc miệng kéo dài > 2 tuần không lành đều cần bác sĩ soi kiểm tra và sinh thiết nếu nghi ngờ.'
+    ],
+    ans:2,
+    explain:'Tổn thương tiền ung thư hoặc ung thư khoang miệng giai đoạn đầu thường KHÔNG ĐAU. Khám sớm khi vết loét còn rất nhỏ giúp xử trí nhẹ nhàng và bảo tồn hoàn toàn chức năng nói – nuốt.'
+  },
+  {
+    icon:'📄',
+    badge:'🏆 Chuyên gia Đồng hành Cancer360',
+    title:'Ca 8: Tận dụng tối đa 10 phút quý giá trong phòng khám bác sĩ chuyên khoa',
+    story:'Trước buổi đưa người thân đi tái khám ung bướu đông bệnh nhân, cách chuẩn bị nào giúp bác sĩ nắm bắt chính xác nhất và gia đình không quên những điều quan trọng?',
+    options:[
+      'Không mang theo hồ sơ/phim cũ để bác sĩ tự cho chụp lại từ đầu cho khách quan.',
+      'Sắp xếp sẵn tập hồ sơ + phim chụp cũ theo thứ tự ngày tháng, mang theo Phiếu tóm tắt 1 trang (nhật ký triệu chứng, danh sách thuốc đang uống và 3–5 câu hỏi ưu tiên muốn hỏi bác sĩ).',
+      'Giấu bác sĩ việc người bệnh đang uống thêm thuốc nam/thực phẩm chức năng ở nhà.'
+    ],
+    ans:1,
+    explain:'Mang đủ phim/hồ sơ cũ giúp bác sĩ đối chiếu diễn tiến Trước – Sau chính xác, khai báo trung thực mọi loại thuốc/thảo dược tránh tương tác hại gan thận, và có sẵn phiếu tóm tắt giúp buổi khám hiệu quả gấp nhiều lần!'
+  }
+];
+
+let earnedBadges=[];
+try{const b=JSON.parse(localStorage.getItem('c360badges')||'[]');if(Array.isArray(b))earnedBadges=b;}catch(_){}
+function saveBadges(){try{localStorage.setItem('c360badges',JSON.stringify(earnedBadges));}catch(_){}}
+function renderBadges(){
+  $('quizBadgeShelf').innerHTML=earnedBadges.length
+    ? earnedBadges.map(b=>`<span class="earned-badge">🏅 ${esc(b)}</span>`).join('')
+    : '<span class="mini">🏅 Hoàn thành các ca tình huống thực tế bên dưới để mở khóa Huy hiệu Kiến thức Y khoa!</span>';
+}
+renderBadges();
+
+let scIdx=0,scScore=0,scAnswered=false;
+function drawScenario(){
+  scAnswered=false;
+  const c=CLINICAL_SCENARIOS[scIdx];
+  $('scenarioArea').innerHTML=`<div class="ai-toolbar" style="margin:0 0 8px">
+      <span class="pill">Tình huống ${scIdx+1}/${CLINICAL_SCENARIOS.length} • Điểm xử trí đúng: ${scScore}</span>
+      <span class="pill" style="background:#fef3c7;color:#92400e">Huy hiệu ca này: ${esc(c.badge)}</span>
+    </div>
+    <div class="visual" style="font-size:52px;padding:10px">${c.icon}</div>
+    <h3>${esc(c.title)}</h3>
+    <p style="font-size:15.5px;line-height:1.6">${esc(c.story)}</p>
+    <div>${c.options.map((op,i)=>`<button type="button" class="quizoption" data-sc-choice="${i}"><b>Phương án ${i+1}:</b> ${esc(op)}</button>`).join('')}</div>
+    <div id="scFeedback" class="result" hidden aria-live="polite"></div>`;
+  $('nextScenarioBtn').hidden=true;
+}
+$('scenarioArea').addEventListener('click',e=>{
+  const b=e.target.closest('[data-sc-choice]');
+  if(!b||scAnswered)return;
+  scAnswered=true;
+  const c=CLINICAL_SCENARIOS[scIdx];
+  const chosen=+b.dataset.scChoice;
+  const ok=chosen===c.ans;
+  if(ok){
+    scScore++;
+    if(!earnedBadges.includes(c.badge)){
+      earnedBadges.push(c.badge);
+      saveBadges();renderBadges();
+    }
+  }
+  $('scenarioArea').querySelectorAll('[data-sc-choice]').forEach((btn,idx)=>{
+    if(idx===c.ans){btn.style.background='#dcfce7';btn.style.color='#14532d';btn.style.border='2px solid #16a34a';}
+    else if(idx===chosen&&!ok){btn.style.background='#fee2e2';btn.style.color='#7f1d1d';btn.style.border='2px solid #dc2626';}
+  });
+  const fb=$('scFeedback');
+  fb.hidden=false;
+  fb.textContent=(ok?`✅ Xử trí chuẩn xác! Bạn đã mở khóa huy hiệu "${c.badge}".\n`:'❌ Phương án chưa an toàn! Hãy xem phân tích y khoa bên dưới:\n')+'💡 Giải thích: '+c.explain;
+  $('nextScenarioBtn').hidden=false;
+  $('nextScenarioBtn').textContent=scIdx===CLINICAL_SCENARIOS.length-1?'🏆 Xem Tổng kết Tình huống':'Ca tình huống tiếp theo →';
+});
+$('nextScenarioBtn').addEventListener('click',()=>{
+  if(scIdx===CLINICAL_SCENARIOS.length-1){
+    $('scenarioArea').innerHTML=`<div class="visual">🏆</div>
+      <h3>Hoàn thành 8 Ca Xử lý Tình huống Y tế Thực tế: ${scScore}/${CLINICAL_SCENARIOS.length} ca chuẩn xác!</h3>
+      <p>Bạn đã tích lũy được <b>${earnedBadges.length}/${CLINICAL_SCENARIOS.length} Huy hiệu Kiến thức Cancer360</b>. Những kỹ năng nhận diện dấu hiệu đỏ, tầm soát đúng chuẩn và chăm sóc dinh dưỡng khoa học này rất hữu ích để bảo vệ gia đình!</p>`;
+    $('nextScenarioBtn').textContent='🔄 Thực hành lại từ Ca 1';
+    scIdx=-1;scScore=0;
+    return;
+  }
+  scIdx++;
+  drawScenario();
+});
+drawScenario();
+
+$('tabQuizScenario').addEventListener('click',()=>{
+  $('tabQuizScenario').classList.add('active');
+  $('tabQuizClassic').classList.remove('active');
+  $('scenarioWrap').hidden=false;
+  $('classicQuizWrap').hidden=true;
+});
+$('tabQuizClassic').addEventListener('click',()=>{
+  $('tabQuizClassic').classList.add('active');
+  $('tabQuizScenario').classList.remove('active');
+  $('scenarioWrap').hidden=true;
+  $('classicQuizWrap').hidden=false;
 });
 })();
 </script>

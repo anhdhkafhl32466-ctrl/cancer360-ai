@@ -1,0 +1,19 @@
+{
+  "name": "Cancer360 AI — Giáo dục Ung thư & Chăm sóc Sức khỏe",
+  "short_name": "Cancer360 AI",
+  "description": "Cổng thông tin giáo dục ung thư, AI phân tích bệnh án & X-quang/CT/MRI/Mô bệnh học, tầm soát cá nhân hóa, giải mã xét nghiệm và tìm bệnh viện GPS.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f1f7fb",
+  "theme_color": "#082e62",
+  "lang": "vi",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
