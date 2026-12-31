@@ -10,7 +10,10 @@ Cổng thông tin giáo dục trực quan bằng tiếng Việt giúp cộng đ�
   - **📷 Gửi & phân tích ảnh bệnh án trực tiếp ngay trong khung Chat** (hỗ trợ chọn ảnh, kéo thả hoặc dán `Ctrl+V`) lẫn trong mục **🔬 AI hình ảnh**.
   - **📄 Phân tích tài liệu PDF y khoa** trực tiếp trên trình duyệt bằng AI.
   - Gợi ý câu hỏi đào sâu theo ngữ cảnh hội thoại.
-- **🔬 AI Vision phân tích ảnh hồ sơ bệnh án (Không cần API key):** Cho phép bệnh nhân tải lên hoặc chụp/kéo thả/dán (`Ctrl+V`) tới 5 ảnh hồ sơ bệnh án, phiếu xét nghiệm máu/sinh hóa, kết quả siêu âm – nội soi – giải phẫu bệnh hoặc đơn thuốc. AI tự động đọc nội dung trên ảnh, giải thích dễ hiểu về bệnh lý & các chỉ số bất thường, đưa ra lời khuyên chăm sóc – ăn uống – dấu hiệu cảnh báo và hỗ trợ chuyển tiếp sang Chatbot để hỏi đáp chuyên sâu.
+- **🔬 Google MedGemma & AI Vision — Xử lý & Phân tích X-quang, CT, MRI, Mô bệnh học & Bệnh án (Không cần API key):**
+  - Tích hợp trực tiếp các mô hình y khoa chuyên biệt **Google MedGemma 2 (4B & 26B MoE)** và **Google MedGemma 1.5 (4B HAI-DEF)** để phân tích chuyên sâu **phim X-quang (X-Ray), cắt lớp vi tính (CT Scan), cộng hưởng từ (MRI) và tiêu bản Mô bệnh học / Giải phẫu bệnh (H&E, sinh thiết)** bằng tiếng Việt.
+  - Đi kèm **Bàn xử lý & Tăng cường ảnh y khoa trực tiếp trên trình duyệt** (tăng tương phản phổi/X-quang, cửa sổ xương CT, đảo âm bản X-quang, làm sắc nét vi thể mô bệnh học H&E, chỉnh sáng/tương phản, phóng to soi chi tiết và xoay 90°) trước khi gửi tới MedGemma.
+  - Kết hợp **Cohere Command Vision** để đọc hiểu chính xác hồ sơ bệnh án chữ tiếng Việt, phiếu xét nghiệm và đơn thuốc.
 - **🧬 Thư viện 85 loại & phân nhóm ung thư:** Tra cứu nhanh theo tên bệnh và hệ cơ quan, kèm nguồn đối chiếu chính thống từ **NCI**, **MedlinePlus** và **WHO**, tích hợp nút hỏi AI chuyên sâu cho từng bệnh.
 - **📋 Tìm hiểu 18 yếu tố nguy cơ:** Công cụ giáo dục nhận diện và giảm phơi nhiễm các yếu tố nguy cơ phổ biến.
 - **🔬 Minh họa quy trình AI trong hình ảnh y khoa:** Giải thích trực quan quy trình 5 bước nghiên cứu và kiểm định lâm sàng.
